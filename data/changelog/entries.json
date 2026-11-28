@@ -1,6 +1,11 @@
 {
-  "lastUpdated": "2026-11-28T11:39:17+05:30",
+  "lastUpdated": "2026-11-28T22:24:02+05:30",
   "entries": [
+    {
+      "hash": "d055225",
+      "date": "2026-11-28T22:23:28+05:30",
+      "message": "Updated .hvm to use version 1 format."
+    },
     {
       "hash": "c7d74e9",
       "date": "2026-11-28T11:38:20+05:30",
