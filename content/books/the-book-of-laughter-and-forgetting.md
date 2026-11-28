@@ -27,5 +27,5 @@ _**The Book of Laughter and Forgetting**_ is another book recommendation from th
 I was hooked because this book was written by Milan Kundera, whose book I read recently and really liked, and because of this quote from the book.
 
 {{< blockquote author="Milan Kundera" link="" title="The Book of Laughter and Forgetting" >}}
-The struggle of man against power is the struggle of memory against forgetting
+The struggle of man against power is the struggle of memory against forgetting.
 {{< /blockquote >}}
