@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-11-27T19:38:10.663913",
+  "lastUpdated": "2026-11-28T18:23:45.389919",
   "posts": [
     {
       "blogTitle": "XKCD",
       "blogUrl": "https://xkcd.com/",
-      "postTitle": "Cesium Atom",
-      "postUrl": "https://xkcd.com/3329/",
-      "publishDate": "Wed, 25 Nov 2026 05:00:00 -0000"
+      "postTitle": "Tiny Squirrels",
+      "postUrl": "https://xkcd.com/3330/",
+      "publishDate": "Fri, 27 Nov 2026 05:00:00 -0000"
     },
     {
       "blogTitle": "David Heinemeier Hansson",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Quoting Jack Despain Zhou",
-      "postUrl": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
-      "publishDate": "2026-11-26T15:09:31+00:00"
+      "postTitle": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "postUrl": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "publishDate": "2026-11-28T17:45:40+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -118,7 +118,7 @@
       "blogUrl": "https://sive.rs/",
       "postTitle": "What next?",
       "postUrl": "https://sive.rs/u60",
-      "publishDate": "Mon, 09 Feb 2026 05:00:00 GMT"
+      "publishDate": "Mon, 09 Feb 2026 00:00:00 GMT"
     },
     {
       "blogTitle": "Maggie Appleton",
