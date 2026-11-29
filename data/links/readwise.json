@@ -1,6 +1,50 @@
 {
-  "last_updated": "2026-11-28T23:53:24.250598+05:30",
+  "last_updated": "2026-11-29T16:07:37.968457+05:30",
   "links": [
+    {
+      "id": "01m8k88xe9p6afj3cy0j311q5f",
+      "title": "Patrick Collison you are WRONG about street furniture!!!",
+      "author": "Jenneral HQ 🌠",
+      "source_url": "https://jenn.site/patrick-collison-you-are-wrong-about-street-furniture/",
+      "published_date": "2026-11-19",
+      "saved_at": "2026-11-29T14:25:44.840000+05:30",
+      "reading_time": "11 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01m8k4zxedcvb988v20pmcjv3c",
+      "title": "‘Booty’ and ‘butt’ are synonyms",
+      "author": "Merriam-Webster",
+      "source_url": "https://x.com/MerriamWebster/status/2126492419881595124/?rw_tt_thread=True",
+      "published_date": "2026-11-28",
+      "saved_at": "2026-11-29T13:28:24.205000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01m8k2x8b6mzh589hetnd1xpr2",
+      "title": "South Indians solved the male loneliness epidemic with the sabarimala...",
+      "author": "Ides of April",
+      "source_url": "https://x.com/idesofavril/status/2126722235163709478/?a=qE-rnHx6Np3K5fQP0tQ&s=12&rw_tt_thread=True",
+      "published_date": "2026-11-28",
+      "saved_at": "2026-11-29T12:51:59.899000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01m8hp5etfjdh07jgqa2ghrepq",
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "author": "Simon Willison's Weblog",
+      "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "published_date": "2026-11-28",
+      "saved_at": "2026-11-28T23:49:59.768000+05:30",
+      "reading_time": "4 mins",
+      "category": "rss",
+      "notes": "I have been doing this a lot recently. It also makes designs programmatic, meaning we can change things in the design through a config file. It also makes it easy to produce many output files from templates. Great job on the Photoshop forks, but HTML + CSS is all I need."
+    },
     {
       "id": "01m8h948sqrtxjjdmxdhby15xq",
       "title": "FCC approves 1 million SpaceX data centers in space. Astronomers are dismayed.",
