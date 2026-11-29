@@ -1,6 +1,16 @@
 {
-  "lastUpdated": "2026-11-28T22:24:02+05:30",
+  "lastUpdated": "2026-11-29T22:05:54+05:30",
   "entries": [
+    {
+      "hash": "88643dc",
+      "date": "2026-11-29T22:05:10+05:30",
+      "message": "Disabled the 'Suggest Changes' link on post pages."
+    },
+    {
+      "hash": "7f042f9",
+      "date": "2026-11-29T22:05:10+05:30",
+      "message": "Corrected text in the book recommendation content."
+    },
     {
       "hash": "d055225",
       "date": "2026-11-28T22:23:28+05:30",
