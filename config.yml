@@ -167,6 +167,7 @@ params:
         hiddenInSingle: false # hide on single page
 
     editPost:
+        disabled: true # hide the "Suggest Changes" link on posts
         URL: "https://github.com/pottekkat/personal-website/blob/hugo/content"
         Text: "Suggest Changes" # edit text
         appendFilePath: true # to append file path to Edit link
