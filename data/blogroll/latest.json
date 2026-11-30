@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T10:38:00.682934",
+  "lastUpdated": "2026-11-30T10:38:34.219720",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Code-driven AI illustrations are more useful than images from dedicated image models",
-      "postUrl": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-      "publishDate": "2026-11-28T17:45:40+00:00"
+      "postTitle": "Lenny's Podcast: Coding is solved\u2014now what do we do? - Simon Willison",
+      "postUrl": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+      "publishDate": "2026-11-29T23:58:09+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -130,9 +130,9 @@
     {
       "blogTitle": "Anton Zhiyanov",
       "blogUrl": "https://antonz.org/",
-      "postTitle": "Probabilistic data structures in Go, part 2",
-      "postUrl": "https://antonz.org/probabilistic-data-structures-2/",
-      "publishDate": "Sat, 21 Nov 2026 12:30:00 +0000"
+      "postTitle": "Go proposal tracker",
+      "postUrl": "https://antonz.org/go-proposals/",
+      "publishDate": "Sun, 29 Nov 2026 11:00:00 +0000"
     },
     {
       "blogTitle": "Andrew's Blog",
