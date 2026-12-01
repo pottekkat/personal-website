@@ -1,6 +1,61 @@
 {
-  "last_updated": "2026-11-30T16:08:11.426005+05:30",
+  "last_updated": "2026-12-01T16:12:43.888143+05:30",
   "links": [
+    {
+      "id": "01m8rgcqk5mqcpz2vgxjnkx5sz",
+      "title": "How Field Strategy Works",
+      "author": "Evan Miyazono",
+      "source_url": "https://blog.atlasignota.org/p/field-strategy-un-orphaning-society",
+      "published_date": "2026-11-25",
+      "saved_at": "2026-12-01T15:23:50.693000+05:30",
+      "reading_time": "16 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01m8rabg0yms8hyschfgy4pzzb",
+      "title": "What's Going on with Greenland?",
+      "author": "CGP Grey",
+      "source_url": "https://www.youtube.com/watch?v=m4O0Z6B08Ow&t=1s",
+      "published_date": "2026-11-30",
+      "saved_at": "2026-12-01T13:38:18.718000+05:30",
+      "reading_time": null,
+      "category": "video",
+      "notes": ""
+    },
+    {
+      "id": "01m8r9xx64he29y9q4eenz92zy",
+      "title": "my 3yo can’t really read and his grandmother can’t really...",
+      "author": "Gabriel",
+      "source_url": "https://x.com/gbrl_dick/status/2127292572205015151/?rw_tt_thread=True",
+      "published_date": "2026-11-30",
+      "saved_at": "2026-12-01T13:30:53.444000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01m8pc87ht10b2v78733mvb679",
+      "title": "Technology Isn’t Destiny",
+      "author": "Li Jin",
+      "source_url": "https://www.lisnewsletter.com/p/technology-isnt-destiny",
+      "published_date": "2026-11-29",
+      "saved_at": "2026-11-30T19:33:00.025000+05:30",
+      "reading_time": "13 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01m8p63pkrr4rp6tkv1ykwxe67",
+      "title": "Fei-Fei Li’s $8B World Model",
+      "author": "Welch Labs",
+      "source_url": "https://www.youtube.com/watch?v=hORDMRY_bZ0",
+      "published_date": "2026-11-20",
+      "saved_at": "2026-11-30T17:45:40.152000+05:30",
+      "reading_time": null,
+      "category": "video",
+      "notes": ""
+    },
     {
       "id": "01m8nnq8mp8kn19039edqqg37j",
       "title": "Making Futures Executable",
