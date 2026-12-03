@@ -93,6 +93,12 @@
     --prose-math-size: 1em;
 }
 
+/* Table cells sit a step below body text, so rows of short values stay
+   short and wide tables wrap less. */
+:where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(td):where(:not(.highlight *, [lang="ml"], [lang="ml"] *)) {
+    font-size: 18px;
+}
+
 /* Where body text holds something set in its own size, the variables stop
    so code and math there scale from their own text again. */
 :where(.post-content) :where(:is(pre, svg, .mermaid, figcaption, #chart-caption, .alert-title, .question-title, .readwise-note, codapi-snippet, .highlight, [lang="ml"], h1, h2, h3, h4, h5, h6), :is(pre, svg, .mermaid, figcaption, #chart-caption, .alert-title, .question-title, .readwise-note, codapi-snippet, .highlight, [lang="ml"], h1, h2, h3, h4, h5, h6) *) {
@@ -705,8 +711,14 @@ img.in-text {
     margin: auto;
 }
 
+/* Superscripts take no line height, so a footnote marker doesn't push its
+   line away from the one above. The marker is sized from the text around it. */
+.post-content sup {
+    line-height: 0;
+}
+
 a.footnote-ref {
-    font-size: x-small;
+    font-size: 0.75em;
 }
 
 a.footnote-ref::before {
