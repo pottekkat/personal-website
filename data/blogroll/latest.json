@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-01T10:43:18.571740",
+  "lastUpdated": "2026-12-03T12:50:58.193002",
   "posts": [
     {
       "blogTitle": "XKCD",
       "blogUrl": "https://xkcd.com/",
-      "postTitle": "Home Advice",
-      "postUrl": "https://xkcd.com/3331/",
-      "publishDate": "Mon, 30 Nov 2026 05:00:00 -0000"
+      "postTitle": "the xkcd store is back",
+      "postUrl": "https://store.xkcd.com/",
+      "publishDate": "Thu, 03 Dec 2026 05:00:00 -0000"
     },
     {
       "blogTitle": "David Heinemeier Hansson",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Week Progress",
-      "postUrl": "https://simonwillison.net/2026/Nov/30/week-progress/",
-      "publishDate": "2026-11-30T19:57:27+00:00"
+      "postTitle": "Quoting Matthew Prince",
+      "postUrl": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+      "publishDate": "2026-12-03T05:06:41+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -130,9 +130,9 @@
     {
       "blogTitle": "Anton Zhiyanov",
       "blogUrl": "https://antonz.org/",
-      "postTitle": "Go proposal tracker",
-      "postUrl": "https://antonz.org/go-proposals/",
-      "publishDate": "Sun, 29 Nov 2026 11:00:00 +0000"
+      "postTitle": "Minimal dark mode styles for Hacker News",
+      "postUrl": "https://antonz.org/hn-dark-mode/",
+      "publishDate": "Wed, 02 Dec 2026 04:00:00 +0000"
     },
     {
       "blogTitle": "Andrew's Blog",
@@ -151,9 +151,9 @@
     {
       "blogTitle": "The Elysian",
       "blogUrl": "https://www.elysian.press/",
-      "postTitle": "You \"asked me anything\"\u2014here are my answers",
-      "postUrl": "https://elysian.press/essays/ask-me-anything",
-      "publishDate": "Tue, 24 Nov 2026 13:00:00 +0000"
+      "postTitle": "If you want a quieter place to read",
+      "postUrl": "https://elysian.press/essays/introducing-mea-media",
+      "publishDate": "Tue, 01 Dec 2026 16:04:28 +0000"
     },
     {
       "blogTitle": "The Palladium Letter",
