@@ -79,21 +79,32 @@
    fonts, as do the blocks that reuse .post-content (webmentions, print
    links, the books table). The subscribe box after a post is body text too,
    so it takes the serif. :where() keeps this at zero
-   specificity so any rule that sets its own font or size still wins. */
+   specificity so any rule that sets its own font or size still wins.
+   The two variables size inline code and math inside body text; the code
+   and KaTeX rules read them and fall back to their usual em sizes.
+   Code at 0.7em (14px) keeps JetBrains Mono's lowercase a little shorter
+   than Newsreader's. Math at 1em matches it: KaTeX's x-height (.431) is
+   Newsreader's (.426), so its own 1.21em would stand a size too big. */
 :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary):where(:not(svg *, .mermaid *, figcaption, figcaption *, #chart-caption *, .highlight *, .alert-title, .question-title, [lang="ml"], [lang="ml"] *)) {
     font-family: 'Newsreader', 'Newsreader IPA', 'Newsreader Fallback', serif;
     font-size: 20px;
     line-height: 1.5;
+    --prose-code-size: 0.7em;
+    --prose-math-size: 1em;
+}
+
+/* Where body text holds something set in its own size, the variables stop
+   so code and math there scale from their own text again. */
+:where(.post-content) :where(:is(pre, svg, .mermaid, figcaption, #chart-caption, .alert-title, .question-title, .readwise-note, codapi-snippet, .highlight, [lang="ml"], h1, h2, h3, h4, h5, h6), :is(pre, svg, .mermaid, figcaption, #chart-caption, .alert-title, .question-title, .readwise-note, codapi-snippet, .highlight, [lang="ml"], h1, h2, h3, h4, h5, h6) *) {
+    --prose-code-size: initial;
+    --prose-math-size: initial;
 }
 
 /* Table headers take the serif face at 15.5px, which matches the x-height
    the 14px headers had in Inter and Source Serif. */
 :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(th):where(:not([lang="ml"], [lang="ml"] *)) {
     font-family: 'Newsreader', 'Newsreader IPA', 'Newsreader Fallback', serif;
-}
-
-.post-content:not(.books-table) table th:not([lang="ml"], [lang="ml"] *) {
-    font-size: 15.5px;
+    --prose-th-size: 15.5px;
 }
 
 /* Captions, labels, buttons and code blocks inside a list item or quote
@@ -336,7 +347,7 @@
 }
 
 .post-content table th {
-    font-size: 14px;
+    font-size: var(--prose-th-size, 14px);
     text-align: start;
 }
 
@@ -403,20 +414,12 @@
 .post-content code {
     margin: auto 4px;
     padding: 2px 6px;
-    font-size: 0.78em;
+    font-size: var(--prose-code-size, 0.78em);
     line-height: 1.5;
     color: var(--inline-code-bg);
     background: var(--hljs-bg);
     border-radius: 0;
     border: 1px solid var(--code-bg);
-}
-
-/* Inline code in 20px body text stays at 14px. Its tall monospace letters
-   look too big next to Newsreader's small lowercase at 0.78em. The
-   exclusions are the ones the body text rule skips, plus headings, so code
-   in captions, titles and webmentions keeps 0.78em of its own text. */
-.post-content:where(:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary) code:where(:not(pre code, svg code, .mermaid code, figcaption code, #chart-caption code, .alert-title code, .question-title code, .readwise-note code, codapi-snippet code, [lang="ml"] code, :is(h1, h2, h3, h4, h5, h6) code)) {
-    font-size: 0.7em;
 }
 
 .post-content blockquote code {
@@ -773,10 +776,9 @@ codapi-snippet codapi-toolbar button:after {
     fill: none;
 }
 
-/* KaTeX sets math at 1.21em. In 20px body text that is 24px and looks too
-   big beside Newsreader, so keep the 21.78px it had at 18px. */
-.post-content:where(:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary) .katex:where(:not(svg .katex, .mermaid .katex, figcaption .katex, #chart-caption .katex, .alert-title .katex, .question-title .katex, .readwise-note .katex, [lang="ml"] .katex, :is(h1, h2, h3, h4, h5, h6) .katex)) {
-    font-size: 1.089em;
+/* 1.21em is katex.css's own size for math outside body text. */
+.post-content .katex {
+    font-size: var(--prose-math-size, 1.21em);
 }
 
 .katex-display {

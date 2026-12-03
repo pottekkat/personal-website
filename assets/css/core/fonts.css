@@ -223,7 +223,7 @@
     font-weight: 400 700;
     font-display: swap;
     src: url('/fonts/newsreader/Newsreader-LatinExt.woff2') format('woff2');
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    unicode-range: U+0100-0250, U+0252-0269, U+026B-0289, U+028B-02BA, U+02BD-02C5, U+02C7, U+02C9-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
@@ -241,7 +241,7 @@
     font-weight: 400 700;
     font-display: swap;
     src: url('/fonts/newsreader/Newsreader-Italic-LatinExt.woff2') format('woff2');
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    unicode-range: U+0100-0250, U+0252-0269, U+026B-0289, U+028B-02BA, U+02BD-02C5, U+02C7, U+02C9-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
@@ -256,7 +256,8 @@
 /* Newsreader has no IPA letters, so the four the site uses (ɑ ɪ ʊ ˈ, in
    the pronunciation on /about/) come from Brygada 1918, a serif of the same
    weight and shape. The file holds only those four (1.2 KB) and loads only
-   on pages that contain one. size-adjust brings its x-height (.46) down to
+   on pages that contain one. The Newsreader Latin Extended ranges above
+   leave the four out, or browsers would fetch that file to look for them. size-adjust brings its x-height (.46) down to
    Newsreader's (.426); the line overrides are Newsreader's, so the line
    height does not grow. To add a letter, re-subset Brygada with it and
    add it to unicode-range. */
