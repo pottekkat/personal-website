@@ -88,7 +88,7 @@
         {{- with .Params.author }}{{ $meta = $meta | append (printf "by %s" (htmlEscape .)) }}{{ end }}
         {{- with .Params.reading_time }}{{ $meta = $meta | append (htmlEscape .) }}{{ end }}
         {{- with .Params.published_date }}{{ $meta = $meta | append (printf "Published %s" ((time .).Format "Jan 2, 2006")) }}{{ end }}
-        {{- with .Params.saved_at }}{{ $meta = $meta | append (printf "<em>Saved %s</em>" ((time .).Format "Jan 2, 2006 3:04 PM")) }}{{ end }}
+        {{- with .Params.saved_at }}{{ $meta = $meta | append (printf "<em>Saved %s&nbsp;%s</em>" ((time .).Format "Jan 2, 2006 3:04") ((time .).Format "PM")) }}{{ end }}
         {{- with $meta }}<span class="readwise-meta">{{ delimit . " &middot; " | safeHTML }}</span>{{ end }}
         {{- with .Params.notes }}<div class="readwise-note">{{ . }}</div>{{ end -}}
       </span>
