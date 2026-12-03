@@ -253,11 +253,13 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Newsreader has no IPA letters (ɑ ˈ ɪ ʊ), so they come from Brygada 1918,
-   a serif of the same weight and shape. The file holds only the IPA blocks,
-   so browsers fetch it just on pages that use them. size-adjust brings its
-   x-height (.46) down to Newsreader's (.426); the line overrides are
-   Newsreader's, so the line height does not grow. */
+/* Newsreader has no IPA letters, so the four the site uses (ɑ ɪ ʊ ˈ, in
+   the pronunciation on /about/) come from Brygada 1918, a serif of the same
+   weight and shape. The file holds only those four (1.2 KB) and loads only
+   on pages that contain one. size-adjust brings its x-height (.46) down to
+   Newsreader's (.426); the line overrides are Newsreader's, so the line
+   height does not grow. To add a letter, re-subset Brygada with it and
+   add it to unicode-range. */
 @font-face {
     font-family: 'Newsreader IPA';
     src: url('/fonts/brygada/Brygada1918-IPA.woff2') format('woff2');
@@ -267,7 +269,7 @@
     ascent-override: 79.4%;
     descent-override: 28.6%;
     line-gap-override: 0%;
-    unicode-range: U+0250-02AF, U+02B0-02FF, U+1D00-1DBF;
+    unicode-range: U+0251, U+026A, U+028A, U+02C8;
 }
 
 /* Georgia scaled to Newsreader's width and line metrics, so text barely
