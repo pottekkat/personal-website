@@ -1,6 +1,94 @@
 {
-  "last_updated": "2026-12-01T16:12:43.888143+05:30",
+  "last_updated": "2026-12-03T18:20:34.684659+05:30",
   "links": [
+    {
+      "id": "01m8xyf4dnqdxaevc0xkqsw7v5",
+      "title": "Systems research is the job",
+      "author": "rakyll.org",
+      "source_url": "https://rakyll.org/systems-research/",
+      "published_date": "2026-12-02",
+      "saved_at": "2026-12-03T18:06:01.589000+05:30",
+      "reading_time": "3 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01m8xxnrjr31bsqsyjspbkbnw9",
+      "title": "soldier: what are you writing in?",
+      "author": "Natalie",
+      "source_url": "https://x.com/FalcoNat38/status/2128325705658155083/?rw_tt_thread=True",
+      "published_date": "2026-12-03",
+      "saved_at": "2026-12-03T17:52:10.264000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01m8xqr7g4np4sxkpfsp8f28j9",
+      "title": "The Great Levelling",
+      "author": "Alex Tabarrok",
+      "source_url": "https://marginalrevolution.com/marginalrevolution/2026/12/the-great-levelling.html",
+      "published_date": "2026-12-02",
+      "saved_at": "2026-12-03T16:08:39.620000+05:30",
+      "reading_time": "3 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01m8xnez56crhec217fwkgcdc4",
+      "title": "Venkatesh Rao's comment",
+      "author": "Venkatesh Rao",
+      "source_url": "https://substack.com/@contraptions/note/c-339843015",
+      "published_date": "2026-09-18",
+      "saved_at": "2026-12-03T15:28:39.014000+05:30",
+      "reading_time": "2 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01m8x7wfsn26qx2vvhr1pcfnm4",
+      "title": "Mr. Amodei, tear down this wall",
+      "author": "Dwarkesh Patel",
+      "source_url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+      "published_date": "2026-12-02",
+      "saved_at": "2026-12-03T11:31:21.973000+05:30",
+      "reading_time": null,
+      "category": "video",
+      "notes": ""
+    },
+    {
+      "id": "01m8vat1a0w4vdssmp5gjxjtvz",
+      "title": "How a student helped India win the World Cup",
+      "author": "Inside Edge: Cricket Stories",
+      "source_url": "https://www.youtube.com/watch?v=QoDskOPnvzs",
+      "published_date": "2026-11-30",
+      "saved_at": "2026-12-02T17:43:58.464000+05:30",
+      "reading_time": null,
+      "category": "video",
+      "notes": ""
+    },
+    {
+      "id": "01m8s4s8y08h1zy1tkcp0hyvxs",
+      "title": "Mitchell Hashimoto Reinvents the Terminal... Again | Standup #80",
+      "author": "TheStandupPod",
+      "source_url": "https://www.youtube.com/watch?v=PEuGhjZnScI",
+      "published_date": "2026-11-20",
+      "saved_at": "2026-12-01T21:20:13.184000+05:30",
+      "reading_time": null,
+      "category": "video",
+      "notes": ""
+    },
+    {
+      "id": "01m8rzwn6s1qbet63k1afg7dpj",
+      "title": "Issues for Consideration: Delimitation Bills of November 2026 [The Constitution (132nd Amendment) Bill, 2026; The Delimitation (Second) Bill, 2026; The Union Territories Laws (Amendment) Second Bill, 2026]",
+      "author": "Navya Sriram",
+      "source_url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Issues_for_Consideration_Delimitation_Bills_Nov_2026.pdf",
+      "published_date": "2026-11-30",
+      "saved_at": "2026-12-01T19:54:41.177000+05:30",
+      "reading_time": "13 mins",
+      "category": "pdf",
+      "notes": ""
+    },
     {
       "id": "01m8rgcqk5mqcpz2vgxjnkx5sz",
       "title": "How Field Strategy Works",
