@@ -1,6 +1,11 @@
 {
-  "lastUpdated": "2026-11-29T22:05:54+05:30",
+  "lastUpdated": "2026-12-03T13:52:58+05:30",
   "entries": [
+    {
+      "hash": "b1d1c86",
+      "date": "2026-12-03T13:52:20+05:30",
+      "message": "Updated subscribe box styling in post layout."
+    },
     {
       "hash": "88643dc",
       "date": "2026-11-29T22:05:10+05:30",
