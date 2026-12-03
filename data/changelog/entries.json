@@ -1,6 +1,16 @@
 {
-  "lastUpdated": "2026-12-03T13:52:58+05:30",
+  "lastUpdated": "2026-12-03T22:15:51+05:30",
   "entries": [
+    {
+      "hash": "09a0e32",
+      "date": "2026-12-03T22:12:57+05:30",
+      "message": "Improved table layout and adjusted footnote and quote styles."
+    },
+    {
+      "hash": "4b052ff",
+      "date": "2026-12-03T22:12:20+05:30",
+      "message": "Changed body font to Newsreader at 20px for better readability."
+    },
     {
       "hash": "b1d1c86",
       "date": "2026-12-03T13:52:20+05:30",
