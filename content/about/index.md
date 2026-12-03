@@ -72,11 +72,11 @@ Click on the commit hash to see exactly what changed.
   <tr>
     <td>Fonts</td>
     <td>
-      <span style="font-family: 'Schibsted Grotesk', sans-serif !important; font-weight: bold;">Headings: "Schibsted Grotesk"</span><br>
+      <span style="font-family: 'Schibsted Grotesk', sans-serif !important; font-weight: bold; font-size: 16px;">Headings: "Schibsted Grotesk"</span><br>
       <span style="font-family: 'Newsreader', serif !important;">Body: "Newsreader"</span><br>
-      <span style="font-family: 'Inter', sans-serif !important;">Interface: "Inter"</span><br>
+      <span style="font-family: 'Inter', sans-serif !important; font-size: 16px;">Interface: "Inter"</span><br>
       <span style="font-family: 'JetBrains Mono', monospace !important;"><code>Code snippets: "JetBrains Mono"</code></span><br>
-      <span style="font-family: 'Manjari', 'Inter', sans-serif !important; font-size: 16px;">Malayalam/മലയാളം: "Manjari/മഞ്ജരി"</span><br>
+      <span style="font-family: 'Manjari', 'Inter', sans-serif !important; font-size: 17px;">Malayalam/മലയാളം: "Manjari/മഞ്ജരി"</span><br>
     </td>
   </tr>
   <tr>
