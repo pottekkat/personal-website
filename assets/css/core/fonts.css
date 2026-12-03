@@ -253,16 +253,70 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Newsreader has no IPA letters (ɑ ˈ ɪ ʊ), so they come from Brygada 1918,
+   a serif of the same weight and shape. The file holds only the IPA blocks,
+   so browsers fetch it just on pages that use them. size-adjust brings its
+   x-height (.46) down to Newsreader's (.426); the line overrides are
+   Newsreader's, so the line height does not grow. */
+@font-face {
+    font-family: 'Newsreader IPA';
+    src: url('/fonts/brygada/Brygada1918-IPA.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    size-adjust: 92.6%;
+    ascent-override: 79.4%;
+    descent-override: 28.6%;
+    line-gap-override: 0%;
+    unicode-range: U+0250-02AF, U+02B0-02FF, U+1D00-1DBF;
+}
+
 /* Georgia scaled to Newsreader's width and line metrics, so text barely
-   reflows when the web font swaps in. Measured on a 400-character
-   paragraph at 20px: Georgia runs 9% wider. Overrides are Newsreader's
-   ascent and descent (1470/530 of 2000) divided by the size-adjust. */
+   reflows when the web font swaps in. Each style is measured on the same
+   200-character line at 20px: Georgia runs 9% wider in regular and 18-24%
+   wider in bold and italic. Overrides are Newsreader's ascent and descent
+   (1470/530 of 2000) divided by the size-adjust. Safari ignores the
+   overrides, and the fixed line height keeps lines from moving there. */
 @font-face {
     font-family: 'Newsreader Fallback';
     src: local('Georgia');
+    font-style: normal;
+    font-weight: 400;
     size-adjust: 91.6%;
     ascent-override: 80.2%;
     descent-override: 28.9%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Newsreader Fallback';
+    src: local('Georgia Bold'), local('Georgia-Bold');
+    font-style: normal;
+    font-weight: 700;
+    size-adjust: 84.4%;
+    ascent-override: 87.1%;
+    descent-override: 31.4%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Newsreader Fallback';
+    src: local('Georgia Italic'), local('Georgia-Italic');
+    font-style: italic;
+    font-weight: 400;
+    size-adjust: 82.5%;
+    ascent-override: 89.1%;
+    descent-override: 32.1%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Newsreader Fallback';
+    src: local('Georgia Bold Italic'), local('Georgia-BoldItalic');
+    font-style: italic;
+    font-weight: 700;
+    size-adjust: 80.8%;
+    ascent-override: 91.0%;
+    descent-override: 32.8%;
     line-gap-override: 0%;
 }
 

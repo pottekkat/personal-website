@@ -81,7 +81,7 @@
    so it takes the serif. :where() keeps this at zero
    specificity so any rule that sets its own font or size still wins. */
 :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary):where(:not(svg *, .mermaid *, figcaption, figcaption *, #chart-caption *, .highlight *, .alert-title, .question-title, [lang="ml"], [lang="ml"] *)) {
-    font-family: 'Newsreader', 'Newsreader Fallback', serif;
+    font-family: 'Newsreader', 'Newsreader IPA', 'Newsreader Fallback', serif;
     font-size: 20px;
     line-height: 1.5;
 }
@@ -89,7 +89,7 @@
 /* Table headers take the serif face at 15.5px, which matches the x-height
    the 14px headers had in Inter and Source Serif. */
 :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(th):where(:not([lang="ml"], [lang="ml"] *)) {
-    font-family: 'Newsreader', 'Newsreader Fallback', serif;
+    font-family: 'Newsreader', 'Newsreader IPA', 'Newsreader Fallback', serif;
 }
 
 .post-content:not(.books-table) table th:not([lang="ml"], [lang="ml"] *) {
@@ -412,8 +412,10 @@
 }
 
 /* Inline code in 20px body text stays at 14px. Its tall monospace letters
-   look too big next to Newsreader's small lowercase at 0.78em. */
-.post-content :where(p, li, blockquote, dd, dt, td, details, summary) code:where(:not(pre code)) {
+   look too big next to Newsreader's small lowercase at 0.78em. The
+   exclusions are the ones the body text rule skips, plus headings, so code
+   in captions, titles and webmentions keeps 0.78em of its own text. */
+.post-content:where(:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary) code:where(:not(pre code, svg code, .mermaid code, figcaption code, #chart-caption code, .alert-title code, .question-title code, .readwise-note code, codapi-snippet code, [lang="ml"] code, :is(h1, h2, h3, h4, h5, h6) code)) {
     font-size: 0.7em;
 }
 
@@ -773,7 +775,7 @@ codapi-snippet codapi-toolbar button:after {
 
 /* KaTeX sets math at 1.21em. In 20px body text that is 24px and looks too
    big beside Newsreader, so keep the 21.78px it had at 18px. */
-.post-content :where(p, li, blockquote, dd, dt, td, details, summary) .katex {
+.post-content:where(:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary) .katex:where(:not(svg .katex, .mermaid .katex, figcaption .katex, #chart-caption .katex, .alert-title .katex, .question-title .katex, .readwise-note .katex, [lang="ml"] .katex, :is(h1, h2, h3, h4, h5, h6) .katex)) {
     font-size: 1.089em;
 }
 
