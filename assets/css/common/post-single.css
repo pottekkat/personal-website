@@ -75,16 +75,17 @@
 
 /* Body text is Source Serif 4 at 18px. Only the running text changes:
    headings, captions, controls, code, diagrams and Malayalam keep their own
-   fonts, as do the blocks that reuse .post-content (webmentions, the
-   subscribe box, print links, the books table). :where() keeps this at zero
+   fonts, as do the blocks that reuse .post-content (webmentions, print
+   links, the books table). The subscribe box after a post is body text too,
+   so it takes the serif. :where() keeps this at zero
    specificity so any rule that sets its own font or size still wins. */
-:where(.post-content:not(#webmentions-container, .subscribe-content, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary):where(:not(svg *, .mermaid *, figcaption, figcaption *, #chart-caption *, .highlight *, .alert-title, .question-title, [lang="ml"], [lang="ml"] *)) {
+:where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary):where(:not(svg *, .mermaid *, figcaption, figcaption *, #chart-caption *, .highlight *, .alert-title, .question-title, [lang="ml"], [lang="ml"] *)) {
     font-family: 'Source Serif 4', Georgia, serif;
     font-size: 18px;
 }
 
 /* Table headers keep their 14px size and take the serif face. */
-:where(.post-content:not(#webmentions-container, .subscribe-content, .print-links, .books-table)) :where(th):where(:not([lang="ml"], [lang="ml"] *)) {
+:where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(th):where(:not([lang="ml"], [lang="ml"] *)) {
     font-family: 'Source Serif 4', Georgia, serif;
 }
 
