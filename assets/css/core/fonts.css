@@ -214,43 +214,113 @@
         url('/fonts/grenzegotisch/subset-GrenzeGotisch-Bold.woff') format('woff');
 }
 
-/* Source Serif 4, the body text font. Variable files (optical size 8-60,
+/* Newsreader, the body text font. Variable files (optical size 6-72,
    weight trimmed to 400-700) split into Latin and Latin Extended so a page
    only fetches the range it uses. SIL OFL 1.1, see licenses/. */
 @font-face {
-    font-family: 'Source Serif 4';
+    font-family: 'Newsreader';
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
-    src: url('/fonts/sourceserif4/SourceSerif4-LatinExt.woff2') format('woff2');
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    src: url('/fonts/newsreader/Newsreader-LatinExt.woff2') format('woff2');
+    unicode-range: U+0100-0250, U+0252-0269, U+026B-0289, U+028B-02BA, U+02BD-02C5, U+02C7, U+02C9-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-    font-family: 'Source Serif 4';
+    font-family: 'Newsreader';
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
-    src: url('/fonts/sourceserif4/SourceSerif4-Latin.woff2') format('woff2');
+    src: url('/fonts/newsreader/Newsreader-Latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-    font-family: 'Source Serif 4';
+    font-family: 'Newsreader';
     font-style: italic;
     font-weight: 400 700;
     font-display: swap;
-    src: url('/fonts/sourceserif4/SourceSerif4-Italic-LatinExt.woff2') format('woff2');
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    src: url('/fonts/newsreader/Newsreader-Italic-LatinExt.woff2') format('woff2');
+    unicode-range: U+0100-0250, U+0252-0269, U+026B-0289, U+028B-02BA, U+02BD-02C5, U+02C7, U+02C9-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-    font-family: 'Source Serif 4';
+    font-family: 'Newsreader';
     font-style: italic;
     font-weight: 400 700;
     font-display: swap;
-    src: url('/fonts/sourceserif4/SourceSerif4-Italic-Latin.woff2') format('woff2');
+    src: url('/fonts/newsreader/Newsreader-Italic-Latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Newsreader has no IPA letters, so the four the site uses (ɑ ɪ ʊ ˈ, in
+   the pronunciation on /about/) come from Brygada 1918, a serif of the same
+   weight and shape. The file holds only those four (1.2 KB) and loads only
+   on pages that contain one. The Newsreader Latin Extended ranges above
+   leave the four out, or browsers would fetch that file to look for them. size-adjust brings its x-height (.46) down to
+   Newsreader's (.426); the line overrides are Newsreader's, so the line
+   height does not grow. To add a letter, re-subset Brygada with it and
+   add it to unicode-range. */
+@font-face {
+    font-family: 'Newsreader IPA';
+    src: url('/fonts/brygada/Brygada1918-IPA.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    size-adjust: 92.6%;
+    ascent-override: 79.4%;
+    descent-override: 28.6%;
+    line-gap-override: 0%;
+    unicode-range: U+0251, U+026A, U+028A, U+02C8;
+}
+
+/* Georgia scaled to Newsreader's width and line metrics, so text barely
+   reflows when the web font swaps in. Each style is measured on the same
+   200-character line at 20px: Georgia runs 9% wider in regular and 18-24%
+   wider in bold and italic. Overrides are Newsreader's ascent and descent
+   (1470/530 of 2000) divided by the size-adjust. Safari ignores the
+   overrides, and the fixed line height keeps lines from moving there. */
+@font-face {
+    font-family: 'Newsreader Fallback';
+    src: local('Georgia');
+    font-style: normal;
+    font-weight: 400;
+    size-adjust: 91.6%;
+    ascent-override: 80.2%;
+    descent-override: 28.9%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Newsreader Fallback';
+    src: local('Georgia Bold'), local('Georgia-Bold');
+    font-style: normal;
+    font-weight: 700;
+    size-adjust: 84.4%;
+    ascent-override: 87.1%;
+    descent-override: 31.4%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Newsreader Fallback';
+    src: local('Georgia Italic'), local('Georgia-Italic');
+    font-style: italic;
+    font-weight: 400;
+    size-adjust: 82.5%;
+    ascent-override: 89.1%;
+    descent-override: 32.1%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Newsreader Fallback';
+    src: local('Georgia Bold Italic'), local('Georgia-BoldItalic');
+    font-style: italic;
+    font-weight: 700;
+    size-adjust: 80.8%;
+    ascent-override: 91.0%;
+    descent-override: 32.8%;
+    line-gap-override: 0%;
 }
 
 [lang="ml"] {
