@@ -26,7 +26,7 @@ fmContentType: Post (default)
 
 We are having a moment. A year ago, the models and agents started getting better, and most of us met our first AI software engineer. What followed was the year of agents, where these models and harnesses got progressively and at times surprisingly better. We have now clearly reached the next big inflection point for agents: self-direction and coordination.
 
-Even a couple of months ago, some of what’s mentioned here would be labeled AI psychosis, even by AI-pilled people like myself. While I wasn't writing code myself and relied heavily on agents, I still spent a lot of time directing the AI and saw these “look no hands!” people as conveniently deluding themselves. The labs, of course, were high on their own supply.
+Even a couple of months ago, some of what’s mentioned here would be labeled AI psychosis, even by AI-pilled people like myself. While I wasn't writing code anymore and relied heavily on agents, I still spent a lot of time directing the AI and saw these “look no hands!” people as conveniently deluding themselves. The labs, of course, were high on their own supply.
 
 While it should have been obvious that the junkies were prophesying what’s to come, it is clear now that this would be the paradigm for the immediate future. The models are ridiculously good, and harnesses like Claude Code are getting better at harnessing their intelligence with every release. I have sessions that have been running for months where I dump all my ideas and have an army of agents working to bring them to fruition. In light of all this, how do we build better agentic systems?
 
