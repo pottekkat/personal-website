@@ -6,7 +6,9 @@
 {{- if $entries -}}
 {{- $hashes := slice -}}
 {{- range $entries }}{{ $hashes = $hashes | append .hash }}{{ end -}}
-<ol class="changelog">
+{{- /* Safari drops list semantics from a list without markers, so the role
+       puts them back. */}}
+<ol class="changelog" role="list">
   {{- range first $limit (uniq $hashes) -}}
   {{- $messages := where $entries "hash" . -}}
   {{- $t := time (index $messages 0).date }}

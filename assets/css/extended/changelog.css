@@ -32,15 +32,23 @@
     background: var(--accent);
 }
 
-/* Each line runs from under its square to the top of the next one. */
+/* Each line runs from under its square to the top of the next one. It is a
+   border, not a background, so it prints even without background graphics. */
 .post-content ol.changelog > li:not(:last-child)::after {
     content: "";
     position: absolute;
     top: 21px;
     bottom: calc(-10px - var(--content-gap));
     left: -25px;
-    width: 1px;
-    background: var(--secondary);
+    border-left: 1px solid var(--secondary);
+}
+
+/* The newest square keeps its fill on paper, like code's tint. */
+@media print {
+    .post-content ol.changelog > li:first-child::before {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
 }
 
 /* A commit with several messages lists them, and the first one starts on
