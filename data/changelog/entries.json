@@ -1,6 +1,11 @@
 {
-  "lastUpdated": "2026-12-04T11:27:28+05:30",
+  "lastUpdated": "2026-12-06T16:41:01+05:30",
   "entries": [
+    {
+      "hash": "d15d812",
+      "date": "2026-12-06T16:40:10+05:30",
+      "message": "Updated changelog layout to a timeline format."
+    },
     {
       "hash": "a3d2c10",
       "date": "2026-12-04T11:26:36+05:30",
