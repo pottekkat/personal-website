@@ -1,0 +1,62 @@
+/* The changelog on /about/ as a commit timeline: a hairline down the left
+   joins a square for each commit, and the newest square is filled. */
+.post-content ol.changelog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--content-gap);
+    padding-inline-start: 30px;
+    list-style: none;
+}
+
+/* The gap spaces the commits, so the list's usual 5px top margin goes. */
+.post-content ol.changelog > li {
+    position: relative;
+    margin-top: 0;
+}
+
+/* The square sits on the middle of the message's first line (line-height
+   1.5 at 20px puts it at 15px). An odd width lets the 1px line run down
+   its center on whole pixels. */
+.post-content ol.changelog > li::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: -30px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--accent);
+    box-sizing: border-box;
+}
+
+.post-content ol.changelog > li:first-child::before {
+    background: var(--accent);
+}
+
+/* Each line runs from under its square to the top of the next one. */
+.post-content ol.changelog > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 21px;
+    bottom: calc(-10px - var(--content-gap));
+    left: -25px;
+    width: 1px;
+    background: var(--secondary);
+}
+
+/* A commit with several messages lists them, and the first one starts on
+   the line its square marks. */
+.post-content ol.changelog ul > li:first-child {
+    margin-top: 0;
+}
+
+/* Hash and time read like a post's meta line. */
+.changelog-meta {
+    display: block;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    color: var(--secondary);
+}
+
+.changelog-meta a {
+    font-family: 'JetBrains Mono', monospace;
+}

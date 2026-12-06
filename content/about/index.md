@@ -32,7 +32,7 @@ Here are the latest changes to this website:
 
 {{< changelog limit="5" >}}
 
-Click on the commit hash to see exactly what changed.
+Each hash links to the commit, and the [full history](https://github.com/pottekkat/personal-website/commits/hugo/) is on GitHub.
 
 ### Colophon
 

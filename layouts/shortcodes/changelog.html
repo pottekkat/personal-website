@@ -1,15 +1,31 @@
+{{- /* The latest commits as a timeline, newest first. The changelog data has
+       one entry per message, and a commit can have several, so entries are
+       grouped by hash and "limit" counts commits. */ -}}
 {{- $limit := .Get "limit" | default 10 -}}
 {{- $entries := hugo.Data.changelog.entries.entries -}}
-
 {{- if $entries -}}
-<ul>
-  {{- range first $limit $entries -}}
-  {{- $t := time .date -}}
+{{- $hashes := slice -}}
+{{- range $entries }}{{ $hashes = $hashes | append .hash }}{{ end -}}
+<ol class="changelog">
+  {{- range first $limit (uniq $hashes) -}}
+  {{- $messages := where $entries "hash" . -}}
+  {{- $t := time (index $messages 0).date }}
+  {{- $url := printf "https://github.com/pottekkat/personal-website/commit/%s" . }}
   <li>
-    <em>{{ $t.Format "Jan 2, 3:04 PM" }}</em> — <a href="https://github.com/pottekkat/personal-website/commit/{{ .hash }}" target="_blank" rel="noopener"><code>{{ substr .hash 0 7 }}</code></a> {{ .message }}
+    {{- if eq (len $messages) 1 }}
+    {{ (index $messages 0).message }}
+    {{- else }}
+    <ul>
+      {{- range $messages }}
+      <li>{{ .message }}</li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- /* The no-break space keeps AM/PM on the line with the time. */}}
+    <span class="changelog-meta"><a href="{{ $url }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $url }} data-print-key="{{ . }}"{{ end }}>{{ . }}</a>&nbsp;·&nbsp;<time datetime="{{ $t.Format "2006-01-02T15:04:05Z07:00" }}">{{ $t.Format "Jan 2, 3:04 PM" }}</time></span>
   </li>
-  {{- end -}}
-</ul>
+  {{- end }}
+</ol>
 {{- else -}}
 <p>No changelog entries available yet.</p>
 {{- end -}}
