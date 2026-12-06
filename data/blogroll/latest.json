@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T18:54:46.201681",
+  "lastUpdated": "2026-12-06T18:51:22.710040",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Quoting Joint statement from OpenAI and Anthropic",
-      "postUrl": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
-      "publishDate": "2026-12-05T18:13:53+00:00"
+      "postTitle": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+      "postUrl": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+      "publishDate": "2026-12-05T23:57:34+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -158,9 +158,9 @@
     {
       "blogTitle": "The Palladium Letter",
       "blogUrl": "https://letter.palladiummag.com/",
-      "postTitle": "\"How Philanthropy Shapes the Epistemic Commons\" With Grace Werner",
-      "postUrl": "https://letter.palladiummag.com/p/how-philanthropy-shapes-the-epistemic",
-      "publishDate": "Fri, 04 Dec 2026 16:02:05 GMT"
+      "postTitle": "Mathematics Has Been Conquered",
+      "postUrl": "https://letter.palladiummag.com/p/mathematics-has-been-conquered",
+      "publishDate": "Sat, 05 Dec 2026 23:47:07 GMT"
     },
     {
       "blogTitle": "Pathless by Paul Millerd",
