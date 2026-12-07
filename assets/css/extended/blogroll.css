@@ -37,9 +37,10 @@
     color: inherit;
 }
 
-/* The feed icon stays ink, like the one beside a section's title. */
+/* The feed icon is ink, the list's colour, as the one beside a section's
+   title is the title's. It stays ink when the name beside it is visited. */
 .post-content .blogroll .rss-icon-link:is(:link, :visited) {
-    color: var(--primary);
+    color: inherit;
 }
 
 @media (hover: hover) {
@@ -55,11 +56,11 @@
     color: var(--secondary);
 }
 
-/* Sized to the name's text, and sat on its baseline. */
+/* Three-quarters of the name's size, as on a section's title, so it sits
+   centred on the name's letters. */
 .blogroll .rss-icon-link svg {
-    width: 14px;
-    height: 14px;
-    vertical-align: -2px;
+    width: 12px;
+    height: 12px;
 }
 
 /* Keep a blog's name with its post when the page breaks. */
