@@ -1,6 +1,5 @@
 /* The blogroll on /blogroll/: one entry per blog, the name in ink with its
-   domain and feed icon beside it, and its latest post under it like a meta
-   line. */
+   feed icon, and its latest post under it like a meta line. */
 .post-content ul.blogroll {
     display: flex;
     flex-direction: column;
@@ -48,14 +47,6 @@
     .post-content .blogroll .rss-icon-link:is(:link, :visited):hover {
         color: var(--secondary);
     }
-}
-
-.blogroll-domain {
-    margin-inline-start: 6px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--secondary);
-    overflow-wrap: anywhere;
 }
 
 .blogroll-meta {
