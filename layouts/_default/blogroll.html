@@ -18,8 +18,9 @@
   <div class="last-run">Last updated at {{ $time }}, {{ $day }} {{ $monthYear }}</div>
   <div class="post-content">
     {{- if not (.Param "disableAnchoredHeadings") }} {{- partial
-    "anchored_headings.html" .Content -}} {{- else }}{{ .Content }}{{ end }}
+    "print_refs.html" (dict "page" . "html" (partial "anchored_headings.html" .Content)) -}} {{- else }}{{ partial "print_refs.html" (dict "page" . "html" .Content) }}{{ end }}
   </div>
+  {{- partial "print_links.html" . }}
 </article>
 
 {{- end }}{{/* end main */}}

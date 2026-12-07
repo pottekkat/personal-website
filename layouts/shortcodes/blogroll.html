@@ -10,50 +10,32 @@
 
 {{- if $randomPost -}}
   {{- if not (isset $randomPost "error") -}}
-<p><strong>Random pick</strong>: <a href="{{ $randomPost.postUrl }}" target="_blank" rel="noopener">{{ $randomPost.postTitle }}</a> by <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener">{{ $randomBlog.title }}</a></p>
+<p><strong>Random pick</strong>: <a href="{{ $randomPost.postUrl }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $randomPost.postUrl }} data-print-key="{{ . }}"{{ end }}>{{ $randomPost.postTitle }}</a> by <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $randomBlog.htmlURL }} data-print-key="{{ . }}"{{ end }}>{{ $randomBlog.title }}</a></p>
   {{- else -}}
-<p><strong>Random pick</strong>: <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener">{{ $randomBlog.title }}</a></p>
+<p><strong>Random pick</strong>: <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $randomBlog.htmlURL }} data-print-key="{{ . }}"{{ end }}>{{ $randomBlog.title }}</a></p>
   {{- end -}}
 {{- else -}}
-<p><strong>Random pick</strong>: <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener">{{ $randomBlog.title }}</a></p>
+<p><strong>Random pick</strong>: <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $randomBlog.htmlURL }} data-print-key="{{ . }}"{{ end }}>{{ $randomBlog.title }}</a></p>
 {{- end -}}
 
-<table>
-  <thead>
-    <tr>
-      <th>Blog</th>
-      <th>Feed</th>
-      <th>Latest</th>
-    </tr>
-  </thead>
-  <tbody>
-    {{ range sort hugo.Data.blogroll.blogroll.feeds "title" }}
-      {{ $blogTitle := .title }}
-      {{ $latestPost := "" }}
-
-      {{ if (fileExists "data/blogroll/latest.json") }}
-        {{ range hugo.Data.blogroll.latest.posts }}
-          {{ if eq .blogTitle $blogTitle }}
-            {{ $latestPost = . }}
-          {{ end }}
-        {{ end }}
-      {{ end }}
-
-      <tr>
-        <td><a href="{{ .htmlURL }}" target="_blank" rel="noopener">{{ .title }}</a></td>
-        <td><a href="{{ .xmlURL }}" target="_blank" rel="noopener">RSS</a></td>
-        <td>
-          {{ if $latestPost }}
-            {{ if not (isset $latestPost "error") }}
-              <a href="{{ $latestPost.postUrl }}" target="_blank" rel="noopener">{{ $latestPost.postTitle }}</a>
-            {{ else }}
-              <span title="{{ $latestPost.errorMessage }}">Unavailable</span>
-            {{ end }}
-          {{ else }}
-            <span>Loading...</span>
-          {{ end }}
-        </td>
-      </tr>
-    {{ end }}
-  </tbody>
-</table>
+{{- /* One entry per blog, A-Z: the name and its feed, then the latest
+       post. */}}
+<ul class="blogroll" role="list">
+  {{- range sort hugo.Data.blogroll.blogroll.feeds "title" }}
+  {{- $blogTitle := .title }}
+  {{- $latestPost := "" }}
+  {{- if (fileExists "data/blogroll/latest.json") }}
+    {{- range hugo.Data.blogroll.latest.posts }}
+      {{- if eq .blogTitle $blogTitle }}{{ $latestPost = . }}{{ end }}
+    {{- end }}
+  {{- end }}
+  <li>
+    {{- /* The feed icon from the section titles, joined to the name the
+           same way so it never sits on a line of its own. */}}
+    <a class="blogroll-name" href="{{ .htmlURL }}" target="_blank" rel="noopener"{{ with partial "print_key.html" .htmlURL }} data-print-key="{{ . }}"{{ end }}>{{ .title }}</a><a href="{{ .xmlURL }}" target="_blank" rel="noopener" title="RSS" aria-label="{{ .title }} RSS" class="rss-icon-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></svg></a>
+    {{- if and $latestPost (not (isset $latestPost "error")) }}
+    <span class="blogroll-meta"><a href="{{ $latestPost.postUrl }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $latestPost.postUrl }} data-print-key="{{ . }}"{{ end }}>{{ $latestPost.postTitle }}</a></span>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
