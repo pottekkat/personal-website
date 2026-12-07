@@ -1,5 +1,6 @@
-/* The blogroll on /blogroll/: one entry per blog, the name in ink with its
-   feed icon, and its latest post under it like a meta line. */
+/* The blogroll on /blogroll/: one entry per blog, the name in ink, set like
+   a post's title in a list, with its feed icon, and its latest post under it
+   like a meta line. */
 .post-content ul.blogroll {
     display: flex;
     flex-direction: column;
@@ -10,16 +11,6 @@
 
 .post-content ul.blogroll > li {
     margin-top: 0;
-}
-
-.blogroll-name,
-.blogroll-meta {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
-
-.blogroll-name {
-    font-size: 16px;
-    font-weight: 500;
 }
 
 /* Names and feed icons skip the body-link underline: the list is an index,
@@ -50,8 +41,19 @@
     }
 }
 
+/* Names are set like a post's title in a list: the heading face, bold, at
+   the subheading size, which drops to 18px on phones. They stay links, not
+   headings, so the page keeps one outline and no heading anchors. */
+.blogroll-name {
+    font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: var(--subheading-size);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
 .blogroll-meta {
     display: block;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: 14px;
     color: var(--secondary);
 }
@@ -59,8 +61,8 @@
 /* Three-quarters of the name's size, as on a section's title, so it sits
    centred on the name's letters. */
 .blogroll .rss-icon-link svg {
-    width: 12px;
-    height: 12px;
+    width: calc(var(--subheading-size) * 0.75);
+    height: calc(var(--subheading-size) * 0.75);
 }
 
 /* Keep a blog's name with its post when the page breaks. */
