@@ -10,16 +10,16 @@
 
 {{- if $randomPost -}}
   {{- if not (isset $randomPost "error") -}}
-<p><strong>Random pick</strong>: <a href="{{ $randomPost.postUrl }}" target="_blank" rel="noopener">{{ $randomPost.postTitle }}</a> by <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener">{{ $randomBlog.title }}</a></p>
+<p><strong>Random pick</strong>: <a href="{{ $randomPost.postUrl }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $randomPost.postUrl }} data-print-key="{{ . }}"{{ end }}>{{ $randomPost.postTitle }}</a> by <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $randomBlog.htmlURL }} data-print-key="{{ . }}"{{ end }}>{{ $randomBlog.title }}</a></p>
   {{- else -}}
-<p><strong>Random pick</strong>: <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener">{{ $randomBlog.title }}</a></p>
+<p><strong>Random pick</strong>: <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $randomBlog.htmlURL }} data-print-key="{{ . }}"{{ end }}>{{ $randomBlog.title }}</a></p>
   {{- end -}}
 {{- else -}}
-<p><strong>Random pick</strong>: <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener">{{ $randomBlog.title }}</a></p>
+<p><strong>Random pick</strong>: <a href="{{ $randomBlog.htmlURL }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $randomBlog.htmlURL }} data-print-key="{{ . }}"{{ end }}>{{ $randomBlog.title }}</a></p>
 {{- end -}}
 
-{{- /* One entry per blog, A-Z: the name and its domain, then a meta line
-       with the latest post, when it went up and the feed. */}}
+{{- /* One entry per blog, A-Z: the name and its domain, the feed, then
+       the latest post. */}}
 <ul class="blogroll" role="list">
   {{- range sort hugo.Data.blogroll.blogroll.feeds "title" }}
   {{- $blogTitle := .title }}
@@ -30,16 +30,13 @@
     {{- end }}
   {{- end }}
   <li>
-    <a class="blogroll-name" href="{{ .htmlURL }}" target="_blank" rel="noopener">{{ .title }}</a>
+    <a class="blogroll-name" href="{{ .htmlURL }}" target="_blank" rel="noopener"{{ with partial "print_key.html" .htmlURL }} data-print-key="{{ . }}"{{ end }}>{{ .title }}</a>
     <span class="blogroll-domain">{{ strings.TrimPrefix "www." (urls.Parse .htmlURL).Host }}</span>
-    <span class="blogroll-meta">
-      {{- if and $latestPost (not (isset $latestPost "error")) -}}
-      Latest: <a href="{{ $latestPost.postUrl }}" target="_blank" rel="noopener">{{ $latestPost.postTitle }}</a>
-      {{- /* Feeds write dates in many formats. Hugo wants a two-digit day in
-             "Sun, 6 Sep 2026", and a date it still can't read is left out. */}}
-      {{- with $latestPost.publishDate }}{{ with try (time (replaceRE `^(\w{3}), (\d) ` "$1, 0$2 " .)) }}{{ if not .Err }}{{ $t := .Value }} · <time datetime="{{ $t.Format "2006-01-02" }}">{{ $t.Format "Jan 2, 2006" }}</time>{{ end }}{{ end }}{{ end }} · {{ end -}}
-      <a href="{{ .xmlURL }}" target="_blank" rel="noopener">RSS</a>
-    </span>
+    {{- /* The feed icon from the section titles. */}}
+    <a href="{{ .xmlURL }}" target="_blank" rel="noopener" title="RSS" aria-label="{{ .title }} RSS" class="rss-icon-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></svg></a>
+    {{- if and $latestPost (not (isset $latestPost "error")) }}
+    <span class="blogroll-meta"><a href="{{ $latestPost.postUrl }}" target="_blank" rel="noopener"{{ with partial "print_key.html" $latestPost.postUrl }} data-print-key="{{ . }}"{{ end }}>{{ $latestPost.postTitle }}</a></span>
+    {{- end }}
   </li>
   {{- end }}
 </ul>

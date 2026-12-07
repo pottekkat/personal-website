@@ -1,5 +1,6 @@
 /* The blogroll on /blogroll/: one entry per blog, the name in ink with its
-   domain beside it, and a meta line under it like an archive entry. */
+   domain and feed icon beside it, and its latest post under it like a meta
+   line. */
 .post-content ul.blogroll {
     display: flex;
     flex-direction: column;
@@ -22,21 +23,29 @@
     font-weight: 500;
 }
 
-/* Names skip the body-link accent and underline: the list is an index, not
-   prose. :link leaves visited names to the purple visited rule, and the
-   hover rule has to follow because this one outranks the plain hover. The
-   body-link underline rule chains three :not()s, so only !important beats
-   it, as on the books table. */
-.post-content .blogroll-name {
+/* Names and feed icons skip the body-link underline: the list is an index,
+   not prose. The body-link rule chains three :not()s, so only !important
+   beats it, as on the books table. */
+.post-content .blogroll-name,
+.post-content .blogroll .rss-icon-link {
     box-shadow: none !important;
 }
 
+/* Names skip the accent too. :link leaves visited names to the purple
+   visited rule, and the hover rule has to follow because this one outranks
+   the plain body-link hover. */
 .post-content .blogroll-name:link {
     color: inherit;
 }
 
+/* The feed icon stays ink, like the one beside a section's title. */
+.post-content .blogroll .rss-icon-link:is(:link, :visited) {
+    color: var(--primary);
+}
+
 @media (hover: hover) {
-    .post-content .blogroll-name:hover {
+    .post-content .blogroll-name:hover,
+    .post-content .blogroll .rss-icon-link:is(:link, :visited):hover {
         color: var(--secondary);
     }
 }
@@ -53,4 +62,18 @@
     display: block;
     font-size: 14px;
     color: var(--secondary);
+}
+
+/* Sized to the name's text, and sat on its baseline. */
+.blogroll .rss-icon-link svg {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+}
+
+/* Keep a blog's name with its post when the page breaks. */
+@media print {
+    .post-content ul.blogroll > li {
+        break-inside: avoid;
+    }
 }
