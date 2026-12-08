@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T18:51:22.710040",
+  "lastUpdated": "2026-12-08T00:01:01.918637",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
-      "postUrl": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
-      "publishDate": "2026-12-05T23:57:34+00:00"
+      "postTitle": "A web app for running live transcription through Cohere Transcribe 2",
+      "postUrl": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+      "publishDate": "2026-12-07T21:46:56+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
