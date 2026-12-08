@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T00:01:01.918637",
+  "lastUpdated": "2026-12-08T22:03:52.108098",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "A web app for running live transcription through Cohere Transcribe 2",
-      "postUrl": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-      "publishDate": "2026-12-07T21:46:56+00:00"
+      "postTitle": "Quoting Anthropic",
+      "postUrl": "https://simonwillison.net/2026/Dec/8/anthropic/",
+      "publishDate": "2026-12-08T19:17:25+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -179,16 +179,16 @@
     {
       "blogTitle": "Uncharted Territories",
       "blogUrl": "https://unchartedterritories.tomaspueyo.com/",
-      "postTitle": "The Dawn of Magic",
-      "postUrl": "https://unchartedterritories.tomaspueyo.com/p/the-dawn-of-magic",
-      "publishDate": "Fri, 04 Dec 2026 12:02:28 GMT"
+      "postTitle": "Humanoid Robots: The End of Drudgery",
+      "postUrl": "https://unchartedterritories.tomaspueyo.com/p/humanoid-robots",
+      "publishDate": "Tue, 08 Dec 2026 18:25:33 GMT"
     },
     {
       "blogTitle": "Anil Dash",
       "blogUrl": "https://www.anildash.com",
-      "postTitle": "Introducing Dashboard Touch, a build-your-own version of Touch ID",
-      "postUrl": "https://anildash.com/2026/08/20/introducing-dashboard-touch/",
-      "publishDate": "2026-08-20T00:00:00Z"
+      "postTitle": "Why shaming people about AI slop isn\u2019t enough to stop Big AI",
+      "postUrl": "https://anildash.com/2026/08/21/ai-slop-and-shame/",
+      "publishDate": "2026-08-21T00:00:00Z"
     },
     {
       "blogTitle": "Dylan Araps",
