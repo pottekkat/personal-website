@@ -1,6 +1,11 @@
 {
-  "lastUpdated": "2026-12-07T16:53:29+05:30",
+  "lastUpdated": "2026-12-09T20:49:33+05:30",
   "entries": [
+    {
+      "hash": "79bbad5",
+      "date": "2026-12-09T20:48:48+05:30",
+      "message": "Added a new blog post about macml library."
+    },
     {
       "hash": "46afc92",
       "date": "2026-12-07T16:52:58+05:30",
