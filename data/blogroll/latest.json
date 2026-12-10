@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-08T22:03:52.108098",
+  "lastUpdated": "2026-12-10T01:04:32.297778",
   "posts": [
     {
       "blogTitle": "XKCD",
       "blogUrl": "https://xkcd.com/",
-      "postTitle": "the xkcd store is back",
-      "postUrl": "https://store.xkcd.com/",
-      "publishDate": "Thu, 03 Dec 2026 05:00:00 -0000"
+      "postTitle": "Restrictions",
+      "postUrl": "https://xkcd.com/3335/",
+      "publishDate": "Wed, 09 Dec 2026 05:00:00 -0000"
     },
     {
       "blogTitle": "David Heinemeier Hansson",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Quoting Anthropic",
-      "postUrl": "https://simonwillison.net/2026/Dec/8/anthropic/",
-      "publishDate": "2026-12-08T19:17:25+00:00"
+      "postTitle": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
+      "postUrl": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+      "publishDate": "2026-12-09T23:56:27+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -53,9 +53,8 @@
     {
       "blogTitle": "Kailash Nadh / Personal homepage",
       "blogUrl": "https://nadh.in/",
-      "postTitle": "Code is cheap. Show me the talk.",
-      "postUrl": "https://nadh.in/blog/code-is-cheap/",
-      "publishDate": "Fri, 30 Jan 2026 00:00:00 +0000"
+      "error": true,
+      "errorMessage": "HTTPSConnectionPool(host='nadh.in', port=443): Read timed out. (read timeout=30)"
     },
     {
       "blogTitle": "Stephen Diehl",
@@ -109,9 +108,9 @@
     {
       "blogTitle": "Orhun's Blog",
       "blogUrl": "https://blog.orhun.dev/",
-      "postTitle": "Today is my first day at JetBrains",
-      "postUrl": "https://blog.orhun.dev/jetbrains/",
-      "publishDate": "Mon, 01 Jun 2026 00:00:00 +0000"
+      "postTitle": "Eyes closed, terminal awake.",
+      "postUrl": "https://blog.orhun.dev/introducing-molerat/",
+      "publishDate": "Wed, 09 Dec 2026 00:00:00 +0000"
     },
     {
       "blogTitle": "Derek Sivers",
@@ -123,9 +122,9 @@
     {
       "blogTitle": "Maggie Appleton",
       "blogUrl": "https://maggieappleton.com/",
-      "postTitle": "Fortune Telling and Speculative Design",
-      "postUrl": "https://maggieappleton.com/fortune-telling",
-      "publishDate": "Wed, 04 Nov 2026 00:00:00 GMT"
+      "postTitle": "Speculative Design in Unreasonable Times",
+      "postUrl": "https://maggieappleton.com/unreasonable-times",
+      "publishDate": "Wed, 09 Dec 2026 00:00:00 GMT"
     },
     {
       "blogTitle": "Anton Zhiyanov",
@@ -151,9 +150,9 @@
     {
       "blogTitle": "The Elysian",
       "blogUrl": "https://www.elysian.press/",
-      "postTitle": "If you want a quieter place to read",
-      "postUrl": "https://elysian.press/essays/introducing-mea-media",
-      "publishDate": "Tue, 01 Dec 2026 16:04:28 +0000"
+      "postTitle": "Some of the best welfare states aren\u2019t countries",
+      "postUrl": "https://elysian.press/essays/introduction",
+      "publishDate": "Wed, 09 Dec 2026 13:00:00 +0000"
     },
     {
       "blogTitle": "The Palladium Letter",
@@ -186,9 +185,9 @@
     {
       "blogTitle": "Anil Dash",
       "blogUrl": "https://www.anildash.com",
-      "postTitle": "Why shaming people about AI slop isn\u2019t enough to stop Big AI",
-      "postUrl": "https://anildash.com/2026/08/21/ai-slop-and-shame/",
-      "publishDate": "2026-08-21T00:00:00Z"
+      "postTitle": "VC isn\u2019t VC anymore \u2014 understanding the rise of Cancer Capital",
+      "postUrl": "https://anildash.com/2026/09/02/cancer-capital/",
+      "publishDate": "2026-09-02T00:00:00Z"
     },
     {
       "blogTitle": "Dylan Araps",
