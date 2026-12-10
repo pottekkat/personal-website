@@ -1,6 +1,17 @@
 {
-  "last_updated": "2026-12-09T03:33:29.545746+05:30",
+  "last_updated": "2026-12-10T06:34:10.500190+05:30",
   "links": [
+    {
+      "id": "01m9cnk3rhsk0cxmp4pvdbz0jb",
+      "title": "AI made me quit my developer career",
+      "author": "Francesco Schwarz",
+      "source_url": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
+      "published_date": null,
+      "saved_at": "2026-12-09T11:19:31.280000+05:30",
+      "reading_time": "9 mins",
+      "category": "article",
+      "notes": "\"Because for me, the fun was never the result; it was the way there. Playing around with the weird quirks of HTML and CSS. Fiddling with a component’s API until it feels nice for whoever has to use it next. Going through eight different approaches to find the one that’s actually accessible. Testing on some strange old device just to make sure nothing falls apart.\""
+    },
     {
       "id": "01m981b6w8tss49a8mq7eh2bxb",
       "title": "The Full Johan Norberg: Sweden’s “Socialism,” the Loneliness \"Epidemic,” Degrowth and other Myths",
