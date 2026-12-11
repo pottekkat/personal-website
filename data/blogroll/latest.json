@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T01:04:32.297778",
+  "lastUpdated": "2026-12-11T03:47:01.091114",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
-      "postUrl": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
-      "publishDate": "2026-12-09T23:56:27+00:00"
+      "postTitle": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+      "postUrl": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+      "publishDate": "2026-12-10T23:29:13+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -53,8 +53,9 @@
     {
       "blogTitle": "Kailash Nadh / Personal homepage",
       "blogUrl": "https://nadh.in/",
-      "error": true,
-      "errorMessage": "HTTPSConnectionPool(host='nadh.in', port=443): Read timed out. (read timeout=30)"
+      "postTitle": "Code is cheap. Show me the talk.",
+      "postUrl": "https://nadh.in/blog/code-is-cheap/",
+      "publishDate": "Fri, 30 Jan 2026 00:00:00 +0000"
     },
     {
       "blogTitle": "Stephen Diehl",
@@ -157,9 +158,9 @@
     {
       "blogTitle": "The Palladium Letter",
       "blogUrl": "https://letter.palladiummag.com/",
-      "postTitle": "Mathematics Has Been Conquered",
-      "postUrl": "https://letter.palladiummag.com/p/mathematics-has-been-conquered",
-      "publishDate": "Sat, 05 Dec 2026 23:47:07 GMT"
+      "postTitle": "The Mint of Intelligence",
+      "postUrl": "https://letter.palladiummag.com/p/the-mint-of-intelligence",
+      "publishDate": "Thu, 10 Dec 2026 15:02:39 GMT"
     },
     {
       "blogTitle": "Pathless by Paul Millerd",
@@ -186,7 +187,7 @@
       "blogTitle": "Anil Dash",
       "blogUrl": "https://www.anildash.com",
       "postTitle": "VC isn\u2019t VC anymore \u2014 understanding the rise of Cancer Capital",
-      "postUrl": "https://anildash.com/2026/09/02/cancer-capital/",
+      "postUrl": "https://www.anildash.com/2026/09/02/cancer-capital/",
       "publishDate": "2026-09-02T00:00:00Z"
     },
     {
