@@ -233,4 +233,9 @@
         orphans: 3;
         widows: 3;
     }
+
+    /* Keep printed posts at 1.5 leading so paper page counts don't grow. */
+    :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary):where(:not(svg *, .mermaid *, figcaption, figcaption *, #chart-caption *, .highlight *, .alert-title, .question-title, [lang="ml"], [lang="ml"] *)) {
+        line-height: 1.5;
+    }
 }

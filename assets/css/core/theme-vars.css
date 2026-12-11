@@ -10,13 +10,14 @@
     --title-size: 30px;
     --heading-size: 26px;
     --subheading-size: 20px;
+    --prose-size: 19px;
     --radius: 0;
     --theme: rgb(255, 255, 255);
     /* The page behind the content: --theme warmed a little. A plain color,
        because iOS 17 can't read a relative one and would drop the whole
        background, image included. */
     --paper: rgb(252, 243, 234);
-    --content-background-color: rgba(255, 255, 255, .95);
+    --content-background-color: rgb(255, 255, 255);
     --entry: rgb(248, 244, 239);
     --primary: rgba(30, 30, 30, 0.87);
     --secondary: rgb(112, 112, 112);
@@ -60,12 +61,12 @@
 @media screen {
     .dark {
         --theme: rgb(17,17,17);
-        --content-background-color: rgba(22, 22, 22, .9);
+        --content-background-color: rgb(22, 22, 22);
         --entry: rgb(33, 33, 33);
         --primary: rgb(241, 241, 241);
         --secondary: rgb(180, 180, 180);
         --tertiary: rgb(33, 33, 33);
-        --content: rgb(216, 216, 216);
+        --content: rgb(210, 210, 210);
         --hljs-bg: rgb(23, 23, 23);
         --code-bg: rgb(33, 33, 33);
         --inline-code-bg: rgb(255, 127, 80);
