@@ -73,30 +73,42 @@
     color: var(--content);
 }
 
-/* Body text is Newsreader at 20px. Its small x-height makes 20px read the
-   same size as most serifs at 18px. Only the running text changes:
-   headings, captions, controls, code, diagrams and Malayalam keep their own
-   fonts, as do the blocks that reuse .post-content (webmentions, print
-   links, the books table). The subscribe box after a post is body text too,
-   so it takes the serif. :where() keeps this at zero
-   specificity so any rule that sets its own font or size still wins.
-   The two variables size inline code and math inside body text; the code
-   and KaTeX rules read them and fall back to their usual em sizes.
-   Code at 0.7em (14px) keeps JetBrains Mono's lowercase a little shorter
-   than Newsreader's. Math at 1em matches it: KaTeX's x-height (.431) is
-   Newsreader's (.426), so its own 1.21em would stand a size too big. */
+/* Light-on-dark serifs bloom under macOS subpixel/stem dilation; grayscale
+   antialiasing keeps thin horizontal strokes and stems balanced, matching
+   header.css. */
+@media screen {
+    .dark .post-content {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Body text is Charis (loaded as 'Body Serif', see fonts.css) at 19px (17px
+   on phones) with line-height 1.58 (1.52 on phones, 1.5 in print). Its sturdy
+   low-contrast strokes and 0.482 x-height hold up across light/dark modes and
+   external displays, and it supplies IPA and ₹ natively. Only the running
+   text changes: headings, captions, controls, code, diagrams and Malayalam
+   keep their own fonts, as do blocks that reuse .post-content (webmentions,
+   print links, the books table). :where() keeps this at zero specificity so
+   any rule that sets its own font or size still wins. */
 :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary):where(:not(svg *, .mermaid *, figcaption, figcaption *, #chart-caption *, .highlight *, .alert-title, .question-title, [lang="ml"], [lang="ml"] *)) {
-    font-family: 'Newsreader', 'Newsreader IPA', 'Newsreader Fallback', serif;
-    font-size: 20px;
-    line-height: 1.5;
-    --prose-code-size: 0.7em;
-    --prose-math-size: 1em;
+    font-family: 'Body Serif', 'Body Serif Fallback', Charter, Georgia, serif;
+    font-size: var(--prose-size, 19px);
+    line-height: 1.58;
+    --prose-code-size: 0.78em;
+    --prose-math-size: 1.08em;
+}
+
+@media screen and (max-width: 500px) {
+    :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(p, li, blockquote, dd, dt, td, details, summary):where(:not(svg *, .mermaid *, figcaption, figcaption *, #chart-caption *, .highlight *, .alert-title, .question-title, [lang="ml"], [lang="ml"] *)) {
+        line-height: 1.52;
+    }
 }
 
 /* Table cells sit a step below body text, so rows of short values stay
    short and wide tables wrap less. */
 :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(td):where(:not(.highlight *, [lang="ml"], [lang="ml"] *)) {
-    font-size: 18px;
+    font-size: 17px;
 }
 
 /* Where body text holds something set in its own size, the variables stop
@@ -106,11 +118,11 @@
     --prose-math-size: initial;
 }
 
-/* Table headers take the serif face at 15.5px, which matches the x-height
-   the 14px headers had in Inter and Source Serif. */
+/* Table headers take the serif face at 14px, matching the x-height of the
+   earlier headers in Inter and Source Serif. */
 :where(.post-content:not(#webmentions-container, .print-links, .books-table)) :where(th):where(:not([lang="ml"], [lang="ml"] *)) {
-    font-family: 'Newsreader', 'Newsreader IPA', 'Newsreader Fallback', serif;
-    --prose-th-size: 15.5px;
+    font-family: 'Body Serif', 'Body Serif Fallback', Charter, Georgia, serif;
+    --prose-th-size: 14px;
 }
 
 /* Captions, labels, buttons and code blocks inside a list item or quote
@@ -122,7 +134,7 @@
 }
 
 /* Malayalam inside body text is set at 17px, where Manjari's letters stand
-   as tall as Newsreader's lowercase at 20px. */
+   as tall as Charis's lowercase at 19px. */
 :where(.post-content) :where(p, li, blockquote, dd, dt, td, details, summary) :where([lang="ml"]) {
     font-size: 17px;
 }
@@ -138,7 +150,7 @@
 .post-content h4,
 .post-content h5,
 .post-content h6 {
-    margin: 24px 0 16px;
+    margin: 32px 0 10px;
 }
 
 /* Jumping to a heading or footnote leaves room above it instead of
@@ -162,24 +174,34 @@
 }
 
 .post-content h2 {
-    margin: 32px auto 24px;
+    margin: 44px auto 14px;
     font-size: var(--heading-size);
 }
 
+.post-content h2 + h3 {
+    margin-top: 16px;
+}
+
 .post-content h3 {
-    font-size: var(--subheading-size);
+    font-size: 22px;
+}
+
+@media screen and (max-width: 500px) {
+    .post-content h3 {
+        font-size: 19.5px;
+    }
 }
 
 .post-content h4 {
-    font-size: 16px;
+    font-size: 18px;
 }
 
 .post-content h5 {
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .post-content h6 {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 /* The addresses of numbered links, for print only (print.css). */
@@ -305,7 +327,7 @@
 }
 
 .post-content li {
-    margin-top: 5px;
+    margin-top: 8px;
 }
 
 /* This adds a margin to the top of the images in a list because the next line
