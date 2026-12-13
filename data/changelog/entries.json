@@ -1,6 +1,56 @@
 {
-  "lastUpdated": "2026-12-09T20:49:33+05:30",
+  "lastUpdated": "2026-12-13T14:23:19+05:30",
   "entries": [
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Updated body font to Charis and improved typography."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Modified font styles and sizes in CSS files."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Adjusted print styles for better readability."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Added prose size variable for consistent text sizing."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Set prose size for responsive design in zmedia."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Updated font information in the about page."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Modified font preload links in the head template."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Renamed Charis license file for clarity."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Removed outdated Newsreader font license."
+    },
+    {
+      "hash": "093866a",
+      "date": "2026-12-12T15:22:13+05:30",
+      "message": "Updated README with license information."
+    },
     {
       "hash": "79bbad5",
       "date": "2026-12-09T20:48:48+05:30",
