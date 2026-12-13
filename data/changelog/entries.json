@@ -1,6 +1,11 @@
 {
-  "lastUpdated": "2026-12-13T14:36:54+05:30",
+  "lastUpdated": "2026-12-13T14:59:57+05:30",
   "entries": [
+    {
+      "hash": "d9bbbe0",
+      "date": "2026-12-13T14:59:21+05:30",
+      "message": "Updated workflow to ensure one changelog entry per commit."
+    },
     {
       "hash": "093866a",
       "date": "2026-12-12T15:22:13+05:30",
