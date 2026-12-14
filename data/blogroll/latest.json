@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-11T03:47:01.091114",
+  "lastUpdated": "2026-12-14T02:09:19.965495",
   "posts": [
     {
       "blogTitle": "XKCD",
       "blogUrl": "https://xkcd.com/",
-      "postTitle": "Restrictions",
-      "postUrl": "https://xkcd.com/3335/",
-      "publishDate": "Wed, 09 Dec 2026 05:00:00 -0000"
+      "postTitle": "Christmas Shipping",
+      "postUrl": "https://store.xkcd.com/",
+      "publishDate": "Thu, 10 Dec 2026 05:00:00 -0000"
     },
     {
       "blogTitle": "David Heinemeier Hansson",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
-      "postUrl": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
-      "publishDate": "2026-12-10T23:29:13+00:00"
+      "postTitle": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+      "postUrl": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+      "publishDate": "2026-12-13T23:45:15+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -130,9 +130,9 @@
     {
       "blogTitle": "Anton Zhiyanov",
       "blogUrl": "https://antonz.org/",
-      "postTitle": "Minimal dark mode styles for Hacker News",
-      "postUrl": "https://antonz.org/hn-dark-mode/",
-      "publishDate": "Wed, 02 Dec 2026 04:00:00 +0000"
+      "postTitle": "Go talks catalog",
+      "postUrl": "https://antonz.org/go-talks/",
+      "publishDate": "Sat, 12 Dec 2026 12:00:00 +0000"
     },
     {
       "blogTitle": "Andrew's Blog",
