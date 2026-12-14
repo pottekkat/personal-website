@@ -454,15 +454,24 @@
     border: 1px solid var(--secondary);
 }
 
+/* Fixed px so fenced code blocks stay one size inside lists, quotes and tabs,
+   matching inline code's scale without triggering 72-80 col scrollbars. */
 .post-content pre code {
     display: block;
     margin: auto 0;
     padding: 10px;
+    font-size: 14px;
     color: var(--content);
     background: var(--hljs-bg) !important;
     border-radius: var(--radius);
     overflow-x: auto;
     word-break: break-all;
+}
+
+@media screen and (max-width: 500px) {
+    .post-content pre code {
+        font-size: 13px;
+    }
 }
 
 /* Grid so every line stretches to the widest line, letting a highlighted line's
@@ -866,7 +875,7 @@ codapi-snippet codapi-toolbar button:after {
     position: relative;
     padding: 8px 12px;
     color: var(--content);
-    font-size: 0.8em;
+    font-size: 13px;
     background-color: var(--code-bg);
     border-radius: var(--radius) var(--radius) 0 0;
     margin-bottom: calc(var(--gap)/5);
