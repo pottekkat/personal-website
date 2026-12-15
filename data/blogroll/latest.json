@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T02:09:19.965495",
+  "lastUpdated": "2026-12-15T07:55:51.892781",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
-      "postUrl": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
-      "publishDate": "2026-12-13T23:45:15+00:00"
+      "postTitle": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
+      "postUrl": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+      "publishDate": "2026-12-14T23:52:55+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -130,9 +130,9 @@
     {
       "blogTitle": "Anton Zhiyanov",
       "blogUrl": "https://antonz.org/",
-      "postTitle": "Go talks catalog",
-      "postUrl": "https://antonz.org/go-talks/",
-      "publishDate": "Sat, 12 Dec 2026 12:00:00 +0000"
+      "postTitle": "Random numbers in SQLite",
+      "postUrl": "https://antonz.org/sqlean-rand/",
+      "publishDate": "Mon, 14 Dec 2026 14:00:00 +0000"
     },
     {
       "blogTitle": "Andrew's Blog",
