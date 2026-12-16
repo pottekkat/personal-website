@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-16T04:51:55.673785",
+  "lastUpdated": "2026-12-16T20:02:18.393733",
   "posts": [
     {
       "blogTitle": "XKCD",
       "blogUrl": "https://xkcd.com/",
-      "postTitle": "Christmas Shipping",
-      "postUrl": "https://store.xkcd.com/",
-      "publishDate": "Thu, 10 Dec 2026 05:00:00 -0000"
+      "postTitle": "Internet Friends",
+      "postUrl": "https://xkcd.com/3338/",
+      "publishDate": "Wed, 16 Dec 2026 05:00:00 -0000"
     },
     {
       "blogTitle": "David Heinemeier Hansson",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
-      "postUrl": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
-      "publishDate": "2026-12-15T23:54:07+00:00"
+      "postTitle": "datasette 1.0a49",
+      "postUrl": "https://simonwillison.net/2026/Dec/16/datasette/",
+      "publishDate": "2026-12-16T05:30:37+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -95,8 +95,9 @@
     {
       "blogTitle": "Kaazhchakal",
       "blogUrl": "https://yezhuvath.com/",
-      "error": true,
-      "errorMessage": "403 Forbidden (feedparser)"
+      "postTitle": "Van Gogh Museum, Amsterdam",
+      "postUrl": "https://yezhuvath.com/2026/12/06/van-gogh-museum-amsterdam/",
+      "publishDate": "Sat, 05 Dec 2026 18:42:59 +0000"
     },
     {
       "blogTitle": "Tangled Bytes",
@@ -150,9 +151,9 @@
     {
       "blogTitle": "The Elysian",
       "blogUrl": "https://www.elysian.press/",
-      "postTitle": "Some of the best welfare states aren\u2019t countries",
-      "postUrl": "https://elysian.press/essays/introduction",
-      "publishDate": "Wed, 09 Dec 2026 13:00:00 +0000"
+      "postTitle": "The Mormons built their own state on the American frontier",
+      "postUrl": "https://elysian.press/essays/the-mormons-built-their-own-state",
+      "publishDate": "Wed, 16 Dec 2026 13:00:00 +0000"
     },
     {
       "blogTitle": "The Palladium Letter",
