@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T07:55:51.892781",
+  "lastUpdated": "2026-12-16T04:51:55.673785",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
-      "postUrl": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
-      "publishDate": "2026-12-14T23:52:55+00:00"
+      "postTitle": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "postUrl": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+      "publishDate": "2026-12-15T23:54:07+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -95,9 +95,8 @@
     {
       "blogTitle": "Kaazhchakal",
       "blogUrl": "https://yezhuvath.com/",
-      "postTitle": "Van Gogh Museum, Amsterdam",
-      "postUrl": "https://yezhuvath.com/2026/12/06/van-gogh-museum-amsterdam/",
-      "publishDate": "Sat, 05 Dec 2026 18:42:59 +0000"
+      "error": true,
+      "errorMessage": "403 Forbidden (feedparser)"
     },
     {
       "blogTitle": "Tangled Bytes",
@@ -179,16 +178,16 @@
     {
       "blogTitle": "Uncharted Territories",
       "blogUrl": "https://unchartedterritories.tomaspueyo.com/",
-      "postTitle": "Humanoid Robots: The End of Drudgery",
-      "postUrl": "https://unchartedterritories.tomaspueyo.com/p/humanoid-robots",
-      "publishDate": "Tue, 08 Dec 2026 18:25:33 GMT"
+      "postTitle": "The Singularity Is Near. Do You Live Accordingly?",
+      "postUrl": "https://unchartedterritories.tomaspueyo.com/p/live-by-the-singularity",
+      "publishDate": "Tue, 15 Dec 2026 13:02:08 GMT"
     },
     {
       "blogTitle": "Anil Dash",
       "blogUrl": "https://www.anildash.com",
-      "postTitle": "VC isn\u2019t VC anymore \u2014 understanding the rise of Cancer Capital",
-      "postUrl": "https://www.anildash.com/2026/09/02/cancer-capital/",
-      "publishDate": "2026-09-02T00:00:00Z"
+      "postTitle": "Cancer Capital: VC didn\u2019t use to work like this",
+      "postUrl": "https://www.anildash.com/2026/09/04/vc-didnt-use-to-work-like-this/",
+      "publishDate": "2026-09-04T00:00:00Z"
     },
     {
       "blogTitle": "Dylan Araps",
