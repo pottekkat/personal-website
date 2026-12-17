@@ -1,6 +1,61 @@
 {
-  "last_updated": "2026-12-17T01:31:54.127017+05:30",
+  "last_updated": "2026-12-17T22:23:22.860849+05:30",
   "links": [
+    {
+      "id": "01ma1qqysqaz93r8xqx50npchs",
+      "title": "സ്കൂളിൽ പഠിപ്പിക്കാത്ത കേരള ചരിത്രം ഒരു കഥ പോലെ | Untold History of Kerala in 2 Hours",
+      "author": "Sharique Samsudheen",
+      "source_url": "https://www.youtube.com/watch?v=OlzxjMvCKyg",
+      "published_date": "2026-12-05",
+      "saved_at": "2026-12-17T15:41:10.263000+05:30",
+      "reading_time": null,
+      "category": "video",
+      "notes": ""
+    },
+    {
+      "id": "01ma1dat3v1nq20zvzapzbf3x1",
+      "title": "Making sense of Kerala’s unruly, beloved film festival that booed Adoor Gopalakrishnan | The Indian Express",
+      "author": "Nidheesh MK",
+      "source_url": "https://indianexpress.com/article/opinion/columns/kerala-film-festival-booed-adoor-gopalakrishnan-padyatra-11006964/",
+      "published_date": "2026-12-15",
+      "saved_at": "2026-12-17T12:39:13.722000+05:30",
+      "reading_time": "7 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01ma12sn55vrqysg5jhanfp3xx",
+      "title": "Go vs Rust: What happens under the hood",
+      "author": "planetscale.com",
+      "source_url": "https://planetscale.com/blog/go-vs-rust",
+      "published_date": "2026-12-16",
+      "saved_at": "2026-12-17T09:35:05.828000+05:30",
+      "reading_time": "13 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01ma11fg52me92fs8nczf8mcyx",
+      "title": "Approaching 30",
+      "author": "Alexey Guzey",
+      "source_url": "https://guzey.com/approaching-30/",
+      "published_date": "2026-12-16",
+      "saved_at": "2026-12-17T09:12:04.449000+05:30",
+      "reading_time": "5 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01ma05bq4cjxqxg17zg3vftfsc",
+      "title": "Internet Friends",
+      "author": "xkcd.com",
+      "source_url": "https://xkcd.com/3338/",
+      "published_date": "2026-12-16",
+      "saved_at": "2026-12-17T01:00:37.397000+05:30",
+      "reading_time": "1 min",
+      "category": "rss",
+      "notes": ""
+    },
     {
       "id": "01ma02wpytqtw8j57e628pny7n",
       "title": "Why I Believe Anthropic Is Not Trustworthy",
