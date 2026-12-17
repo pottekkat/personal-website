@@ -53,6 +53,14 @@ jobs:
           restore-keys: |
             indexnow-sitemap-
 
+      - name: Restore Webmention baseline
+        uses: actions/cache/restore@v4
+        with:
+          path: .webmention
+          key: webmention-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            webmention-sitemap-
+
       - name: Deploy to Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -81,3 +89,23 @@ jobs:
         with:
           path: .indexnow
           key: indexnow-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Notifies the sites linked from new or edited pages. Failed receivers
+      # only warn; the baseline moves on so they aren't retried forever.
+      - name: Send Webmentions
+        id: webmention
+        continue-on-error: true
+        run: node scripts/send-webmentions.mjs --previous .webmention/sitemap.xml --current public/sitemap.xml
+
+      - name: Record Webmention baseline
+        if: steps.webmention.outcome == 'success'
+        run: |
+          mkdir -p .webmention
+          cp public/sitemap.xml .webmention/sitemap.xml
+
+      - name: Save Webmention baseline
+        if: steps.webmention.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .webmention
+          key: webmention-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
