@@ -1,6 +1,11 @@
 {
-  "lastUpdated": "2026-12-14T14:31:44+05:30",
+  "lastUpdated": "2026-12-17T10:47:10+05:30",
   "entries": [
+    {
+      "hash": "38cb117",
+      "date": "2026-12-17T10:15:54+05:30",
+      "message": "Updated breadcrumbs to show only parent pages as links."
+    },
     {
       "hash": "2daa100",
       "date": "2026-12-14T14:31:10+05:30",
