@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T20:02:18.393733",
+  "lastUpdated": "2026-12-17T16:53:51.077641",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "datasette 1.0a49",
-      "postUrl": "https://simonwillison.net/2026/Dec/16/datasette/",
-      "publishDate": "2026-12-16T05:30:37+00:00"
+      "postTitle": "Datasette Enrichments (Datasette Advent Day 16)",
+      "postUrl": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+      "publishDate": "2026-12-16T23:54:15+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
