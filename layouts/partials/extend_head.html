@@ -1,3 +1,10 @@
 {{- /* Webmention endpoint */ -}}
 {{- $domain := site.Params.webmentionDomain | default (urls.Parse site.BaseURL).Hostname -}}
 <link rel="webmention" href="https://webmention.io/{{ $domain }}/webmention" />
+
+{{- /* Mastodon's author attribution: link previews of this site show "More from
+       @handle". Takes effect once the domain is listed under Profile >
+       Verification > Author attribution on that account. */ -}}
+{{- with site.Params.fediverseCreator }}
+<meta name="fediverse:creator" content="{{ . }}">
+{{- end }}
