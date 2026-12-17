@@ -106,7 +106,13 @@
           {{- if ne $wmProperty "repost-of" -}}
             {{- if ne $wmProperty "bookmark-of" -}}
               {{- /* Default: mention-of, in-reply-to - show content */ -}}
-              {{- with $content.html | replaceRE `\sclass\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)` "" | safeHTML -}}
+              {{- /* Drop the sender's class attributes, or their microformats (h-card,
+                     u-mention, p-category) parse as part of this page's h-entry. The
+                     match starts at a tag and steps over whole double-quoted attributes
+                     (webmention.io serializes that way), so it never begins inside a
+                     value or eats a closing quote; an unquoted or single-quoted
+                     attribute stops it and the class stays, which is only cosmetic. */ -}}
+              {{- with $content.html | replaceRE `(?i)(<[a-z][a-z0-9-]*(?:\s+[^\s"'<>/=]+(?:\s*=\s*"[^"]*")?)*?)\s+class\s*=\s*"[^"]*"` "${1}" | safeHTML -}}
         <p>{{ . | truncate 256 }}</p>
               {{- end -}}
             {{- end -}}
