@@ -1,23 +1,14 @@
 {{- if (.Param "ShowBreadCrumbs") -}}
+{{- /* Parents only. The page's own title is the h1 right below, so repeating it
+       here just pushed the headline down, three lines on a phone for a long post
+       title. A top-level page has no parent but Home, which the site name in the
+       header already links to, so it gets no trail at all. */ -}}
+{{- with partial "breadcrumb_parents.html" . }}
 <div class="breadcrumbs">
-    {{- $url := replace .Parent.Permalink (printf "%s" site.BaseURL) "" }}
-    {{- $lang_url := strings.TrimPrefix (printf "%s/" .Lang) $url -}}
-
     <a href="{{ "" | relLangURL }}">{{ i18n "home" | default "Home" }}</a>
-    {{- $scratch := newScratch }}
-    {{- range $index, $element := split $lang_url "/" }}
-
-    {{- $scratch.Add "path" (printf "%s/" $element )}}
-    {{- $bc_pg := site.GetPage ($scratch.Get "path") -}}
-
-    {{- if (and ($bc_pg) (gt (len . ) 0))}}
-    {{- print "&nbsp;»&nbsp;" | safeHTML -}}<a href="{{ $bc_pg.Permalink }}">{{ $bc_pg.Name }}</a>
+    {{- range . }}
+    {{- print "&nbsp;»&nbsp;" | safeHTML -}}<a href="{{ .Permalink }}">{{ .Name }}</a>
     {{- end }}
-
-    {{- end -}}
-    {{- /* Don't show title for individual notes (IndieWeb pattern), but show it for notes list page */ -}}
-    {{- if or (ne .Type "notes") (eq .Kind "section") -}}
-    {{- print "&nbsp;»&nbsp;" | safeHTML -}}<span>{{ if and (eq .Kind "term") (ne .Type "places") }}{{ .Name }}{{ else }}{{ .Title }}{{ end }}</span>
-    {{- end -}}
 </div>
+{{- end }}
 {{- end -}}

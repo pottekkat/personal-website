@@ -58,7 +58,7 @@
     margin-bottom: 20px;
 }
 
-/* Parent crumbs are links and carry the accent; the current page stays grey. */
+/* Every crumb is a parent page, so each is a link in the accent; only the » separators stay grey. */
 .breadcrumbs a {
     color: var(--accent);
 }
