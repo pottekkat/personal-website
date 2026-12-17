@@ -1,0 +1,15 @@
+{{- /* The pages above this one, top level first, leaving out Home and the page
+       itself. breadcrumbs.html draws the visible trail from it and schema_json.html
+       the BreadcrumbList, so the two always list the same pages. */ -}}
+{{- $parents := slice }}
+{{- with .Parent }}
+  {{- $url := strings.TrimPrefix (printf "%s/" $.Lang) (replace .Permalink site.BaseURL "") }}
+  {{- $path := "" }}
+  {{- range split $url "/" }}
+    {{- if . }}
+      {{- $path = printf "%s%s/" $path . }}
+      {{- with site.GetPage $path }}{{ $parents = $parents | append . }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $parents }}
