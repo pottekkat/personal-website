@@ -22,6 +22,7 @@
         <span class="p-name">{{ site.Params.author.name }}</span>
       </a>
       <a class="u-url" href="{{ .Permalink }}" style="display: none;">{{ replaceRE `^https?://` "" .Permalink }}</a>
+      {{- partial "syndication.html" . }}
       {{- partial "translation_list.html" . -}}
       {{- partial "post_canonical.html" . -}}
     </div>

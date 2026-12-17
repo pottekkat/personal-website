@@ -1,0 +1,8 @@
+{{- /* POSSE copies of this page, listed in front matter as
+       syndication: ["https://floss.social/@pottekkat/123", ...]
+       Hidden like the other h-entry metadata: u-syndication tells Bridgy and
+       other IndieWeb readers where the copies live, so replies and likes on
+       them can be matched back to this page. */ -}}
+{{- range .Params.syndication }}
+<a class="u-syndication" href="{{ . }}" style="display: none;"></a>
+{{- end -}}
