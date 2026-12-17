@@ -3,7 +3,7 @@
   This must appear BEFORE e-content per microformats2 spec
 */ -}}
 
-{{- if .Params.response -}}
+{{- if (index (.Params.response | default dict) "type") -}}
   {{- $responseType := .Params.response.type -}}
   {{- $responseUrl := .Params.response.url -}}
   {{- $responseName := .Params.response.name | default $responseUrl -}}

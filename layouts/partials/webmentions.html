@@ -106,7 +106,7 @@
           {{- if ne $wmProperty "repost-of" -}}
             {{- if ne $wmProperty "bookmark-of" -}}
               {{- /* Default: mention-of, in-reply-to - show content */ -}}
-              {{- with $content.html | safeHTML -}}
+              {{- with $content.html | replaceRE `\sclass\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)` "" | safeHTML -}}
         <p>{{ . | truncate 256 }}</p>
               {{- end -}}
             {{- end -}}
