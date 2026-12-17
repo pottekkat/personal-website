@@ -361,9 +361,17 @@ jobs:
           while IFS= read -r NOTE_URL; do
             if [ -n "$NOTE_URL" ]; then
               echo "Sending to Bridgy: $NOTE_URL"
-              curl -s -X POST https://brid.gy/publish/webmention \
-                -d "source=${NOTE_URL}" \
-                -d "target=https://brid.gy/publish/mastodon"
+              # Bridgy answers 201 with the new post's URL in "url"; add that
+              # to the note's front matter as syndication. A repeat publish
+              # of the same note is refused, so an edit doesn't post twice.
+              STATUS=$(curl -sS -o /tmp/bridgy.json -w '%{http_code}' -X POST https://brid.gy/publish/webmention \
+                --data-urlencode "source=${NOTE_URL}" \
+                --data-urlencode "target=https://brid.gy/publish/mastodon" || echo 000)
+              echo "Bridgy HTTP ${STATUS}: $(head -c 500 /tmp/bridgy.json 2>/dev/null)"
+              case "$STATUS" in
+                2*) ;;
+                *) echo "::warning title=Bridgy::${NOTE_URL} was not published (HTTP ${STATUS})" ;;
+              esac
               sleep 2
             fi
           done < /tmp/note_urls.txt
