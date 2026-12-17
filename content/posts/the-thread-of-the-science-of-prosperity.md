@@ -28,6 +28,9 @@ fmContentType: Post (default)
 
 The second book of _The Nitopadesha_, _The Thread of the Science of Prosperity_, reads like a lost economics textbook. It walks us through the intricacies of the markets, covering supply and demand, prices, opportunity costs, and even the management of public goods.
 
+> [!NOTE]
+> This book is a work of fiction. But I like to believe in serendipity and see this work with all the weight of ancient wisdom. Keep the lore going.
+
 As I mentioned in the first part of this series, reading _The Nitopadesha_ is quite humbling and strangely infuriating when you realize our ancestors understood more about economics than most modern politicians. Seeing this ancient wisdom get so much right while contemporary policymakers fumble through bad assumptions and worse decisions is surreal.
 
 Perhaps our leaders would be better at their jobs if they paused to listen to what Bellikota, the cat, had to say:

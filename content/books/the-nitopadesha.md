@@ -22,4 +22,7 @@ bookMeta:
 
 _**The Nitopadesha**_ is a collection of interwoven, _Panchatantra_-esque stories filled with talking animals and shrewd moral lessons. Beneath these fables lie deep insights into governance, economics, and statecraft—ideas that still resonate in contemporary economics textbooks nearly two millennia later.
 
+> [!NOTE]
+> This book is a work of fiction. But I like to believe in serendipity and see this work with all the weight of ancient wisdom. Keep the lore going.
+
 _Read my complete, four-part review [here](/series/the-nitopadesha/)_.

@@ -33,6 +33,9 @@ Thus was born _**The Nitopadesha**_—a collection of interwoven, _Panchatantra_
 
 By sheer chance, a _Tocharian_ translation of _The Nitopadesha_ survived the destruction of Takshashila and, centuries later, found its way to **Professor Asfandyar, a scholar from Afghanistan**. In what can only be called an improbable twist of fate, he handed it to **Nitin Pai of The Takshashila Institution**, a modern-day policy wonk who, much like his namesake Nitina, was dedicated to teaching the art of statecraft.
 
+> [!NOTE]
+> This book is a work of fiction. But I like to believe in serendipity and see this work with all the weight of ancient wisdom. Keep the lore going.
+
 Reading _[The Nitopadesha](https://www.goodreads.com/book/show/75515336-the-nitopadesha)_ today feels almost surreal. Many of its ideas align with what we now understand in economics and governance, as if its wisdom has quietly shaped societies for centuries. Roman historians like Tacitus may have drawn from Nitina's teachings while shaping the very foundations of Western political thought. The subcontinent, however, has largely forgotten these lessons.
 
 _Until now._
