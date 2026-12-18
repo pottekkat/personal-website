@@ -45,6 +45,8 @@ import { join, dirname } from "node:path";
 import { parseArgs } from "node:util";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
+import http from "node:http";
+import https from "node:https";
 
 const { values: opts } = parseArgs({
   options: {
@@ -108,30 +110,102 @@ function readTargets(file) {
   }
 }
 
-// HTML scanning. Not a full parser, but tag-aware: a start tag runs to the
-// first ">" outside a quoted value, and script/style/template bodies and
-// comments are dropped first, so a "rel=webmention" or "class=u-url" inside a
-// string or an attribute value is never read as markup.
-const stripInert = (html) =>
-  html
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<(script|style|template|textarea)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>/gi, "");
-// Every start tag is matched, then filtered by name: matching only <a> would
-// let a scan begin inside another tag's quoted value, as in title="<a ...>".
+// HTML scanning, in one forward pass so the cost stays linear in the page
+// size: target pages are other people's HTML, and a backtracking regex over 2MB
+// of unclosed "<script" or '"' runs for minutes. Not a full parser, but it
+// follows the tokenizer where it matters here:
+// - a tag runs to the first ">" outside a quoted value; an unclosed quote or
+//   tag swallows the rest of the page, as it does in a browser;
+// - comments and the bodies of script, style, template, textarea and title
+//   are skipped, so a "rel=webmention" in a string is never read as markup;
+// - an "<a" inside another tag's attribute value is part of that value.
+const RAW_TEXT = new Set(["script", "style", "template", "textarea", "title"]);
+function scanTags(html) {
+  const out = [];
+  const name = /[a-z][a-z0-9-]*/iy;
+  let lower = null;
+  let i = 0;
+  while ((i = html.indexOf("<", i)) !== -1) {
+    if (html.startsWith("<!--", i)) {
+      const e = html.indexOf("-->", i + 4);
+      if (e === -1) break;
+      i = e + 3;
+      continue;
+    }
+    if (html[i + 1] === "!" || html[i + 1] === "?") {
+      const e = html.indexOf(">", i); // <!doctype>, bogus comments
+      if (e === -1) break;
+      i = e + 1;
+      continue;
+    }
+    const isEnd = html[i + 1] === "/";
+    name.lastIndex = i + 1 + isEnd;
+    const m = name.exec(html);
+    if (!m) {
+      i++;
+      continue;
+    }
+    let k = name.lastIndex;
+    while (k < html.length && html[k] !== ">") {
+      if (html[k] === '"' || html[k] === "'") {
+        const q = html.indexOf(html[k], k + 1);
+        if (q === -1) k = html.length;
+        else k = q + 1;
+      } else k++;
+    }
+    if (k >= html.length) break;
+    const tagName = m[0].toLowerCase();
+    out.push({ name: isEnd ? "/" + tagName : tagName, tag: html.slice(i, k + 1), index: i });
+    i = k + 1;
+    if (!isEnd && RAW_TEXT.has(tagName)) {
+      lower ??= html.toLowerCase();
+      const e = lower.indexOf("</" + tagName, i);
+      if (e === -1) break;
+      i = e; // its end tag is read next
+    }
+  }
+  return out;
+}
 const startTags = (html, names) => {
   const want = names && new Set(names.split("|"));
-  return [...html.matchAll(/<([a-z][a-z0-9-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)]
-    .filter((m) => !want || want.has(m[1].toLowerCase()))
-    .map((m) => ({ tag: m[0], index: m.index }));
+  return scanTags(html).filter((t) => t.name[0] !== "/" && (!want || want.has(t.name)));
 };
+// Attributes of one start tag, first occurrence wins. A linear walk too, in
+// the tokenizer's terms: an unquoted value runs to whitespace, so the slash in
+// href=/p/> is part of the value.
+const WS = /[\t\n\f\r ]/;
 function attrs(tag) {
   const out = {};
-  // Only ">" goes: in href=/p/> the slash is part of the unquoted value, and a
-  // lone self-closing "/" matches no attribute name below.
-  const body = tag.replace(/^<[a-z0-9-]+/i, "").replace(/>$/, "");
-  for (const m of body.matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
-    const name = m[1].toLowerCase();
-    if (!(name in out)) out[name] = decodeEntities(m[2] ?? m[3] ?? m[4] ?? "");
+  const n = tag.length - 1; // the closing ">"
+  let i = 1;
+  while (i < n && !WS.test(tag[i]) && tag[i] !== "/") i++; // the tag name
+  while (i < n) {
+    if (WS.test(tag[i]) || tag[i] === "/") {
+      i++;
+      continue;
+    }
+    const from = i++; // a leading "=" belongs to the name
+    while (i < n && !WS.test(tag[i]) && tag[i] !== "/" && tag[i] !== "=") i++;
+    const key = tag.slice(from, i).toLowerCase();
+    let j = i;
+    while (j < n && WS.test(tag[j])) j++;
+    let value = "";
+    if (tag[j] === "=") {
+      j++;
+      while (j < n && WS.test(tag[j])) j++;
+      if (tag[j] === '"' || tag[j] === "'") {
+        const e = tag.indexOf(tag[j], j + 1);
+        const stop = e === -1 || e > n ? n : e;
+        value = tag.slice(j + 1, stop);
+        j = stop + 1;
+      } else {
+        const v = j;
+        while (j < n && !WS.test(tag[j])) j++;
+        value = tag.slice(v, j);
+      }
+      i = j;
+    }
+    if (!(key in out)) out[key] = decodeEntities(value);
   }
   return out;
 }
@@ -145,8 +219,9 @@ const sameDoc = (a, b) => {
 // The outbound links of one built entry, or null when the page isn't an
 // individual h-entry (lists, the about page).
 function linksOf(rawHtml, pageUrl) {
-  const html = stripInert(rawHtml);
-  const all = startTags(html);
+  const html = rawHtml;
+  const scanned = scanTags(html);
+  const all = scanned.filter((t) => t.name[0] !== "/");
   // One h-entry, and a u-url pointing at this page. The footer h-card's u-url
   // (marked u-uid) is the home page's own URL, so it doesn't count.
   const isEntry = all.filter(({ tag }) => tokens(attrs(tag).class).includes("h-entry")).length === 1;
@@ -165,9 +240,10 @@ function linksOf(rawHtml, pageUrl) {
 
   const content = all.find(({ tag }) => tokens(attrs(tag).class).includes("e-content"));
   const start = content ? content.index : -1;
-  let end = html.search(/\sid\s*=\s*["']?webmentions-container\b/i);
-  if (end < start) end = html.indexOf("</article>", start);
-  if (end < start) end = html.length;
+  const stop =
+    all.find((t) => t.index > start && attrs(t.tag).id === "webmentions-container") ||
+    scanned.find((t) => t.index > start && t.name === "/article");
+  const end = stop ? stop.index : html.length;
 
   const out = new Set();
   const add = (href) => {
@@ -182,7 +258,7 @@ function linksOf(rawHtml, pageUrl) {
     if (u.hostname.replace(/^www\./, "") === site.hostname.replace(/^www\./, "")) return;
     out.add(u.href); // the fragment stays: receivers file post#a and post#b apart
   };
-  for (const { tag, index } of startTags(html, "a")) {
+  for (const { tag, index } of all.filter((t) => t.name === "a")) {
     const a = attrs(tag);
     const inContent = start >= 0 && index > start && index < end;
     const response = tokens(a.class).some((c) => ["u-in-reply-to", "u-like-of", "u-repost-of", "u-bookmark-of"].includes(c));
@@ -207,27 +283,53 @@ function privateIP(ip) {
   if (/^::ffff:[0-9a-f]+:[0-9a-f]+$/.test(v6) || v6.startsWith("64:ff9b:")) return true; // hex-form mapped: reject
   return v6 === "::" || v6 === "::1" || /^f[cd]/.test(v6) || /^fe[89ab]/.test(v6) || /^ff/.test(v6);
 }
-async function assertPublic(url) {
+// The addresses a URL's host resolves to, all of them public, or an error.
+async function publicAddresses(url) {
   const u = new URL(url);
   if (!/^https?:$/.test(u.protocol)) throw new Error(`not http(s): ${url}`);
   const host = u.hostname.replace(/^\[|\]$/g, "");
   if (host === "localhost" || host.endsWith(".localhost")) throw new Error(`private address: ${url}`);
-  const addrs = isIP(host) ? [{ address: host }] : await lookup(host, { all: true, verbatim: true });
+  const addrs = isIP(host) ? [{ address: host, family: isIP(host) }] : await lookup(host, { all: true, verbatim: true });
   if (!addrs.length || addrs.some((a) => privateIP(a.address))) throw new Error(`private address: ${url}`);
+  return addrs;
+}
+
+// One HTTP request, connected only to addresses publicAddresses() checked.
+// fetch() would resolve the name again when it connects, and a DNS answer
+// that changes in between (rebinding) could point that second lookup at the
+// runner's own network. Passing the checked list as `lookup` means the socket
+// never asks DNS again; the Host header and the TLS name (SNI and certificate
+// check) still come from the URL. Redirects are not followed here.
+async function request(url, { method = "GET", headers = {}, body } = {}) {
+  const addrs = await publicAddresses(url);
+  const u = new URL(url);
+  const pinned = (hostname, options, cb) => {
+    if (typeof options === "function") [cb, options] = [options, {}];
+    const list = options.family ? addrs.filter((a) => a.family === options.family) : addrs;
+    if (!list.length) return cb(Object.assign(new Error(`no address for ${hostname}`), { code: "ENOTFOUND" }));
+    if (options.all) cb(null, list); // net's happy-eyeballs connect asks for all of them
+    else cb(null, list[0].address, list[0].family);
+  };
+  return new Promise((resolve, reject) => {
+    const req = (u.protocol === "https:" ? https : http).request(u, {
+      method,
+      headers: { "User-Agent": UA, ...headers },
+      lookup: pinned,
+      signal: AbortSignal.timeout(TIMEOUT),
+    });
+    req.on("response", resolve);
+    req.on("error", reject);
+    req.end(body);
+  });
 }
 
 // GET with every redirect hop checked before it is followed.
 async function get(url) {
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    await assertPublic(url);
-    const res = await fetch(url, {
-      redirect: "manual",
-      headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml" },
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const loc = res.headers.get("location");
-    if (res.status >= 300 && res.status < 400 && loc) {
-      res.body?.cancel();
+    const res = await request(url, { headers: { Accept: "text/html,application/xhtml+xml" } });
+    const loc = res.headers.location;
+    if (res.statusCode >= 300 && res.statusCode < 400 && loc) {
+      res.destroy();
       url = new URL(loc, url).href;
       continue;
     }
@@ -243,30 +345,27 @@ async function discover(target) {
   const page = new URL(target);
   page.hash = "";
   const { res, url: base } = await get(page.href);
-  for (const part of (res.headers.get("link") || "").split(/,(?=\s*<)/)) {
+  for (const part of [res.headers.link || ""].flat().join(",").split(/,(?=\s*<)/)) {
     const m = part.match(/<([^>]*)>(.*)/);
     const rel = m && m[2].match(/;\s*rel\s*=\s*(?:"([^"]*)"|([^;\s]+))/i);
     if (rel && tokens((rel[1] ?? rel[2]).toLowerCase()).includes("webmention")) {
-      res.body?.cancel();
+      res.destroy();
       return new URL(m[1], base).href;
     }
   }
-  if (!/html/i.test(res.headers.get("content-type") || "")) {
-    res.body?.cancel();
+  if (!/html/i.test(res.headers["content-type"] || "")) {
+    res.destroy();
     return null;
   }
-  const reader = res.body.getReader();
   const chunks = [];
   let size = 0;
-  while (size < MAX_HTML) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    size += value.length;
+  for await (const chunk of res) {
+    chunks.push(chunk);
+    size += chunk.length;
+    if (size >= MAX_HTML) break; // leaving the loop closes the response
   }
-  reader.cancel().catch(() => {});
-  const html = stripInert(Buffer.concat(chunks).toString("utf8"));
-  for (const { tag } of startTags(html, "link|a")) {
+  res.destroy();
+  for (const { tag } of startTags(Buffer.concat(chunks).toString("utf8"), "link|a")) {
     const a = attrs(tag);
     if ("href" in a && tokens(a.rel?.toLowerCase()).includes("webmention")) {
       return new URL(a.href, base).href; // href="" means the page itself
@@ -276,16 +375,13 @@ async function discover(target) {
 }
 
 async function send(endpoint, source, target) {
-  await assertPublic(endpoint);
-  const res = await fetch(endpoint, {
+  const res = await request(endpoint, {
     method: "POST",
-    redirect: "manual",
-    headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ source, target }),
-    signal: AbortSignal.timeout(TIMEOUT),
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ source, target }).toString(),
   });
-  res.body?.cancel();
-  return res.status;
+  res.destroy();
+  return res.statusCode;
 }
 
 // --- what to send -----------------------------------------------------------
@@ -364,7 +460,7 @@ async function worker() {
         continue;
       }
       if (dryRun) {
-        await assertPublic(endpoint);
+        await publicAddresses(endpoint);
         log(`would send ${source} -> ${target} via ${endpoint}`);
         sent++;
         continue;
