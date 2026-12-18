@@ -47,6 +47,7 @@ import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import http from "node:http";
 import https from "node:https";
+import zlib from "node:zlib";
 
 const { values: opts } = parseArgs({
   options: {
@@ -158,8 +159,17 @@ function scanTags(html) {
     out.push({ name: isEnd ? "/" + tagName : tagName, tag: html.slice(i, k + 1), index: i });
     i = k + 1;
     if (!isEnd && RAW_TEXT.has(tagName)) {
-      lower ??= html.toLowerCase();
-      const e = lower.indexOf("</" + tagName, i);
+      // ASCII-only folding keeps every offset valid in html: toLowerCase()
+      // can change the length ("İ" becomes two code units).
+      lower ??= html.replace(/[A-Z]+/g, (s) => s.toLowerCase());
+      // The end tag is "</name" followed by whitespace, "/" or ">", so
+      // "</scriptlet>" inside a script doesn't end it.
+      let e = i;
+      while ((e = lower.indexOf("</" + tagName, e)) !== -1) {
+        const after = lower[e + 2 + tagName.length];
+        if (after === undefined || after === ">" || after === "/" || WS.test(after)) break;
+        e += 2;
+      }
       if (e === -1) break;
       i = e; // its end tag is read next
     }
@@ -326,7 +336,9 @@ async function request(url, { method = "GET", headers = {}, body } = {}) {
 // GET with every redirect hop checked before it is followed.
 async function get(url) {
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const res = await request(url, { headers: { Accept: "text/html,application/xhtml+xml" } });
+    const res = await request(url, {
+      headers: { Accept: "text/html,application/xhtml+xml", "Accept-Encoding": "gzip, deflate, br" },
+    });
     const loc = res.headers.location;
     if (res.statusCode >= 300 && res.statusCode < 400 && loc) {
       res.destroy();
@@ -337,6 +349,14 @@ async function get(url) {
   }
   throw new Error("too many redirects");
 }
+
+const DECODERS = {
+  identity: true,
+  gzip: zlib.createGunzip,
+  "x-gzip": zlib.createGunzip,
+  deflate: zlib.createInflate,
+  br: zlib.createBrotliDecompress,
+};
 
 // Endpoint discovery, per https://www.w3.org/TR/webmention/#sender-discovers-receiver-webmention-endpoint:
 // the Link header first, then the first <link> or <a> with rel=webmention in
@@ -357,14 +377,27 @@ async function discover(target) {
     res.destroy();
     return null;
   }
+  // http.request hands back the bytes as sent, so a compressed page is
+  // decoded here. MAX_HTML counts decoded bytes, which also caps a small
+  // compressed body that expands to gigabytes.
+  const decoder = DECODERS[(res.headers["content-encoding"] || "identity").trim().toLowerCase()];
+  if (!decoder) {
+    res.destroy();
+    return null;
+  }
+  const body = decoder === true ? res : res.pipe(decoder());
   const chunks = [];
   let size = 0;
-  for await (const chunk of res) {
-    chunks.push(chunk);
-    size += chunk.length;
-    if (size >= MAX_HTML) break; // leaving the loop closes the response
+  try {
+    for await (const chunk of body) {
+      chunks.push(chunk);
+      size += chunk.length;
+      if (size >= MAX_HTML) break;
+    }
+  } finally {
+    body.destroy();
+    res.destroy();
   }
-  res.destroy();
   for (const { tag } of startTags(Buffer.concat(chunks).toString("utf8"), "link|a")) {
     const a = attrs(tag);
     if ("href" in a && tokens(a.rel?.toLowerCase()).includes("webmention")) {
