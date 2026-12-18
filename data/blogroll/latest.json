@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T16:53:51.077641",
+  "lastUpdated": "2026-12-18T16:29:20.450209",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Datasette Enrichments (Datasette Advent Day 16)",
-      "postUrl": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
-      "publishDate": "2026-12-16T23:54:15+00:00"
+      "postTitle": "Quoting Hang Xu",
+      "postUrl": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+      "publishDate": "2026-12-18T08:03:51+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -158,9 +158,9 @@
     {
       "blogTitle": "The Palladium Letter",
       "blogUrl": "https://letter.palladiummag.com/",
-      "postTitle": "The Mint of Intelligence",
-      "postUrl": "https://letter.palladiummag.com/p/the-mint-of-intelligence",
-      "publishDate": "Thu, 10 Dec 2026 15:02:39 GMT"
+      "postTitle": "Three Versions of the Fed",
+      "postUrl": "https://letter.palladiummag.com/p/three-versions-of-the-fed",
+      "publishDate": "Thu, 17 Dec 2026 19:29:51 GMT"
     },
     {
       "blogTitle": "Pathless by Paul Millerd",
