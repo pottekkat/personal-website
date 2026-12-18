@@ -319,7 +319,7 @@ jobs:
     secrets: inherit
 
   bridgy-posse:
-    name: Bridgy POSSE to Mastodon
+    name: Bridgy POSSE to Mastodon and Bluesky
     needs: deploy
     runs-on: ubuntu-latest
     steps:
@@ -359,19 +359,22 @@ jobs:
         if: steps.detect-notes.outputs.has_notes == 'true'
         run: |
           while IFS= read -r NOTE_URL; do
-            if [ -n "$NOTE_URL" ]; then
-              echo "Sending to Bridgy: $NOTE_URL"
-              # Bridgy answers 201 with the new post's URL in "url"; add that
-              # to the note's front matter as syndication. A repeat publish
-              # of the same note is refused, so an edit doesn't post twice.
+            [ -n "$NOTE_URL" ] || continue
+            # Bridgy answers 201 with the new post's URL in "url"; add that to
+            # the note's front matter as syndication. A repeat publish of the
+            # same note to the same network is refused, so an edit doesn't
+            # post twice. Each network needs its account connected on brid.gy,
+            # and the note page must link to the target (notes/single.html).
+            for SILO in mastodon bluesky; do
+              echo "Sending to Bridgy (${SILO}): $NOTE_URL"
               STATUS=$(curl -sS -o /tmp/bridgy.json -w '%{http_code}' -X POST https://brid.gy/publish/webmention \
                 --data-urlencode "source=${NOTE_URL}" \
-                --data-urlencode "target=https://brid.gy/publish/mastodon" || echo 000)
-              echo "Bridgy HTTP ${STATUS}: $(head -c 500 /tmp/bridgy.json 2>/dev/null)"
+                --data-urlencode "target=https://brid.gy/publish/${SILO}" || echo 000)
+              echo "Bridgy ${SILO} HTTP ${STATUS}: $(head -c 500 /tmp/bridgy.json 2>/dev/null)"
               case "$STATUS" in
                 2*) ;;
-                *) echo "::warning title=Bridgy::${NOTE_URL} was not published (HTTP ${STATUS})" ;;
+                *) echo "::warning title=Bridgy ${SILO}::${NOTE_URL} was not published (HTTP ${STATUS})" ;;
               esac
               sleep 2
-            fi
+            done
           done < /tmp/note_urls.txt
