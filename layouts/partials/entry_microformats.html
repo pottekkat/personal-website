@@ -1,0 +1,14 @@
+{{- /* The h-entry's hidden metadata: dates, author, permalink and POSSE copies.
+       Inside .post-meta when the byline shows (print.css lays the permalink
+       out under the date there), and on its own under hideMeta, so such a page
+       still has the u-url and u-syndication that Webmention senders, Bridgy
+       and other microformats readers look for. */ -}}
+<time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" style="display: none;">{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</time>
+{{- if .Lastmod }}
+<time class="dt-updated" datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" style="display: none;">{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</time>
+{{- end }}
+<a class="u-author h-card" href="{{ site.BaseURL }}" style="display: none;">
+  <span class="p-name">{{ site.Params.author.name }}</span>
+</a>
+<a class="u-url" href="{{ .Permalink }}" style="display: none;">{{ replaceRE `^https?://` "" .Permalink }}</a>
+{{- partial "syndication.html" . }}
