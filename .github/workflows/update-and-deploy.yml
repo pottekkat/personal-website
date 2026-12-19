@@ -451,7 +451,8 @@ jobs:
               ruby -ryaml -rdate -e 'YAML.safe_load(File.read(ARGV[0]).split(/^---\s*$/)[1], permitted_classes: [Date, Time])' "$f" \
                 || { git checkout -- "$f"; echo "::warning title=Syndication::${f} would not parse after the edit, so it was left unchanged"; }
             done
-            git add content/notes
+            # Only notes already in git: a stray file is never committed.
+            git add -u content/notes
             if git diff --cached --quiet; then
               echo "Every link is already in hugo"
               exit 0
