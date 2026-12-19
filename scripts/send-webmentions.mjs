@@ -6,8 +6,10 @@
 // Which pages changed comes from public/webmention-sources.xml, a sitemap-shaped
 // list of every rendered page (layouts/_default/index.webmentionsources.xml).
 // It is sitemap.xml plus the pages kept out of it, such as the /links/
-// bookmarks. Changes are found the way scripts/indexnow.mjs finds them: a page
-// is a source when it is new, its <lastmod> moved, or it disappeared since the
+// bookmarks. The deploy workflow moves it out of public/ before the upload, so
+// it is never published, and passes its new path as --current.
+// Changes are found the way scripts/indexnow.mjs finds them: a page is a
+// source when it is new, its <lastmod> moved, or it disappeared since the
 // last run. Only individual entries are sources: pages
 // with exactly one h-entry and a u-url pointing at the page itself, which
 // leaves out the home page, section lists and /notes/.
@@ -23,7 +25,7 @@
 //
 //   node scripts/send-webmentions.mjs \
 //     --previous .webmention/sources.xml --previous-targets .webmention/targets.json \
-//     --current public/webmention-sources.xml --targets-out .webmention-next/targets.json
+//     --current webmention-sources.xml --targets-out .webmention-next/targets.json
 //
 // Options:
 //   --public <dir>  the built site (default public)

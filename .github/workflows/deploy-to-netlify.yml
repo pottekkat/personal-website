@@ -68,6 +68,11 @@ jobs:
           restore-keys: |
             webmention-sitemap-
 
+      # webmention-sources.xml is only an input for the Webmention steps below,
+      # so it is moved out of public/ and never published.
+      - name: Keep Webmention sources out of the deploy
+        run: mv public/webmention-sources.xml webmention-sources.xml
+
       - name: Deploy to Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -107,7 +112,7 @@ jobs:
           node scripts/send-webmentions.mjs
           --previous .webmention/sources.xml
           --previous-targets .webmention/targets.json
-          --current public/webmention-sources.xml
+          --current webmention-sources.xml
           --targets-out .webmention-next/targets.json
 
       - name: Record Webmention baseline
@@ -115,7 +120,7 @@ jobs:
         run: |
           mkdir -p .webmention
           rm -f .webmention/sitemap.xml # the baseline before webmention-sources.xml
-          cp public/webmention-sources.xml .webmention/sources.xml
+          cp webmention-sources.xml .webmention/sources.xml
           cp .webmention-next/targets.json .webmention/targets.json
 
       - name: Save Webmention baseline
