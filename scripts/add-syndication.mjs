@@ -9,9 +9,11 @@
 // It edits the YAML as text rather than parsing and re-dumping it, so the rest
 // of the front matter keeps its exact formatting and the diff is one or two
 // lines. It handles a missing key, an empty "syndication:" or "syndication: []",
-// and a block list. Anything else (a flow list with items, a plain string)
-// fails, so a hand-written value is never mangled. A URL already listed is a
-// no-op. Exits 0 and prints "added" or "present".
+// and a block list written the way this script writes one: two-space indent,
+// one URL per item. Anything else (a flow list with items, a plain string, a
+// quoted key, another indent, a multi-line item) fails without writing, so a
+// hand-written value is never mangled. A URL already listed is a no-op.
+// Exits 0 and prints "added" or "present".
 
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -29,21 +31,28 @@ const end = lines.indexOf("---", 1);
 if (end < 0) throw new Error(`${file}: front matter is not closed`);
 
 const item = `  - ${JSON.stringify(url)}`;
+const fail = (why) => {
+  throw new Error(`${file}: ${why}; add ${url} by hand`);
+};
+const front = lines.slice(1, end);
+if (front.some((l) => /^["']syndication["']\s*:/.test(l))) fail("syndication has a quoted key");
 const key = lines.findIndex((l, i) => i > 0 && i < end && /^syndication\s*:/.test(l));
 
 if (key < 0) {
   lines.splice(end, 0, "syndication:", item);
 } else {
   const value = lines[key].replace(/^syndication\s*:/, "").replace(/\s+#.*$/, "").trim();
-  if (value !== "" && value !== "[]") {
-    throw new Error(`${file}: syndication is "${value}", not a block list; add ${url} by hand`);
-  }
-  // The list runs over the indented "- " lines that follow the key.
+  if (value !== "" && value !== "[]") fail(`syndication is "${value}", not a block list`);
+  // The value runs over every following line that is indented, blank or a
+  // "-" item at the key's own column (an indentless list). Each must be a
+  // single-line item at two spaces, or the edit could break the YAML.
   let last = key;
-  for (let i = key + 1; i < end && /^\s+-\s/.test(lines[i]); i++) {
+  for (let i = key + 1; i < end && /^(\s|-|$)/.test(lines[i]); i++) {
+    if (lines[i].trim() === "") continue;
+    const m = lines[i].match(/^ {2}- (?:"([^"\\]*)"|'([^']*)'|([^\s"'#][^\s#]*))\s*$/);
+    if (!m || value === "[]") fail(`syndication line ${i + 1} is not a simple list item`);
     last = i;
-    const listed = lines[i].replace(/^\s+-\s*/, "").replace(/^["']|["']$/g, "");
-    if (listed === url) {
+    if ((m[1] ?? m[2] ?? m[3]) === url) {
       console.log("present");
       process.exit(0);
     }
