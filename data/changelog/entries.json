@@ -1,6 +1,16 @@
 {
-  "lastUpdated": "2026-12-19T18:27:57+05:30",
+  "lastUpdated": "2026-12-19T19:19:01+05:30",
   "entries": [
+    {
+      "hash": "71e5a61",
+      "date": "2026-12-19T19:04:05+05:30",
+      "message": "Added Manjari font to Driver.js popover stacks and cited a WebKit bug."
+    },
+    {
+      "hash": "f24edd5",
+      "date": "2026-12-19T18:56:24+05:30",
+      "message": "Updated styles to set all Malayalam text to use the Manjari font."
+    },
     {
       "hash": "31e0a4a",
       "date": "2026-12-19T18:18:56+05:30",
