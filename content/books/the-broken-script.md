@@ -2,7 +2,6 @@
 title: The Broken Script
 date: 2026-11-09T10:40:02Z
 draft: false
-summary: Review of "The Broken Script" by Swapna Liddle.
 status: Want to Read
 bookMeta:
   author: Swapna Liddle

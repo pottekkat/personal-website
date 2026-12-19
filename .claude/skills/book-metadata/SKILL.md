@@ -19,7 +19,8 @@ the review body. The caller applies the metadata:
 - Invoked interactively, hand the JSON back and let the user apply it.
 
 Never set `status`, `rating`, `draft`, `date`, or `title` — those are the user's, not
-the catalogue's. Never invent the body text.
+the catalogue's. Never set `summary` either: `layouts/partials/summary.html` builds it
+from the reading status, title and author. Never invent the body text.
 
 ## Output contract
 
@@ -27,7 +28,6 @@ Final output must be exactly this object (no prose around it):
 
 ```json
 {
-  "summary": "Review of \"The Lost Continent: Travels in Small-Town America\" by Bill Bryson.",
   "bookMeta": {
     "author": "Bill Bryson",
     "published": 1989,
@@ -225,17 +225,6 @@ curl -sL -o cover.jpg "https://covers.openlibrary.org/b/isbn/<isbn>-L.jpg"
 Open Library's `-L` is only ~350px and sometimes a placeholder, which is below what the
 image pipeline needs. Take it only as a last resort, and say so in `notes` so the user
 knows to replace it by hand.
-
-## Step 6 — summary
-
-Exactly this shape, matching every other book on the site:
-
-```
-Review of "<Title>" by <Author>.
-```
-
-That is the whole summary. It is a card subtitle, not a blurb — do not describe or
-review the book.
 
 ## Accuracy
 

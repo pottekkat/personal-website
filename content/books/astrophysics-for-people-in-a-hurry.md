@@ -2,7 +2,6 @@
 title: Astrophysics for People in a Hurry
 date: 2025-06-10T19:31:56+05:30
 draft: false
-summary: Review of Astrophysics for People in a Hurry" by Neil deGrasse Tyson.
 status: Paused
 bookMeta:
   author: Neil deGrasse Tyson

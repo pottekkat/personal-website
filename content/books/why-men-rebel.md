@@ -2,7 +2,6 @@
 title: Why Men Rebel
 date: 2026-07-26T11:25:02Z
 draft: false
-summary: Review of "Why Men Rebel" by Ted Robert Gurr.
 status: Want to Read
 bookMeta:
   author: Ted Robert Gurr

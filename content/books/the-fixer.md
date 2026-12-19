@@ -2,7 +2,6 @@
 title: The Fixer
 date: 2025-05-03T15:21:06Z
 draft: false
-summary: Review of "The Fixer" by Bernard Malamud.
 status: Want to Read
 bookMeta:
   author: Bernard Malamud

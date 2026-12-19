@@ -2,7 +2,6 @@
 title: Hyperbole and a Half
 date: 2026-05-10T11:37:01+05:30
 draft: false
-summary: Review of "Hyperbole and a Half" by Allie Brosh.
 status: Read
 bookMeta:
   author: Allie Brosh

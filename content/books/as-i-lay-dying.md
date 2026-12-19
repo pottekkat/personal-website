@@ -2,7 +2,6 @@
 title: As I Lay Dying
 date: 2024-11-14T04:43:47Z
 draft: false
-summary: Review of "As I Lay Dying" by William Faulkner.
 status: Want to Read
 bookMeta:
   author: William Faulkner

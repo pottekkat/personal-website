@@ -2,7 +2,6 @@
 title: The Passion According to G.H.
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "The Passion According to G.H." by Clarice Lispector.
 status: Want to Read
 bookMeta:
   author: Clarice Lispector

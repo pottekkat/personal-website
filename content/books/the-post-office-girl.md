@@ -2,7 +2,6 @@
 title: The Post-Office Girl
 date: 2026-07-30T16:02:51Z
 draft: false
-summary: Review of "The Post-Office Girl" by Stefan Zweig.
 status: Want to Read
 bookMeta:
   author: Stefan Zweig

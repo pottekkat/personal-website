@@ -2,7 +2,6 @@
 title: South of the Border, West of the Sun
 date: 2025-06-08T18:20:42+05:30
 draft: false
-summary: Review of "South of the Border, West of the Sun" by Haruki Murakami.
 status: Read
 bookMeta:
   author: Haruki Murakami

@@ -2,7 +2,6 @@
 title: How to Live
 date: 2025-06-12T19:11:09+05:30
 draft: false
-summary: Review of "How to Live" by Derek Sivers.
 status: Abandoned
 bookMeta:
   author: Derek Sivers

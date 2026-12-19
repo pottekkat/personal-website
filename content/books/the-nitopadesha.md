@@ -2,7 +2,6 @@
 title: The Nitopadesha
 date: 2024-12-15T10:31:53+05:30
 draft: false
-summary: Review of "The Nitopadesha" by Nitin Pai.
 status: Read
 bookMeta:
     author: Nitin Pai

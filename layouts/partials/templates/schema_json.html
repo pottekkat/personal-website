@@ -102,7 +102,7 @@
 {{- $post := dict
       "@context" "https://schema.org"
       "@type" "BlogPosting"
-      "description" (.Description | default .Summary | plainify | htmlUnescape | strings.TrimSpace)
+      "description" (.Description | default (partial "summary.html" .) | plainify | htmlUnescape | strings.TrimSpace)
       "wordCount" .WordCount
       "inLanguage" (.Language.Name | default "en-us")
       "datePublished" (.PublishDate.Format $rfc3339)

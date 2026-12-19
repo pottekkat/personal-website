@@ -2,7 +2,6 @@
 title: Blind Willow, Sleeping Woman
 date: 2025-08-31T11:15:15+05:30
 draft: false
-summary: Review of "Blind Willow, Sleeping Woman" by Haruki Murakami.
 status: Read
 bookMeta:
   author: Haruki Murakami

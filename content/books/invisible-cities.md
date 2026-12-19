@@ -2,7 +2,6 @@
 title: Invisible Cities
 date: 2026-07-27T06:25:44Z
 draft: false
-summary: Review of "Invisible Cities" by Italo Calvino.
 status: Read
 bookMeta:
   author: Italo Calvino

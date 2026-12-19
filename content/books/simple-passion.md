@@ -2,7 +2,6 @@
 title: Simple Passion
 date: 2025-06-24T03:46:29Z
 draft: false
-summary: Review of "Simple Passion" by Annie Ernaux.
 status: Want to Read
 bookMeta:
   author: Annie Ernaux

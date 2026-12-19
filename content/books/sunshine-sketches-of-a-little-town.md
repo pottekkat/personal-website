@@ -2,7 +2,6 @@
 title: Sunshine Sketches of a Little Town
 date: 2025-10-07T07:05:54Z
 draft: false
-summary: Review of "Sunshine Sketches of a Little Town" by Stephen Leacock.
 status: Want to Read
 bookMeta:
   author: Stephen Leacock

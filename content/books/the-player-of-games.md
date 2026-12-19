@@ -2,7 +2,6 @@
 title: The Player of Games
 date: 2025-12-11T10:22:18+05:30
 draft: false
-summary: Review of "The Player of Games" by Ian M Banks.
 status: Read
 bookMeta:
   author: Ian M Banks

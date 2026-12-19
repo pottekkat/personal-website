@@ -2,7 +2,6 @@
 title: Drive Your Plow Over the Bones of the Dead
 date: 2026-01-21T22:19:41+05:30
 draft: false
-summary: Review of "Drive Your Plow Over the Bones of the Dead" by Olga Tokarczuk.
 status: Read
 bookMeta:
   author: Olga Tokarczuk

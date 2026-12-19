@@ -2,7 +2,6 @@
 title: Trust
 date: 2025-03-11T11:26:14Z
 draft: false
-summary: Review of "Trust" by Hernan Diaz.
 status: Want to Read
 bookMeta:
   author: Hernan Diaz

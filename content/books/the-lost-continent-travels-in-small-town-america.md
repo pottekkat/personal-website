@@ -2,7 +2,6 @@
 title: "The Lost Continent: Travels in Small-Town America"
 date: 2026-07-18T07:50:30Z
 draft: false
-summary: 'Review of "The Lost Continent: Travels in Small-Town America" by Bill Bryson.'
 status: Read
 bookMeta:
   author: Bill Bryson

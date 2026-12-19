@@ -2,7 +2,6 @@
 title: The Dictionary of Obscure Sorrows
 date: 2026-08-18T11:07:59Z
 draft: false
-summary: Review of "The Dictionary of Obscure Sorrows" by John Koenig.
 status: Want to Read
 bookMeta:
   author: John Koenig

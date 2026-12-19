@@ -2,7 +2,6 @@
 title: The Bell Jar
 date: 2026-10-01T10:31:46Z
 draft: false
-summary: Review of "The Bell Jar" by Sylvia Plath.
 status: Read
 bookMeta:
   author: Sylvia Plath

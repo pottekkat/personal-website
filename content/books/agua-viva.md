@@ -2,7 +2,6 @@
 title: Água Viva
 date: 2026-09-15T14:15:10Z
 draft: false
-summary: Review of "Água Viva" by Clarice Lispector.
 status: Want to Read
 bookMeta:
   author: Clarice Lispector

@@ -2,7 +2,6 @@
 title: Confessions
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "Confessions" by Augustine of Hippo.
 status: Want to Read
 bookMeta:
   author: Augustine of Hippo

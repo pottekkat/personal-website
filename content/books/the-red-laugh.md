@@ -2,7 +2,6 @@
 title: The Red Laugh
 date: 2026-10-09T08:13:41Z
 draft: false
-summary: Review of "The Red Laugh" by Leonid Andreyev.
 status: Want to Read
 bookMeta:
   author: Leonid Andreyev

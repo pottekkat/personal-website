@@ -2,7 +2,6 @@
 title: "The Scent of Time: A Philosophical Essay on the Art of Lingering"
 date: 2026-09-15T14:15:10Z
 draft: false
-summary: 'Review of "The Scent of Time: A Philosophical Essay on the Art of Lingering" by Byung-Chul Han.'
 status: Want to Read
 bookMeta:
   author: Byung-Chul Han

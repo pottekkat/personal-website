@@ -2,7 +2,6 @@
 title: Oblomov
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "Oblomov" by Ivan Goncharov.
 status: Want to Read
 bookMeta:
   author: Ivan Goncharov

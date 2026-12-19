@@ -2,7 +2,6 @@
 title: The Art of Doing Science and Engineering
 date: 2025-03-25T13:21:17+05:30
 draft: false
-summary: Review of "The Art of Doing Science and Engineering" by Richard W Hamming.
 status: Read
 bookMeta:
     author: Richard W Hamming

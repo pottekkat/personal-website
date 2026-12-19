@@ -2,7 +2,6 @@
 title: Missing Person
 date: 2026-07-30T16:02:51Z
 draft: false
-summary: Review of "Missing Person" by Patrick Modiano.
 status: Want to Read
 bookMeta:
   author: Patrick Modiano

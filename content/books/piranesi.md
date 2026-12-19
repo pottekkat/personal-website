@@ -2,7 +2,6 @@
 title: Piranesi
 date: 2026-09-26T10:25:56Z
 draft: false
-summary: Review of "Piranesi" by Susanna Clarke.
 status: Want to Read
 bookMeta:
   author: Susanna Clarke

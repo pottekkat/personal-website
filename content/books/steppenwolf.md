@@ -2,7 +2,6 @@
 title: Steppenwolf
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "Steppenwolf" by Hermann Hesse.
 status: Want to Read
 bookMeta:
   author: Hermann Hesse

@@ -1,0 +1,25 @@
+{{- /* Returns a page's summary. Templates call this wherever they would use
+   .Summary.
+
+   A book page builds its summary from its reading status, title and author, so
+   it changes with the status and is never typed by hand. A summary set in front
+   matter still wins. Every other page returns .Summary unchanged.
+
+   markdownify is the renderer Hugo runs a front matter summary through, so a
+   generated summary has the same smart quotes and type as a hand-written one. */}}
+{{- $summary := .Summary }}
+{{- if and .IsPage (eq .Type "books") (not .Params.summary) }}
+  {{- $book := printf `"%s"` .Title }}
+  {{- with .Params.bookMeta.author }}
+    {{- $book = printf "%s by %s" $book . }}
+  {{- end }}
+  {{- $formats := dict
+        "want to read" "On my reading list: %s."
+        "reading" "Currently reading %s."
+        "paused" "Paused partway through %s."
+        "abandoned" "Stopped reading %s."
+  }}
+  {{- $format := index $formats (lower (.Params.status | default "")) | default "Review of %s." }}
+  {{- $summary = printf $format $book | markdownify }}
+{{- end }}
+{{- return $summary }}

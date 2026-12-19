@@ -2,7 +2,6 @@
 title: Collected Fictions
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "Collected Fictions" by Jorge Luis Borges.
 status: Want to Read
 bookMeta:
   author: Jorge Luis Borges

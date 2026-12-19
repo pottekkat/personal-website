@@ -2,7 +2,6 @@
 title: The Lessons of History
 date: 2026-11-07T11:53:18Z
 draft: false
-summary: Review of "The Lessons of History" by Will Durant and Ariel Durant.
 status: Want to Read
 bookMeta:
   author: Will Durant and Ariel Durant

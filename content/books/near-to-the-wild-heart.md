@@ -2,7 +2,6 @@
 title: Near to the Wild Heart
 date: 2025-11-23T08:54:22Z
 draft: false
-summary: Review of "Near to the Wild Heart" by Clarice Lispector.
 status: Want to Read
 bookMeta:
   author: Clarice Lispector

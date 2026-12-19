@@ -2,7 +2,6 @@
 title: The Remains of the Day
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "The Remains of the Day" by Kazuo Ishiguro.
 status: Want to Read
 bookMeta:
   author: Kazuo Ishiguro

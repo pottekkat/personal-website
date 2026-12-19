@@ -2,7 +2,6 @@
 title: Pale Fire
 date: 2026-06-10T15:55:00Z
 draft: false
-summary: Review of "Pale Fire" by Vladimir Nabokov.
 status: Want to Read
 bookMeta:
   author: Vladimir Nabokov

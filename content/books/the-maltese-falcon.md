@@ -2,7 +2,6 @@
 title: The Maltese Falcon
 date: 2025-03-25T15:51:10Z
 draft: false
-summary: Review of "The Maltese Falcon" by Dashiell Hammett.
 status: Want to Read
 bookMeta:
   author: Dashiell Hammett

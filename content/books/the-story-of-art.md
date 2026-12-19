@@ -2,7 +2,6 @@
 title: The Story of Art
 date: 2026-08-01T12:16:51Z
 draft: false
-summary: Review of "The Story of Art" by E. H. Gombrich.
 status: Want to Read
 bookMeta:
   author: E. H. Gombrich

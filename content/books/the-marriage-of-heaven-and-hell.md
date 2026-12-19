@@ -2,7 +2,6 @@
 title: The Marriage of Heaven and Hell
 date: 2026-01-22T10:37:17Z
 draft: false
-summary: Review of "The Marriage of Heaven and Hell" by William Blake.
 status: Want to Read
 bookMeta:
   author: William Blake

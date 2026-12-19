@@ -2,7 +2,6 @@
 title: "The Power Broker: Robert Moses and the Fall of New York"
 date: 2026-11-02T07:41:27Z
 draft: false
-summary: 'Review of "The Power Broker: Robert Moses and the Fall of New York" by Robert A. Caro.'
 status: Want to Read
 bookMeta:
   author: Robert A. Caro

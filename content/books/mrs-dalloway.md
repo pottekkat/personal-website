@@ -2,7 +2,6 @@
 title: Mrs Dalloway
 date: 2026-05-31T12:56:45Z
 draft: false
-summary: Review of "Mrs Dalloway" by Virginia Woolf.
 status: Want to Read
 bookMeta:
   author: Virginia Woolf

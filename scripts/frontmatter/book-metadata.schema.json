@@ -1,12 +1,8 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["summary", "bookMeta", "notes"],
+  "required": ["bookMeta", "notes"],
   "properties": {
-    "summary": {
-      "type": "string",
-      "description": "Exactly: Review of \"<Title>\" by <Author>."
-    },
     "bookMeta": {
       "type": "object",
       "additionalProperties": false,
