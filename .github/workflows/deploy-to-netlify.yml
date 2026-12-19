@@ -105,16 +105,17 @@ jobs:
         continue-on-error: true
         run: >-
           node scripts/send-webmentions.mjs
-          --previous .webmention/sitemap.xml
+          --previous .webmention/sources.xml
           --previous-targets .webmention/targets.json
-          --current public/sitemap.xml
+          --current public/webmention-sources.xml
           --targets-out .webmention-next/targets.json
 
       - name: Record Webmention baseline
         if: steps.webmention.outcome == 'success'
         run: |
           mkdir -p .webmention
-          cp public/sitemap.xml .webmention/sitemap.xml
+          rm -f .webmention/sitemap.xml # the baseline before webmention-sources.xml
+          cp public/webmention-sources.xml .webmention/sources.xml
           cp .webmention-next/targets.json .webmention/targets.json
 
       - name: Save Webmention baseline

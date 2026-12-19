@@ -1,3 +1,7 @@
+{{- /* One page per saved link, at /links/<id>/. Each renders as a bookmark
+       h-entry (layouts/links/single.html), so the webmention sender notifies
+       the saved page. The saved article's author goes in source_author, not
+       author: head.html and schema_json.html read author as the page's own. */ -}}
 {{- $data := hugo.Data.links.readwise -}}
 {{- range $data.links -}}
   {{- $.AddPage (dict
@@ -8,13 +12,14 @@
     "dates" (dict "date" (time .saved_at))
     "params" (dict
       "source_url" .source_url
-      "author" .author
+      "source_author" .author
       "reading_time" .reading_time
       "published_date" .published_date
       "category" .category
       "notes" .notes
       "saved_at" .saved_at
       "searchHidden" true
+      "response" (dict "type" "bookmark" "url" .source_url "name" .title)
     )
   ) -}}
 {{- end -}}

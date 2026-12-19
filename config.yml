@@ -206,6 +206,16 @@ outputs:
         - HTML
         - RSS
         - JSON # is necessary
+        - WebmentionSources
+
+# Every rendered page with its lastmod, like sitemap.xml but including the
+# pages kept out of it (the /links/ bookmarks). scripts/send-webmentions.mjs
+# reads it to find the pages that changed.
+outputFormats:
+    WebmentionSources:
+        mediaType: application/xml
+        baseName: webmention-sources
+        notAlternative: true
 
 markup:
   goldmark:
