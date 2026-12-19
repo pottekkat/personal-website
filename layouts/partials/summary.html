@@ -4,11 +4,13 @@
    A book page builds its summary from its reading status, title and author, so
    it changes with the status and is never typed by hand. A summary set in front
    matter still wins. Every other page returns .Summary unchanged.
+   .frontmatter/ui/external.js builds the same text for the Front Matter
+   dashboard cards, so change the wording in both places.
 
-   markdownify is the renderer Hugo runs a front matter summary through, so a
-   generated summary has the same smart quotes and type as a hand-written one. */}}
-{{- $summary := .Summary }}
-{{- if and .IsPage (eq .Type "books") (not .Params.summary) }}
+   The text is rendered as markdown in the page's context, as Hugo renders a front
+   matter summary, so it has the same smart quotes and type as a hand-written one. */}}
+{{- $summary := "" }}
+{{- if and .IsPage (eq .Type "books") .Params.bookMeta (not .Params.summary) }}
   {{- $book := printf `"%s"` .Title }}
   {{- with .Params.bookMeta.author }}
     {{- $book = printf "%s by %s" $book . }}
@@ -20,6 +22,8 @@
         "abandoned" "Stopped reading %s."
   }}
   {{- $format := index $formats (lower (.Params.status | default "")) | default "Review of %s." }}
-  {{- $summary = printf $format $book | markdownify }}
+  {{- $summary = .RenderString (printf $format $book) }}
+{{- else }}
+  {{- $summary = .Summary }}
 {{- end }}
 {{- return $summary }}
