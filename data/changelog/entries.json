@@ -1,6 +1,16 @@
 {
-  "lastUpdated": "2026-12-19T19:19:01+05:30",
+  "lastUpdated": "2026-12-20T00:32:31+05:30",
   "entries": [
+    {
+      "hash": "79cd018",
+      "date": "2026-12-20T00:22:49+05:30",
+      "message": "Updated book rating display for ratings below 1."
+    },
+    {
+      "hash": "8a22b58",
+      "date": "2026-12-20T00:16:37+05:30",
+      "message": "Marked book pages as IndieWeb read posts and reviews."
+    },
     {
       "hash": "71e5a61",
       "date": "2026-12-19T19:04:05+05:30",
