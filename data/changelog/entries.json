@@ -1,6 +1,21 @@
 {
-  "lastUpdated": "2026-12-19T16:16:42+05:30",
+  "lastUpdated": "2026-12-19T18:27:57+05:30",
   "entries": [
+    {
+      "hash": "31e0a4a",
+      "date": "2026-12-19T18:18:56+05:30",
+      "message": "Exclude webmention-sources.xml from the live site deployment."
+    },
+    {
+      "hash": "e0645b2",
+      "date": "2026-12-19T17:13:45+05:30",
+      "message": "Log the name of the sources file during the first run."
+    },
+    {
+      "hash": "991d676",
+      "date": "2026-12-19T17:10:18+05:30",
+      "message": "Enable saved links to act as bookmark posts for webmentions."
+    },
     {
       "hash": "8d103cc",
       "date": "2026-12-19T16:11:24+05:30",
