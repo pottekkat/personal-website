@@ -87,7 +87,7 @@
         {{- /* Plain-text parts, joined by Hugo so they stay auto-escaped. The
                saved time is italic, so it follows the joined parts. */}}
         {{- $meta := slice }}
-        {{- with .Params.author }}{{ $meta = $meta | append (printf "by %s" .) }}{{ end }}
+        {{- with .Params.source_author }}{{ $meta = $meta | append (printf "by %s" .) }}{{ end }}
         {{- with .Params.reading_time }}{{ $meta = $meta | append . }}{{ end }}
         {{- with .Params.published_date }}{{ $meta = $meta | append (printf "Published %s" ((time .).Format "Jan 2, 2006")) }}{{ end }}
         {{- if or $meta .Params.saved_at }}

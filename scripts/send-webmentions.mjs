@@ -3,9 +3,14 @@
 // sites this one links to (and replies to, likes, bookmarks) get notified.
 // Runs in .github/workflows/deploy-to-netlify.yml after `netlify deploy --prod`.
 //
-// Which pages changed comes from the sitemap, the same way scripts/indexnow.mjs
-// does it: a page is a source when it is new, its <lastmod> (from git) moved, or
-// it disappeared since the last run. Only individual entries are sources: pages
+// Which pages changed comes from public/webmention-sources.xml, a sitemap-shaped
+// list of every rendered page (layouts/_default/index.webmentionsources.xml).
+// It is sitemap.xml plus the pages kept out of it, such as the /links/
+// bookmarks. The deploy workflow moves it out of public/ before the upload, so
+// it is never published, and passes its new path as --current.
+// Changes are found the way scripts/indexnow.mjs finds them: a page is a
+// source when it is new, its <lastmod> moved, or it disappeared since the
+// last run. Only individual entries are sources: pages
 // with exactly one h-entry and a u-url pointing at the page itself, which
 // leaves out the home page, section lists and /notes/.
 // From each entry it takes the links between the start of e-content and the
@@ -19,8 +24,8 @@
 // them back with --previous-targets and sends to old and current targets alike.
 //
 //   node scripts/send-webmentions.mjs \
-//     --previous .webmention/sitemap.xml --previous-targets .webmention/targets.json \
-//     --current public/sitemap.xml --targets-out .webmention-next/targets.json
+//     --previous .webmention/sources.xml --previous-targets .webmention/targets.json \
+//     --current webmention-sources.xml --targets-out .webmention-next/targets.json
 //
 // Options:
 //   --public <dir>  the built site (default public)
@@ -33,8 +38,16 @@
 //                   locally with --force against the sitemap and targets from
 //                   before the edit.
 //   --force         ignore --max-pages
+//   --all           treat every current entry as new, ignoring --previous
+//   --only <prefix> only send from entries whose URL starts with <prefix>
 //
-// With no usable --previous sitemap it sends nothing: the first run only
+// A one-off backfill, such as the /links/ bookmarks that existed before they
+// had pages, runs locally against the built site once those pages are live:
+//
+//   node scripts/send-webmentions.mjs --all --force \
+//     --only https://navendu.me/links/ [--dry-run]
+//
+// With no usable --previous file (and no --all) it sends nothing: the first run only
 // records the baseline, so the whole archive isn't re-announced.
 //
 // Exit code is 0 even when some targets fail. A receiver being down is not a
@@ -54,14 +67,22 @@ const { values: opts } = parseArgs({
   options: {
     previous: { type: "string" },
     "previous-targets": { type: "string" },
-    current: { type: "string", default: "public/sitemap.xml" },
+    current: { type: "string", default: "public/webmention-sources.xml" },
     "targets-out": { type: "string" },
     public: { type: "string", default: "public" },
     "dry-run": { type: "boolean", default: false },
     "max-pages": { type: "string", default: "25" },
     force: { type: "boolean", default: false },
+    all: { type: "boolean", default: false },
+    only: { type: "string" },
   },
 });
+// A filtered run would write a targets file missing every other entry's
+// targets, and the next run would lose their update notifications.
+if (opts.only && opts["targets-out"]) {
+  console.error("--only cannot be used with --targets-out");
+  process.exit(2);
+}
 const dryRun = opts["dry-run"];
 const maxPages = Number(opts["max-pages"]);
 const site = new URL(process.env.SITE_URL || "https://navendu.me/");
@@ -442,12 +463,12 @@ if (opts["targets-out"]) {
   writeFileSync(opts["targets-out"], JSON.stringify(currentTargets, null, 1) + "\n");
 }
 
-const previous = readSitemap(opts.previous);
+const previous = opts.all ? new Map() : readSitemap(opts.previous);
 if (!previous) {
-  log("no previous sitemap; recording the baseline and sending nothing");
+  log("no previous sources file; recording the baseline and sending nothing");
   process.exit(0);
 }
-const previousTargets = readTargets(opts["previous-targets"]);
+const previousTargets = opts.all ? {} : readTargets(opts["previous-targets"]);
 
 // Sources: entries now or before (an entry that became a list still owes its
 // old targets an update). New = not in the previous sitemap at all.
@@ -460,6 +481,7 @@ for (const [url, lastmod] of current) {
 for (const url of Object.keys(previousTargets)) {
   if (!current.has(url)) sources.set(url, { kind: "deleted" });
 }
+if (opts.only) for (const url of sources.keys()) if (!url.startsWith(opts.only)) sources.delete(url);
 
 const count = (k) => [...sources.values()].filter((s) => s.kind === k).length;
 log(`${sources.size} changed entr${sources.size === 1 ? "y" : "ies"}: ${count("new")} new, ${count("edited")} edited, ${count("deleted")} deleted`);

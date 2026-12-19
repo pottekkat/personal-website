@@ -1,0 +1,29 @@
+{{- define "main" }}
+
+{{- /* A saved link as a bookmark post: response-context.html marks the saved
+       page u-bookmark-of, and the note from Readwise, if any, is the content.
+       Laid out like a note (layouts/notes/single.html), without the Bridgy
+       Publish links: bookmarks are not posted to Mastodon or Bluesky. */}}
+<article class="post-single h-entry">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <a class="u-author h-card" href="{{ site.BaseURL }}" style="display: none;">
+      <span class="p-name">{{ site.Params.author.name }}</span>
+    </a>
+    <a class="u-url" href="{{ .Permalink }}" style="display: none;">{{ replaceRE `^https?://` "" .Permalink }}</a>
+  </header>
+  {{- partial "response-context.html" . -}}
+  <div class="post-content e-content">
+    {{- with .Params.notes }}
+    <p>{{ . }}</p>
+    {{- end }}
+  </div>
+
+  <div class="note-footer-meta">
+    <div class="note-timestamp">
+      <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">Saved at {{ .Date.Format "3:04 PM, January 2, 2006" }}</time>
+    </div>
+  </div>
+</article>
+
+{{- end }}{{- /* end main */ -}}
