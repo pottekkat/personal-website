@@ -161,7 +161,7 @@
 
 .shortcuts kbd {
     padding: 2px 6px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'JetBrains Mono', 'Manjari', monospace;
     font-size: 0.78em;
     color: var(--primary);
     background: var(--theme);
