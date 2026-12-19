@@ -2,6 +2,13 @@ name: Deploy to Netlify
 
 on:
   workflow_call:
+    inputs:
+      # Names this deploy within the run, so a second deploy in one run
+      # (update-and-deploy.yml redeploys after adding syndication links) saves
+      # its own baselines; cache entries can't be overwritten.
+      phase:
+        type: string
+        default: deploy
 
 jobs:
   deploy:
@@ -49,7 +56,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .indexnow
-          key: indexnow-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
+          key: indexnow-sitemap-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.phase }}
           restore-keys: |
             indexnow-sitemap-
 
@@ -57,7 +64,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .webmention
-          key: webmention-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
+          key: webmention-sitemap-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.phase }}
           restore-keys: |
             webmention-sitemap-
 
@@ -88,7 +95,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .indexnow
-          key: indexnow-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
+          key: indexnow-sitemap-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.phase }}
 
       # Notifies the sites linked from new, edited or deleted entries, including
       # targets an edit removed. Failed receivers only warn; the baseline moves
@@ -115,4 +122,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .webmention
-          key: webmention-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
+          key: webmention-sitemap-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.phase }}

@@ -322,6 +322,10 @@ jobs:
     name: Bridgy POSSE to Mastodon and Bluesky
     needs: deploy
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      committed: ${{ steps.commit.outputs.committed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -360,22 +364,31 @@ jobs:
             echo "has_notes=false" >> $GITHUB_OUTPUT
           else
             echo "has_notes=true" >> $GITHUB_OUTPUT
+            # One "file url" pair per line, so the Bridgy step can write the
+            # syndication links back to the right file.
             echo "$CHANGED_NOTES" | while read file; do
               NOTE_SLUG=$(basename "$file" .md)
-              echo "https://navendu.me/notes/${NOTE_SLUG}/"
+              echo "$file https://navendu.me/notes/${NOTE_SLUG}/"
             done > /tmp/note_urls.txt
           fi
 
       - name: Send to Bridgy
         if: steps.detect-notes.outputs.has_notes == 'true'
         run: |
-          while IFS= read -r NOTE_URL; do
+          # Workflow commands read "::" at the start of a line, so anything a
+          # server sent is flattened to one line and %-escaped before it goes
+          # into a log line or an annotation.
+          esc() { local s="$1"; s="${s//'%'/%25}"; s="${s//$'\r'/%0D}"; s="${s//$'\n'/%0A}"; printf '%s' "$s"; }
+          : > /tmp/syndication.txt
+          while read -r NOTE_FILE NOTE_URL; do
             [ -n "$NOTE_URL" ] || continue
-            # Bridgy answers 201 with the new post's URL in "url"; add that to
-            # the note's front matter as syndication. A repeat publish of the
-            # same note to the same network is refused, so an edit doesn't
-            # post twice. Each network needs its account connected on brid.gy,
-            # and the note page must link to the target (notes/single.html).
+            # Bridgy answers 201 with the new post's URL in "url". A repeat
+            # publish of the same note to the same network is refused, so an
+            # edit doesn't post twice, and the refusal carries the earlier
+            # post under "original", which lets a rerun recover a URL a failed
+            # run never committed. Each network needs its account connected on
+            # brid.gy, and the note page must link to the target
+            # (notes/single.html).
             for SILO in mastodon bluesky; do
               echo "Sending to Bridgy (${SILO}): $NOTE_URL"
               rm -f /tmp/bridgy.json
@@ -383,11 +396,83 @@ jobs:
                 --data-urlencode "source=${NOTE_URL}" \
                 --data-urlencode "target=https://brid.gy/publish/${SILO}" || true)
               # -w prints 000 on a network error; || true keeps bash -e going.
-              echo "Bridgy ${SILO} HTTP ${STATUS}: $(head -c 500 /tmp/bridgy.json 2>/dev/null)"
+              BODY=$(head -c 500 /tmp/bridgy.json 2>/dev/null | tr '\r\n' '  ' || true)
+              echo "Bridgy ${SILO} HTTP ${STATUS}: $(esc "$BODY")"
               case "$STATUS" in
-                2*) ;;
-                *) echo "::warning title=Bridgy ${SILO}::${NOTE_URL} was not published (HTTP ${STATUS})" ;;
+                2*) POST_URL=$(jq -r '.url // empty' /tmp/bridgy.json 2>/dev/null || true) ;;
+                *)
+                  POST_URL=$(jq -r '.original.url // empty' /tmp/bridgy.json 2>/dev/null || true)
+                  [ -n "$POST_URL" ] || echo "::warning title=Bridgy ${SILO}::${NOTE_URL} was not published (HTTP ${STATUS})"
+                  ;;
               esac
+              if [ -n "$POST_URL" ]; then
+                if [[ "$POST_URL" =~ ^https://[^[:space:]]+$ ]]; then
+                  echo "$NOTE_FILE $POST_URL" >> /tmp/syndication.txt
+                else
+                  echo "::warning title=Syndication ${SILO}::Bridgy returned an unusable post URL: $(esc "$POST_URL")"
+                fi
+              elif [[ "$STATUS" == 2* ]]; then
+                echo "::warning title=Syndication ${SILO}::Bridgy returned no post URL for ${NOTE_URL}"
+              fi
               sleep 2
             done
           done < /tmp/note_urls.txt
+
+      # Each try starts from the latest hugo and applies every URL again, so a
+      # push that landed meanwhile (even one editing the same note) never
+      # leaves a half-done rebase. A push made with GITHUB_TOKEN starts no
+      # workflow run, so the redeploy job below publishes the new links.
+      - name: Commit syndication links
+        id: commit
+        if: steps.detect-notes.outputs.has_notes == 'true'
+        run: |
+          [ -s /tmp/syndication.txt ] || exit 0
+          {
+            echo "### Syndication links"
+            echo
+            sed 's/^/- /' /tmp/syndication.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin hugo
+            git reset -q --hard origin/hugo
+            while read -r NOTE_FILE POST_URL; do
+              if [ ! -f "$NOTE_FILE" ]; then
+                echo "::warning title=Syndication::${NOTE_FILE} is gone, so ${POST_URL} was not added"
+                continue
+              fi
+              node scripts/add-syndication.mjs "$NOTE_FILE" "$POST_URL" \
+                || echo "::warning title=Syndication::add ${POST_URL} to ${NOTE_FILE} by hand"
+            done < /tmp/syndication.txt
+            # A last guard: an edited note whose front matter no longer parses
+            # is put back rather than committed.
+            for f in $(git diff --name-only -- content/notes); do
+              ruby -ryaml -rdate -e 'YAML.safe_load(File.read(ARGV[0]).split(/^---\s*$/)[1], permitted_classes: [Date, Time])' "$f" \
+                || { git checkout -- "$f"; echo "::warning title=Syndication::${f} would not parse after the edit, so it was left unchanged"; }
+            done
+            # Only notes already in git: a stray file is never committed.
+            git add -u content/notes
+            if git diff --cached --quiet; then
+              echo "Every link is already in hugo"
+              exit 0
+            fi
+            git commit -q -m "add note syndication links"
+            if git push origin HEAD:hugo; then
+              echo "committed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push attempt $i failed (remote moved), retrying..."
+            sleep 5
+          done
+          echo "::error title=Syndication::could not push to hugo; rerun this job (Bridgy returns the same URLs) or add the links in the step summary by hand"
+          exit 1
+
+  redeploy:
+    name: Redeploy with syndication links
+    needs: bridgy-posse
+    if: needs.bridgy-posse.outputs.committed == 'true'
+    uses: ./.github/workflows/deploy-to-netlify.yml
+    with:
+      phase: syndication
+    secrets: inherit

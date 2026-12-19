@@ -1,9 +1,9 @@
 {{- /*
-  RSS-friendly response context for webmention discovery
-  Includes the response URL (for replies/likes/reposts/bookmarks)
-  Note: Bridgy POSSE link is in HTML header, webmention.app will fetch the HTML page to discover it
+  The response context (reply, like, repost, bookmark) for feed readers, as
+  plain HTML without microformats. Notes carry an empty response block, so this
+  checks for a type like response-context.html does.
 */ -}}
-{{- if .Params.response -}}
+{{- if (index (.Params.response | default dict) "type") -}}
   {{- $responseType := .Params.response.type -}}
   {{- $responseUrl := .Params.response.url -}}
   {{- $responseName := .Params.response.name | default $responseUrl -}}
