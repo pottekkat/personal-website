@@ -47,9 +47,13 @@
     <data class="u-featured" value="{{ absURL . }}"></data>
     {{- end }}
     {{- if $rated }}
-    {{- /* Half stars are allowed, so no p-worst is claimed. */}}
+    {{- /* h-review's default scale is 1 to 5. Half stars go down to 0.5,
+         so a rating below 1 states that as its worst; 0 means unrated. */}}
     <data class="p-rating" value="{{ .rating }}">{{ .rating }}</data>
     <data class="p-best" value="5">5</data>
+    {{- if lt (float .rating) 1 }}
+    <data class="p-worst" value="0.5">0.5</data>
+    {{- end }}
     {{- end }}
   </div>
   {{- end }}
