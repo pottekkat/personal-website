@@ -26,6 +26,12 @@
   gap: 5px;
 }
 
+/* Each icon takes the colour its kind of response has in the webmentions
+   list (webmentions.css); the count stays in the text colour. */
+.note-interaction-item[data-type="like-of"] svg { color: var(--alert-caution); }
+.note-interaction-item[data-type="repost-of"] svg { color: var(--alert-tip); }
+.note-interaction-item[data-type="bookmark-of"] svg { color: var(--alert-warning); }
+
 .note-footer-meta {
   margin-top: calc(var(--gap) * 0.75);
   color: var(--secondary);
