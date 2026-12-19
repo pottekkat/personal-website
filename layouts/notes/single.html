@@ -8,8 +8,10 @@
       <span class="p-name">{{ site.Params.author.name }}</span>
     </a>
     <a class="u-url" href="{{ .Permalink }}" style="display: none;">{{ replaceRE `^https?://` "" .Permalink }}</a>
-    {{- /* Bridgy Publish for Mastodon cross-posting */ -}}
+    {{- partial "syndication.html" . }}
+    {{- /* Bridgy Publish only posts to a network the page links to. */ -}}
     <a href="https://brid.gy/publish/mastodon" style="display: none;"></a>
+    <a href="https://brid.gy/publish/bluesky" style="display: none;"></a>
   </header>
   {{- partial "qr_code_icon.html" . -}}
   {{- partial "response-context.html" . -}}

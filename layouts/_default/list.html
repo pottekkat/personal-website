@@ -52,6 +52,13 @@
 {{- end }}
 
 {{- $term := .Data.Term }}
+{{- /* The cards as an h-feed, named after the page and authored by the site's
+       author, like the notes list. Without it a reader still sees an implied
+       feed, but has to guess its name. The u-url is the page's own: XRay
+       otherwise takes the home page for the footer's h-card, whose u-url is
+       the same address. */}}
+<div class="h-feed">
+<data class="p-name" value="{{ if eq .Kind "term" }}{{ .Name }}{{ else }}{{ .Title }}{{ end }}"></data><data class="u-url" value="{{ .Permalink }}"></data><a class="p-author h-card" href="{{ site.BaseURL }}" style="display: none;">{{ site.Params.author.name }}</a>
 {{- range $index, $page := $paginator.Pages }}
 
 {{- $class := "post-entry" }}
@@ -63,18 +70,18 @@
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
 
-<article class="{{ $class }}">
+<article class="{{ $class }} h-entry">
   {{- $isHidden := (site.Params.cover.hidden | default site.Params.cover.hiddenInList) }}
   {{- partial "cover.html" (dict "cxt" . "IsHome" true "isHidden" $isHidden) }}
   <header class="entry-header">
-    <h2>
+    <h2 class="p-name">
       {{- .Title }}
       {{- if .Draft }}<sup><span class="entry-isdraft">&nbsp;&nbsp;[draft]</span></sup>{{- end }}
     </h2>
   </header>
   {{- if (ne (.Param "hideSummary") true) }}
   <div class="entry-content">
-    <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+    <p class="p-summary">{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
   </div>
   {{- end }}
   {{- if not (.Param "hideMeta") }}
@@ -82,9 +89,13 @@
     {{- partial "post_meta.html" (dict "page" . "hideFeatured" (or $.IsHome (eq $term "Featured"))) -}}
   </footer>
   {{- end }}
-  <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  {{- if not .Date.IsZero }}
+  <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" hidden></time>
+  {{- end -}}
+  <a class="entry-link u-url" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
 </article>
 {{- end }}
+</div>
 
 {{- if gt $paginator.TotalPages 1 }}
 <footer class="page-footer">

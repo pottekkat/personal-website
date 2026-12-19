@@ -33,12 +33,15 @@
 {{- $paginator := .Paginator }}
 
 <div class="h-feed">
+{{- /* The feed's name and author, for microformats readers. One line, so no
+       whitespace lands in the list. */}}
+<data class="p-name" value="{{ .Title }}"></data><a class="p-author h-card" href="{{ site.BaseURL }}" style="display: none;">{{ site.Params.author.name }}</a>
 
 {{- range $index, $page := $paginator.Pages }}
 
 <article class="til-post-entry h-entry">
   {{- /* Show response context if it's a reply/like/repost/bookmark */ -}}
-  {{- if .Params.response }}
+  {{- if (index (.Params.response | default dict) "type") }}
   <div class="til-entry-header">
     {{- partial "response-context.html" . -}}
   </div>
@@ -58,8 +61,8 @@
 
     {{- /* Timestamp */ -}}
     <div class="note-timestamp">
-      <a href="{{ .RelPermalink }}" class="u-url dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" aria-label="note from {{ .Date.Format "3:04 PM, January 2, 2006" }}">
-        {{ .Date.Format "3:04 PM, January 2, 2006" }}
+      <a href="{{ .RelPermalink }}" class="u-url" aria-label="note from {{ .Date.Format "3:04 PM, January 2, 2006" }}">
+        <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "3:04 PM, January 2, 2006" }}</time>
       </a>
     </div>
   </div>
