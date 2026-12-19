@@ -322,6 +322,10 @@ jobs:
     name: Bridgy POSSE to Mastodon and Bluesky
     needs: deploy
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      committed: ${{ steps.commit.outputs.committed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -360,20 +364,22 @@ jobs:
             echo "has_notes=false" >> $GITHUB_OUTPUT
           else
             echo "has_notes=true" >> $GITHUB_OUTPUT
+            # One "file url" pair per line, so the Bridgy step can write the
+            # syndication links back to the right file.
             echo "$CHANGED_NOTES" | while read file; do
               NOTE_SLUG=$(basename "$file" .md)
-              echo "https://navendu.me/notes/${NOTE_SLUG}/"
+              echo "$file https://navendu.me/notes/${NOTE_SLUG}/"
             done > /tmp/note_urls.txt
           fi
 
       - name: Send to Bridgy
         if: steps.detect-notes.outputs.has_notes == 'true'
         run: |
-          while IFS= read -r NOTE_URL; do
+          while read -r NOTE_FILE NOTE_URL; do
             [ -n "$NOTE_URL" ] || continue
-            # Bridgy answers 201 with the new post's URL in "url"; add that to
-            # the note's front matter as syndication. A repeat publish of the
-            # same note to the same network is refused, so an edit doesn't
+            # Bridgy answers 201 with the new post's URL in "url", which goes
+            # into the note's front matter as syndication. A repeat publish of
+            # the same note to the same network is refused, so an edit doesn't
             # post twice. Each network needs its account connected on brid.gy,
             # and the note page must link to the target (notes/single.html).
             for SILO in mastodon bluesky; do
@@ -385,9 +391,49 @@ jobs:
               # -w prints 000 on a network error; || true keeps bash -e going.
               echo "Bridgy ${SILO} HTTP ${STATUS}: $(head -c 500 /tmp/bridgy.json 2>/dev/null)"
               case "$STATUS" in
-                2*) ;;
+                2*)
+                  POST_URL=$(jq -r '.url // empty' /tmp/bridgy.json 2>/dev/null || true)
+                  if [ -n "$POST_URL" ]; then
+                    node scripts/add-syndication.mjs "$NOTE_FILE" "$POST_URL" \
+                      || echo "::warning title=Syndication ${SILO}::could not add ${POST_URL} to ${NOTE_FILE}"
+                  else
+                    echo "::warning title=Syndication ${SILO}::Bridgy returned no post URL for ${NOTE_URL}"
+                  fi
+                  ;;
                 *) echo "::warning title=Bridgy ${SILO}::${NOTE_URL} was not published (HTTP ${STATUS})" ;;
               esac
               sleep 2
             done
           done < /tmp/note_urls.txt
+
+      # A push made with GITHUB_TOKEN starts no workflow run, so the redeploy
+      # job below publishes the new links instead.
+      - name: Commit syndication links
+        id: commit
+        if: steps.detect-notes.outputs.has_notes == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add content/notes
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "add note syndication links"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin hugo && git push origin hugo; then
+              echo "committed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push attempt $i failed (remote moved), retrying..."
+            sleep 5
+          done
+          echo "::error::Failed to push syndication links to hugo after 5 attempts"
+          exit 1
+
+  redeploy:
+    name: Redeploy with syndication links
+    needs: bridgy-posse
+    if: needs.bridgy-posse.outputs.committed == 'true'
+    uses: ./.github/workflows/deploy-to-netlify.yml
+    secrets: inherit
