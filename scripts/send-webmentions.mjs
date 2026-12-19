@@ -48,6 +48,7 @@ import { isIP } from "node:net";
 import http from "node:http";
 import https from "node:https";
 import zlib from "node:zlib";
+import { pipeline } from "node:stream";
 
 const { values: opts } = parseArgs({
   options: {
@@ -385,7 +386,9 @@ async function discover(target) {
     res.destroy();
     return null;
   }
-  const body = decoder === true ? res : res.pipe(decoder());
+  // pipeline, not pipe: pipe leaves the decoder open when the response
+  // errors or closes early, and the loop below would wait forever.
+  const body = decoder === true ? res : pipeline(res, decoder(), () => {});
   const chunks = [];
   let size = 0;
   try {
