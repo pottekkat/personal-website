@@ -1,6 +1,83 @@
 {
-  "last_updated": "2026-12-18T21:58:52.037938+05:30",
+  "last_updated": "2026-12-19T21:04:55.971866+05:30",
   "links": [
+    {
+      "id": "01ma6gqdh1vk2rzawm9ecyzyd3",
+      "title": "The real reason Anthropic is blocking LLM pretraining research on...",
+      "author": "Binkg",
+      "source_url": "https://x.com/dummerspast39/status/2134130838308618612/?rw_tt_thread=True",
+      "published_date": "2026-12-19",
+      "saved_at": "2026-12-19T12:14:44.705000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01ma5c3tp0t18rtna3gcky4d1c",
+      "title": "Hello, world",
+      "author": "denniseum.com",
+      "source_url": "https://denniseum.com/notes/20261218",
+      "published_date": "2026-12-18",
+      "saved_at": "2026-12-19T01:34:54.080000+05:30",
+      "reading_time": "3 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01ma5bpdvpewsdszxe6xp4gzx1",
+      "title": "This is what I, too, used to think (and say...",
+      "author": "Alex Kontorovich",
+      "source_url": "https://x.com/AlexKontorovich/status/2128853340322685290/?rw_tt_thread=True",
+      "published_date": "2026-12-04",
+      "saved_at": "2026-12-19T01:27:34.966000+05:30",
+      "reading_time": "3 mins",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01ma5b2fe1132pad9c11as3f49",
+      "title": "two types of people: those with A Grand Master Plan...",
+      "author": "anu",
+      "source_url": "https://x.com/anuatluru/status/2134002785649881297/?rw_tt_thread=True",
+      "published_date": "2026-12-18",
+      "saved_at": "2026-12-19T01:16:41.216000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01ma5at131h1vrnp2jgz1xnej2",
+      "title": "people asking for a \"statement\" about Rattle",
+      "author": "Taelin",
+      "source_url": "https://x.com/VictorTaelin/status/2134005522604892604/?rw_tt_thread=True",
+      "published_date": "2026-12-18",
+      "saved_at": "2026-12-19T01:12:04.385000+05:30",
+      "reading_time": "7 mins",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01ma5916hqdg1grsn2j8dxgasc",
+      "title": "Closing Down My Open Source",
+      "author": "jeremyckahn.github.io",
+      "source_url": "https://jeremyckahn.github.io/posts/closing-down-my-open-source/",
+      "published_date": "2026-12-18",
+      "saved_at": "2026-12-19T00:41:02.199000+05:30",
+      "reading_time": "2 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01ma57md5ekzraeed7agjcv84z",
+      "title": "Replace JEE with a lottery for IIT admissions",
+      "author": "Nitin Pai's Cyberspace",
+      "source_url": "https://www.nitinpai.in/2023/08/21/replace-jee-with-a-lottery-for-iit-admissions",
+      "published_date": "2023-08-21",
+      "saved_at": "2026-12-19T00:16:34.413000+05:30",
+      "reading_time": "5 mins",
+      "category": "article",
+      "notes": ""
+    },
     {
       "id": "01ma4jje0tx94412fz7b4cjtez",
       "title": "Christianity as an Alignment Technology",
