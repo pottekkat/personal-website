@@ -1,6 +1,8 @@
 {{- define "main" }}
+{{- /* Zero means unrated. */}}
+{{- $rated := gt (float (or .Params.bookMeta.rating 0)) 0 }}
 
-<article class="post-single h-entry">
+<article class="post-single h-entry{{ if $rated }} h-review{{ end }}">
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title p-name">
@@ -22,6 +24,39 @@
   </a>
   <a class="u-url" href="{{ .Permalink }}" style="display: none;">{{ replaceRE `^https?://` "" .Permalink }}</a>
   {{- partial "syndication.html" . }}
+  {{- /* IndieWeb read post (https://indieweb.org/read), in the markup
+       indiebookclub writes and reads: p-read-status plus p-read-of h-cite.
+       Paused and Abandoned have no read-status value, so they omit it. A
+       rated book is also an h-review (https://indieweb.org/review) of that
+       same citation. The ISBN is a urn:isbn URI (RFC 3187), since u-uid
+       takes a URI. */}}
+  {{- with .Params.bookMeta }}
+  <div style="display: none;">
+    {{- with index (dict "want to read" "to-read" "reading" "reading" "read" "finished") (lower $.Params.status) }}
+    <data class="p-read-status" value="{{ . }}">{{ $.Params.status }}</data>
+    {{- end }}
+    <span class="p-read-of h-cite{{ if $rated }} p-item{{ end }}">
+      <cite class="p-name">{{ $.Title }}</cite>
+      {{- with .author }} <span class="p-author">{{ . }}</span>{{ end }}
+      {{- with .published }} <time class="dt-published" datetime="{{ printf "%04d" (int .) }}">{{ . }}</time>{{ end }}
+      {{- with .isbn }} <data class="u-uid" value="urn:isbn:{{ . }}">{{ . }}</data>{{ end }}
+      {{- with .goodreadsUrl }} <a class="u-url" href="{{ . }}">{{ . }}</a>{{ end }}
+      {{- with .coverImage }} <data class="u-photo" value="{{ absURL . }}"></data>{{ end }}
+    </span>
+    {{- with .coverImage }}
+    <data class="u-featured" value="{{ absURL . }}"></data>
+    {{- end }}
+    {{- if $rated }}
+    {{- /* h-review's default scale is 1 to 5. Half stars go down to 0.5,
+         so a rating below 1 states that as its worst; 0 means unrated. */}}
+    <data class="p-rating" value="{{ .rating }}">{{ .rating }}</data>
+    <data class="p-best" value="5">5</data>
+    {{- if lt (float .rating) 1 }}
+    <data class="p-worst" value="0.5">0.5</data>
+    {{- end }}
+    {{- end }}
+  </div>
+  {{- end }}
 
   <div class="book-layout">
     {{- with .Params.bookMeta }}
