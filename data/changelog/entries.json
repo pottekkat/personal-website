@@ -1,6 +1,61 @@
 {
-  "lastUpdated": "2026-12-17T18:55:29+05:30",
+  "lastUpdated": "2026-12-19T12:56:41+05:30",
   "entries": [
+    {
+      "hash": "a1ae9ef",
+      "date": "2026-12-19T12:49:08+05:30",
+      "message": "Close decoder on failure of compressed response."
+    },
+    {
+      "hash": "0a5a9d4",
+      "date": "2026-12-19T02:05:34+05:30",
+      "message": "Decode compressed pages and fix note handling."
+    },
+    {
+      "hash": "b8d1223",
+      "date": "2026-12-18T20:36:50+05:30",
+      "message": "Publish notes to Bluesky and verify navendu.me handle."
+    },
+    {
+      "hash": "95b21fa",
+      "date": "2026-12-18T19:29:02+05:30",
+      "message": "Organized h-entry metadata and wrapped list cards in h-feed."
+    },
+    {
+      "hash": "587c644",
+      "date": "2026-12-18T19:29:01+05:30",
+      "message": "Improved linear scanning of HTML and fixed Webmention address connections."
+    },
+    {
+      "hash": "5c2189e",
+      "date": "2026-12-17T21:27:31+05:30",
+      "message": "Enhanced Webmention sending and refined content class handling."
+    },
+    {
+      "hash": "b1a5eea",
+      "date": "2026-12-17T21:12:27+05:30",
+      "message": "Log response from Bridgy publish for better tracking."
+    },
+    {
+      "hash": "b58b622",
+      "date": "2026-12-17T21:12:27+05:30",
+      "message": "Implement Webmentions for updated links after deployment."
+    },
+    {
+      "hash": "9929622",
+      "date": "2026-12-17T21:12:27+05:30",
+      "message": "Add meta tag for Mastodon author attribution in site config."
+    },
+    {
+      "hash": "1efd5c3",
+      "date": "2026-12-17T21:12:27+05:30",
+      "message": "Added u-syndication links to various layout templates."
+    },
+    {
+      "hash": "e4147ec",
+      "date": "2026-12-17T21:12:26+05:30",
+      "message": "Updated microformats in lists, notes, and mentions for better compatibility."
+    },
     {
       "hash": "46cd843",
       "date": "2026-12-17T18:54:41+05:30",
