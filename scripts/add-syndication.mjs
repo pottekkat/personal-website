@@ -15,7 +15,7 @@
 // hand-written value is never mangled. A URL already listed is a no-op.
 // Exits 0 and prints "added" or "present".
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 
 const [file, url] = process.argv.slice(2);
 if (!file || !/^https:\/\/\S+$/.test(url || "")) {
@@ -43,12 +43,12 @@ if (key < 0) {
 } else {
   const value = lines[key].replace(/^syndication\s*:/, "").replace(/\s+#.*$/, "").trim();
   if (value !== "" && value !== "[]") fail(`syndication is "${value}", not a block list`);
-  // The value runs over every following line that is indented, blank or a
-  // "-" item at the key's own column (an indentless list). Each must be a
-  // single-line item at two spaces, or the edit could break the YAML.
+  // The value runs over every following line that is indented, blank, a
+  // comment or a "-" item at the key's own column (an indentless list). Each
+  // item must be a single line at two spaces, or the edit could break the YAML.
   let last = key;
-  for (let i = key + 1; i < end && /^(\s|-|$)/.test(lines[i]); i++) {
-    if (lines[i].trim() === "") continue;
+  for (let i = key + 1; i < end && /^(\s|-|#|$)/.test(lines[i]); i++) {
+    if (lines[i].trim() === "" || lines[i].trim().startsWith("#")) continue;
     const m = lines[i].match(/^ {2}- (?:"([^"\\]*)"|'([^']*)'|([^\s"'#][^\s#]*))\s*$/);
     if (!m || value === "[]") fail(`syndication line ${i + 1} is not a simple list item`);
     last = i;
@@ -61,5 +61,14 @@ if (key < 0) {
   lines.splice(last + 1, 0, item);
 }
 
-writeFileSync(file, lines.join(eol));
+// Write a sibling and rename it over the note, so a failed write can't leave
+// a truncated note for the workflow to commit.
+const tmp = `${file}.syndication-tmp`;
+try {
+  writeFileSync(tmp, lines.join(eol));
+  renameSync(tmp, file);
+} catch (err) {
+  rmSync(tmp, { force: true });
+  throw err;
+}
 console.log("added");
