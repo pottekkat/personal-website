@@ -160,9 +160,10 @@
 }
 
 /* Manjari sits in every font stack after the Latin face, and its
-   unicode-range hands it only Malayalam. No local() source: WebKit leaves a
-   local() face with a unicode-range stuck loading, so document.fonts never
-   settles, on every page. */
+   unicode-range hands it only Malayalam. No local() source: in WebKit builds
+   with bug 326380 (https://bugs.webkit.org/show_bug.cgi?id=326380), an unused
+   face whose local() fails before its url() leaves document.fonts stuck
+   loading on every page. */
 @font-face {
     font-family: 'Manjari';
     font-style: normal;
