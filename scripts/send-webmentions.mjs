@@ -463,7 +463,7 @@ if (opts["targets-out"]) {
 
 const previous = opts.all ? new Map() : readSitemap(opts.previous);
 if (!previous) {
-  log("no previous sitemap; recording the baseline and sending nothing");
+  log("no previous sources file; recording the baseline and sending nothing");
   process.exit(0);
 }
 const previousTargets = opts.all ? {} : readTargets(opts["previous-targets"]);
