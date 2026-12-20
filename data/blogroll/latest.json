@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T15:35:20.103169",
+  "lastUpdated": "2026-12-20T15:49:03.879855",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
-      "postUrl": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
-      "publishDate": "2026-12-18T21:31:00+00:00"
+      "postTitle": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+      "postUrl": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+      "publishDate": "2026-12-19T23:56:01+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -158,9 +158,9 @@
     {
       "blogTitle": "The Palladium Letter",
       "blogUrl": "https://letter.palladiummag.com/",
-      "postTitle": "Three Versions of the Fed",
-      "postUrl": "https://letter.palladiummag.com/p/three-versions-of-the-fed",
-      "publishDate": "Thu, 17 Dec 2026 19:29:51 GMT"
+      "postTitle": "PALLADIUM 20: Noblesse Oblige",
+      "postUrl": "https://letter.palladiummag.com/p/palladium-20-noblesse-oblige",
+      "publishDate": "Sun, 20 Dec 2026 05:00:00 GMT"
     },
     {
       "blogTitle": "Pathless by Paul Millerd",
