@@ -2,7 +2,6 @@
 title: Siddhartha
 date: 2026-09-26T10:25:56Z
 draft: false
-summary: Review of "Siddhartha" by Hermann Hesse.
 status: Want to Read
 bookMeta:
   author: Hermann Hesse

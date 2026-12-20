@@ -2,7 +2,6 @@
 title: Tree
 date: 2024-11-14T04:43:47Z
 draft: false
-summary: Review of "Tree" by Aya Kōda.
 status: Want to Read
 bookMeta:
   author: Aya Kōda

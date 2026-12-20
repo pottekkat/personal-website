@@ -2,7 +2,6 @@
 title: The Age of Reason
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "The Age of Reason" by Jean-Paul Sartre.
 status: Want to Read
 bookMeta:
   author: Jean-Paul Sartre

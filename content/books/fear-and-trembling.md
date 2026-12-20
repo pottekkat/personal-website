@@ -2,7 +2,6 @@
 title: Fear and Trembling
 date: 2026-08-19T13:07:01Z
 draft: false
-summary: Review of "Fear and Trembling" by Søren Kierkegaard.
 status: Want to Read
 bookMeta:
   author: Søren Kierkegaard

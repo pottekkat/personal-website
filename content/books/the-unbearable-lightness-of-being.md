@@ -2,7 +2,6 @@
 title: The Unbearable Lightness of Being
 date: 2026-07-24T11:22:30Z
 draft: false
-summary: Review of "The Unbearable Lightness of Being" by Milan Kundera.
 status: Read
 bookMeta:
   author: Milan Kundera

@@ -5,7 +5,7 @@
     {{- if not .Title -}}
         {{- $title = .Content | plainify | htmlUnescape | truncate 60 -}}
     {{- end -}}
-    {{- $.Store.Add "index" (dict "title" $title "content" .Plain "permalink" .Permalink "summary" .Summary "categories" .Params.categories "section" .Section) -}}
+    {{- $.Store.Add "index" (dict "title" $title "content" .Plain "permalink" .Permalink "summary" (partial "summary.html" .) "categories" .Params.categories "section" .Section) -}}
     {{- end }}
 {{- end -}}
 {{- $.Store.Get "index" | jsonify -}}

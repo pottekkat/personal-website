@@ -2,7 +2,6 @@
 title: Deceit, Desire, and the Novel
 date: 2024-12-10T12:27:02Z
 draft: false
-summary: Review of "Deceit, Desire, and the Novel" by René Girard.
 status: Want to Read
 bookMeta:
   author: René Girard

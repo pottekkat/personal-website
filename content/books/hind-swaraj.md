@@ -2,7 +2,6 @@
 title: Hind Swaraj
 date: 2026-10-03T12:27:57Z
 draft: false
-summary: Review of "Hind Swaraj" by M. K. Gandhi.
 status: Want to Read
 bookMeta:
   author: M. K. Gandhi

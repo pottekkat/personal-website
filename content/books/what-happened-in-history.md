@@ -2,7 +2,6 @@
 title: What Happened in History
 date: 2025-03-04T14:17:15Z
 draft: false
-summary: Review of "What Happened in History" by V. Gordon Childe.
 status: Want to Read
 bookMeta:
   author: V. Gordon Childe

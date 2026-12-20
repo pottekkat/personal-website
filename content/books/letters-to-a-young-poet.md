@@ -2,7 +2,6 @@
 title: Letters to a Young Poet
 date: 2026-09-15T14:15:10Z
 draft: false
-summary: Review of "Letters to a Young Poet" by Rainer Maria Rilke.
 status: Want to Read
 bookMeta:
   author: Rainer Maria Rilke

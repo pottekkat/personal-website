@@ -2,7 +2,6 @@
 title: Sons and Lovers
 date: 2025-11-02T09:17:29Z
 draft: false
-summary: Review of "Sons and Lovers" by D. H. Lawrence.
 status: Want to Read
 bookMeta:
   author: D. H. Lawrence

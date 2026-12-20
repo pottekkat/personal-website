@@ -89,7 +89,6 @@ if (!result?.bookMeta) {
 // Front Matter merges the returned keys shallowly, so bookMeta has to be sent
 // whole. Researched values win; rating stays the user's.
 ContentScript.updateFrontMatter({
-  summary: result.summary || frontMatter?.summary || "",
   bookMeta: {
     ...known,
     ...Object.fromEntries(

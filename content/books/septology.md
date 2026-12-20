@@ -2,7 +2,6 @@
 title: Septology
 date: 2026-07-19T15:11:13Z
 draft: false
-summary: Review of "Septology" by Jon Fosse.
 status: Reading
 bookMeta:
   author: Jon Fosse

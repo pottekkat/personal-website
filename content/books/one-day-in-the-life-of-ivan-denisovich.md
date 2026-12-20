@@ -2,7 +2,6 @@
 title: One Day in the Life of Ivan Denisovich
 date: 2025-10-20T06:55:06Z
 draft: false
-summary: Review of "One Day in the Life of Ivan Denisovich" by Aleksandr Solzhenitsyn.
 status: Want to Read
 bookMeta:
   author: Aleksandr Solzhenitsyn

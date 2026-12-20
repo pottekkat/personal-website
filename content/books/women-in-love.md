@@ -2,7 +2,6 @@
 title: Women in Love
 date: 2025-11-02T09:17:29Z
 draft: false
-summary: Review of "Women in Love" by D. H. Lawrence.
 status: Want to Read
 bookMeta:
   author: D. H. Lawrence

@@ -2,7 +2,6 @@
 title: Unto This Last
 date: 2026-10-03T12:27:57Z
 draft: false
-summary: Review of "Unto This Last" by John Ruskin.
 status: Want to Read
 bookMeta:
   author: John Ruskin

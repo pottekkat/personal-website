@@ -2,7 +2,6 @@
 title: Media Control
 date: 2025-06-03T19:01:53+05:30
 draft: false
-summary: Review of "Media Control" by Noam Chomsky.
 status: Read
 bookMeta:
   author: Noam Chomsky

@@ -2,7 +2,6 @@
 title: Stubborn Attachments
 date: 2025-12-16T13:08:12+05:30
 draft: false
-summary: Review of "Stubborn Attachments" by Tyler Cowen.
 status: Read
 bookMeta:
   author: Tyler Cowen

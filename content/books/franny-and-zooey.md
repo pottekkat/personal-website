@@ -2,7 +2,6 @@
 title: Franny and Zooey
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "Franny and Zooey" by J. D. Salinger.
 status: Want to Read
 bookMeta:
   author: J. D. Salinger

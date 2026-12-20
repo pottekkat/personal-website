@@ -2,7 +2,6 @@
 title: In the Café of Lost Youth
 date: 2026-07-30T16:02:51Z
 draft: false
-summary: Review of "In the Café of Lost Youth" by Patrick Modiano.
 status: Want to Read
 bookMeta:
   author: Patrick Modiano

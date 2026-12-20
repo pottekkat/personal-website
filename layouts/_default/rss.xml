@@ -45,7 +45,7 @@
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       {{ with .Site.Params.author.email }}<author>{{.}}{{ with $.Site.Params.author.name }} ({{.}}){{end}}</author>{{end}}
       <guid>{{ .Permalink }}</guid>
-      <description>{{ with .Description | html }}{{ . }}{{ else }}{{ .Summary | html }}{{ end -}}</description>
+      <description>{{ with .Description | html }}{{ . }}{{ else }}{{ (partial "summary.html" .) | html }}{{ end -}}</description>
       {{- if .Site.Params.ShowFullTextinRSS }}
       <content:encoded>{{ (printf "<![CDATA[%s%s]]>" (partial "response-context-rss.html" .) .Content) | safeHTML }}</content:encoded>
       {{- end }}
@@ -58,7 +58,7 @@
         <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
         {{ with .Site.Params.author.email }}<author>{{.}}{{ with $.Site.Params.author.name }} ({{.}}){{end}}</author>{{end}}
         <guid>{{ .Permalink }}</guid>
-        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ .Summary | html }}{{ end -}}</description>
+        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ (partial "summary.html" .) | html }}{{ end -}}</description>
         {{- if .Site.Params.ShowFullTextinRSS }}
         <content:encoded>{{ (printf "<![CDATA[%s]]>" .Content) | safeHTML }}</content:encoded>
         {{- end }}
@@ -72,7 +72,7 @@
         <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
         {{ with .Site.Params.author.email }}<author>{{.}}{{ with $.Site.Params.author.name }} ({{.}}){{end}}</author>{{end}}
         <guid>{{ .Permalink }}</guid>
-        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ .Summary | html }}{{ end -}}</description>
+        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ (partial "summary.html" .) | html }}{{ end -}}</description>
         {{- if .Site.Params.ShowFullTextinRSS }}
         <content:encoded>{{ (printf "<![CDATA[%s%s]]>" (partial "response-context-rss.html" .) .Content) | safeHTML }}</content:encoded>
         {{- end }}
@@ -86,7 +86,7 @@
         <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
         {{ with .Site.Params.author.email }}<author>{{.}}{{ with $.Site.Params.author.name }} ({{.}}){{end}}</author>{{end}}
         <guid>{{ .Permalink }}</guid>
-        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ .Summary | html }}{{ end -}}</description>
+        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ (partial "summary.html" .) | html }}{{ end -}}</description>
         <content:encoded>{{ (printf "<![CDATA[%s%s]]>" (partial "response-context-rss.html" .) .Content) | safeHTML }}</content:encoded>
       </item>
       {{- end }}
@@ -98,7 +98,7 @@
         <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
         {{ with .Site.Params.author.email }}<author>{{.}}{{ with $.Site.Params.author.name }} ({{.}}){{end}}</author>{{end}}
         <guid>{{ .Permalink }}</guid>
-        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ .Summary | html }}{{ end -}}</description>
+        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ (partial "summary.html" .) | html }}{{ end -}}</description>
         <content:encoded>{{ (printf "<![CDATA[%s%s]]>" (partial "response-context-rss.html" .) .Content) | safeHTML }}</content:encoded>
       </item>
       {{- end }}
@@ -122,7 +122,7 @@
         <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
         {{ with .Site.Params.author.email }}<author>{{.}}{{ with $.Site.Params.author.name }} ({{.}}){{end}}</author>{{end}}
         <guid>{{ .Permalink }}</guid>
-        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ .Summary | html }}{{ end -}}</description>
+        <description>{{ with .Description | html }}{{ . }}{{ else }}{{ (partial "summary.html" .) | html }}{{ end -}}</description>
         <content:encoded>{{ (printf "<![CDATA[%s]]>" .Content) | safeHTML }}</content:encoded>
       </item>
       {{- end }}

@@ -2,7 +2,6 @@
 title: The Sound and the Fury
 date: 2024-11-14T04:43:47Z
 draft: false
-summary: Review of "The Sound and the Fury" by William Faulkner.
 status: Want to Read
 bookMeta:
   author: William Faulkner

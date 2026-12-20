@@ -2,7 +2,6 @@
 title: Groundwork of the Metaphysics of Morals
 date: 2026-10-03T12:27:57Z
 draft: false
-summary: Review of "Groundwork of the Metaphysics of Morals" by Immanuel Kant.
 status: Want to Read
 bookMeta:
   author: Immanuel Kant

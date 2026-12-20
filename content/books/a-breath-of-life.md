@@ -2,7 +2,6 @@
 title: A Breath of Life
 date: 2026-10-08T10:05:48Z
 draft: false
-summary: Review of "A Breath of Life" by Clarice Lispector.
 status: Want to Read
 bookMeta:
   author: Clarice Lispector

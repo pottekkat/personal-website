@@ -2,7 +2,6 @@
 title: Walden
 date: 2026-09-15T14:15:10Z
 draft: false
-summary: Review of "Walden" by Henry David Thoreau.
 status: Want to Read
 bookMeta:
   author: Henry David Thoreau

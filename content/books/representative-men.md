@@ -2,7 +2,6 @@
 title: Representative Men
 date: 2026-09-28T06:47:35Z
 draft: false
-summary: Review of "Representative Men" by Ralph Waldo Emerson.
 status: Want to Read
 bookMeta:
   author: Ralph Waldo Emerson

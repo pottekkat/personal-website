@@ -2,7 +2,6 @@
 title: "The Storyteller: Tales of Life and Music"
 date: 2025-06-10T09:52:58+05:30
 draft: false
-summary: 'Review of "The Storyteller: Tales of Life and Music" by Dave Grohl.'
 status: Read
 bookMeta:
   author: Dave Grohl

@@ -80,8 +80,11 @@
     </h2>
   </header>
   {{- if (ne (.Param "hideSummary") true) }}
+  {{- /* .Truncated is about Hugo's summary of the content, so a generated
+       summary (see partials/summary.html) never gets the ellipsis. */}}
+  {{- $summary := partial "summary.html" . }}
   <div class="entry-content">
-    <p class="p-summary">{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+    <p class="p-summary">{{ $summary | plainify | htmlUnescape }}{{ if and .Truncated (eq $summary .Summary) }}...{{ end }}</p>
   </div>
   {{- end }}
   {{- if not (.Param "hideMeta") }}

@@ -2,7 +2,6 @@
 title: "The Mystery of Capital: Why Capitalism Triumphs in the West and Fails Everywhere Else"
 date: 2026-09-27T11:16:47Z
 draft: false
-summary: 'Review of "The Mystery of Capital: Why Capitalism Triumphs in the West and Fails Everywhere Else" by Hernando de Soto.'
 status: Want to Read
 bookMeta:
   author: Hernando de Soto

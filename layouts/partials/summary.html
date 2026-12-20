@@ -1,0 +1,29 @@
+{{- /* Returns a page's summary. Templates call this wherever they would use
+   .Summary.
+
+   A book page builds its summary from its reading status, title and author, so
+   it changes with the status and is never typed by hand. A summary set in front
+   matter still wins. Every other page returns .Summary unchanged.
+   .frontmatter/ui/external.js builds the same text for the Front Matter
+   dashboard cards, so change the wording in both places.
+
+   The text is rendered as markdown in the page's context, as Hugo renders a front
+   matter summary, so it has the same smart quotes and type as a hand-written one. */}}
+{{- $summary := "" }}
+{{- if and .IsPage (eq .Type "books") .Params.bookMeta (not .Params.summary) }}
+  {{- $book := printf `"%s"` .Title }}
+  {{- with .Params.bookMeta.author }}
+    {{- $book = printf "%s by %s" $book . }}
+  {{- end }}
+  {{- $formats := dict
+        "want to read" "On my reading list: %s."
+        "reading" "Currently reading %s."
+        "paused" "Paused partway through %s."
+        "abandoned" "Stopped reading %s."
+  }}
+  {{- $format := index $formats (lower (.Params.status | default "")) | default "Review of %s." }}
+  {{- $summary = .RenderString (printf $format $book) }}
+{{- else }}
+  {{- $summary = .Summary }}
+{{- end }}
+{{- return $summary }}

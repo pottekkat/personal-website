@@ -2,7 +2,6 @@
 title: The Sun Also Rises
 date: 2024-12-23T03:05:13Z
 draft: false
-summary: Review of "The Sun Also Rises" by Ernest Hemingway.
 status: Want to Read
 bookMeta:
   author: Ernest Hemingway

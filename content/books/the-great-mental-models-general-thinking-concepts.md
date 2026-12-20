@@ -2,7 +2,6 @@
 title: "The Great Mental Models: General Thinking Concepts"
 date: 2026-11-15T10:55:02Z
 draft: false
-summary: 'Review of "The Great Mental Models: General Thinking Concepts" by Shane Parrish.'
 places: []
 status: Read
 bookMeta:

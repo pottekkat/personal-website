@@ -2,7 +2,6 @@
 title: The Rainbow
 date: 2025-11-02T09:17:29Z
 draft: false
-summary: Review of "The Rainbow" by D. H. Lawrence.
 status: Want to Read
 bookMeta:
   author: D. H. Lawrence

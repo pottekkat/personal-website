@@ -2,7 +2,6 @@
 title: Swann's Way
 date: 2026-09-15T14:15:10Z
 draft: false
-summary: Review of "Swann's Way" by Marcel Proust.
 status: Want to Read
 bookMeta:
   author: Marcel Proust

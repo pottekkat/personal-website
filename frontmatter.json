@@ -470,11 +470,6 @@
           "type": "draft"
         },
         {
-          "title": "Summary",
-          "name": "summary",
-          "type": "string"
-        },
-        {
           "title": "Places",
           "name": "places",
           "type": "taxonomy",

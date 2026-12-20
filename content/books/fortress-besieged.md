@@ -2,7 +2,6 @@
 title: Fortress Besieged
 date: 2025-06-12T19:23:32+05:30
 draft: false
-summary: Review of "Fortress Besieged" by Qian Zhongshu.
 status: Want to Read
 bookMeta:
   author: Qian Zhongshu

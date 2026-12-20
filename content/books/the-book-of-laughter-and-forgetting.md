@@ -2,7 +2,6 @@
 title: The Book of Laughter and Forgetting
 date: 2026-11-06T15:07:39Z
 draft: false
-summary: Review of "The Book of Laughter and Forgetting" by Milan Kundera.
 status: Want to Read
 bookMeta:
   author: Milan Kundera

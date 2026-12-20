@@ -2,7 +2,6 @@
 title: Consider Phlebas
 date: 2024-10-02T12:04:14+05:30
 draft: false
-summary: Review of "Consider Phlebas" by Ian M Banks.
 status: Read
 bookMeta:
   author: Ian M Banks

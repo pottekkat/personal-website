@@ -2,7 +2,6 @@
 title: A Farewell to Arms
 date: 2024-12-23T03:05:13Z
 draft: false
-summary: Review of "A Farewell to Arms" by Ernest Hemingway.
 status: Want to Read
 bookMeta:
   author: Ernest Hemingway

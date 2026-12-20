@@ -2,7 +2,6 @@
 title: The Big Sleep
 date: 2025-05-03T15:21:06Z
 draft: false
-summary: Review of "The Big Sleep" by Raymond Chandler.
 status: Want to Read
 bookMeta:
   author: Raymond Chandler

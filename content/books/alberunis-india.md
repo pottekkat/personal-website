@@ -2,7 +2,6 @@
 title: Alberuni's India
 date: 2026-11-09T10:55:21Z
 draft: false
-summary: Review of "Alberuni's India" by Alberuni.
 status: Want to Read
 bookMeta:
   author: Alberuni

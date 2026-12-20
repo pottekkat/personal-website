@@ -2,7 +2,6 @@
 title: The Joy Luck Club
 date: 2025-03-25T15:51:10Z
 draft: false
-summary: Review of "The Joy Luck Club" by Amy Tan.
 status: Want to Read
 bookMeta:
   author: Amy Tan

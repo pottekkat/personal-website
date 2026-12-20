@@ -2,7 +2,6 @@
 title: The Beginning of Infinity
 date: 2026-11-09T10:39:38Z
 draft: false
-summary: Review of "The Beginning of Infinity" by David Deutsch.
 status: Want to Read
 bookMeta:
   author: David Deutsch

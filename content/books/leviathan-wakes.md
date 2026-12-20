@@ -2,7 +2,6 @@
 title: Leviathan Wakes
 date: 2025-04-03T08:13:11+05:30
 draft: false
-summary: Review of "Leviathan Wakes" by James S A Corey.
 status: Read
 bookMeta:
     author: James S A Corey

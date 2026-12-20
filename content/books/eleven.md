@@ -2,7 +2,6 @@
 title: Eleven
 date: 2024-11-14T04:43:47Z
 draft: false
-summary: Review of "Eleven" by Patricia Highsmith.
 status: Want to Read
 bookMeta:
   author: Patricia Highsmith
