@@ -1,6 +1,39 @@
 {
-  "last_updated": "2026-12-19T21:04:55.971866+05:30",
+  "last_updated": "2026-12-20T21:18:37.937533+05:30",
   "links": [
+    {
+      "id": "01ma8vghazar0d27bssmxa7h3g",
+      "title": "Don’t Pay Claude API Rates",
+      "author": "lukasschwab.me",
+      "source_url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "published_date": "2026-12-14",
+      "saved_at": "2026-12-20T10:01:42.431000+05:30",
+      "reading_time": "3 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01ma7syvdarngn635wq4qadv43",
+      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+      "author": "Oleksandr Yaremchuk",
+      "source_url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "published_date": "2026-12-17",
+      "saved_at": "2026-12-20T00:15:19.914000+05:30",
+      "reading_time": "4 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01ma7jex507ve184bt5mkew26b",
+      "title": "Semantic Versioning is Dead",
+      "author": "daless.io",
+      "source_url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+      "published_date": "2026-12-17",
+      "saved_at": "2026-12-19T22:04:17.376000+05:30",
+      "reading_time": "4 mins",
+      "category": "article",
+      "notes": ""
+    },
     {
       "id": "01ma6gqdh1vk2rzawm9ecyzyd3",
       "title": "The real reason Anthropic is blocking LLM pretraining research on...",
