@@ -3,6 +3,30 @@
     "type": "entry",
     "author": {
       "type": "card",
+      "name": "Indieweb Club Bangalore",
+      "photo": "https://avatars.webmention.io/cdn.masto.host/fd6b165e77b547a32839dbe65bbe7d048cf68f0e61cfabd6e7619f20e26309b8.jpg",
+      "url": "https://indieweb.social/@blr"
+    },
+    "url": "https://indieweb.social/@blr/117821107638438835",
+    "published": "2026-12-20T22:57:08+00:00",
+    "published_ts": 1797807428,
+    "wm-received": "2026-12-21T02:53:35Z",
+    "wm-id": 2067368,
+    "wm-source": "https://brid.gy/post/mastodon/@pottekkat@floss.social/117821107673628062",
+    "wm-target": "https://navendu.me/posts/nginx-is-fine/",
+    "wm-protocol": "webmention",
+    "content": {
+      "html": "<p>Blogroll Replay from 2023-12-10</p><p>“Nginx is Probably Fine” by Navendu Pottekkat</p><p><span class=\"h-card\"><a href=\"https://floss.social/@pottekkat\" class=\"u-url\">@<span>pottekkat</span></a></span>: «Should you build your own reverse proxy to replace Nginx?»</p><p><a href=\"https://navendu.me/posts/nginx-is-fine/?ref=blr.indiewebclub.org\"><span>https://</span><span>navendu.me/posts/nginx-is-fine</span><span>/?ref=blr.indiewebclub.org</span></a></p><p>Find more at <a href=\"https://blr.indiewebclub.org\"><span>https://</span><span>blr.indiewebclub.org</span><span></span></a></p><p><a href=\"https://indieweb.social/tags/blog\">#<span>blog</span></a> <a href=\"https://indieweb.social/tags/indieweb\">#<span>indieweb</span></a></p>\n  <a class=\"p-category\" href=\"https://floss.social/tags/blog\">blog</a>\n<a class=\"p-category\" href=\"https://floss.social/tags/indieWeb\">indieWeb</a>\n  <a class=\"u-mention\" href=\"https://blr.indiewebclub.org/\"></a>\n<a class=\"u-mention\" href=\"https://indieweb.social/tags/blog\"></a>\n<a class=\"u-mention\" href=\"https://indieweb.social/tags/indieweb\"></a>\n  <a href=\"https://navendu.me/posts/nginx-is-fine/?ref=blr.indiewebclub.org\">Nginx is Probably Fine</a>",
+      "text": "Blogroll Replay from 2023-12-10\n\n“Nginx is Probably Fine” by Navendu Pottekkat\n\n@pottekkat: «Should you build your own reverse proxy to replace Nginx?»\n\nhttps://navendu.me/posts/nginx-is-fine/?ref=blr.indiewebclub.org\n\nFind more at https://blr.indiewebclub.org\n\n#blog #indieweb\n  blog\nindieWeb\n  \n\n\n  Nginx is Probably Fine"
+    },
+    "mention-of": "https://navendu.me/posts/nginx-is-fine/",
+    "wm-property": "mention-of",
+    "wm-private": false
+  },
+  {
+    "type": "entry",
+    "author": {
+      "type": "card",
       "name": "",
       "photo": "",
       "url": ""
