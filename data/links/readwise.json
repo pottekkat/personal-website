@@ -1,6 +1,50 @@
 {
-  "last_updated": "2026-12-20T21:18:37.937533+05:30",
+  "last_updated": "2026-12-22T01:25:58.221776+05:30",
   "links": [
+    {
+      "id": "01mabj3vwjn01rpckcj6kxrn6w",
+      "title": "I Hacked TASMAC. They Still Haven’t Fixed It.",
+      "author": "Riwan",
+      "source_url": "https://www.youtube.com/watch?v=YQI44X-6qzY",
+      "published_date": "2026-12-19",
+      "saved_at": "2026-12-21T11:15:13.362000+05:30",
+      "reading_time": null,
+      "category": "video",
+      "notes": ""
+    },
+    {
+      "id": "01mabh94xs2rkqv2q8hs5jt649",
+      "title": "It's already too late",
+      "author": "the singularity is nearer",
+      "source_url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+      "published_date": "2026-12-20",
+      "saved_at": "2026-12-21T11:00:37.881000+05:30",
+      "reading_time": "3 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01mabh3ac138s2j0k1rremt406",
+      "title": "We're supposed to be terrified of what 8 billion people...",
+      "author": "Alliance for the Future",
+      "source_url": "https://x.com/aftfuture/status/2134408469935763598/?rw_tt_thread=True",
+      "published_date": "2026-12-19",
+      "saved_at": "2026-12-21T10:57:26.849000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01mabekmqvn619dy7v8132c3r1",
+      "title": "Drop whatever you're doing and read what just happened inside...",
+      "author": "Token Gremlin",
+      "source_url": "https://x.com/tokengremlin/status/2134798147079561251/?a=fruGGQtHwiTu1njoZzM&s=12&rw_tt_thread=True",
+      "published_date": "2026-12-20",
+      "saved_at": "2026-12-21T10:13:56.013000+05:30",
+      "reading_time": "2 mins",
+      "category": "tweet",
+      "notes": ""
+    },
     {
       "id": "01ma8vghazar0d27bssmxa7h3g",
       "title": "Don’t Pay Claude API Rates",
