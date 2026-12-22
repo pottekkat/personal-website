@@ -7,6 +7,30 @@
       "photo": "https://avatars.webmention.io/cdn.masto.host/fd6b165e77b547a32839dbe65bbe7d048cf68f0e61cfabd6e7619f20e26309b8.jpg",
       "url": "https://indieweb.social/@blr"
     },
+    "url": "https://indieweb.social/@blr/117827652536880393",
+    "published": "2026-12-22T02:41:35+00:00",
+    "published_ts": 1797907295,
+    "wm-received": "2026-12-22T03:07:24Z",
+    "wm-id": 2067706,
+    "wm-source": "https://brid.gy/post/mastodon/@pottekkat@floss.social/117827652563203205",
+    "wm-target": "https://navendu.me/posts/open-source-lessons/",
+    "wm-protocol": "webmention",
+    "content": {
+      "html": "<p>Blogroll Replay from 2022-10-07</p><p>“Lessons Learned From Three Years of Open Source Contributions” by Navendu Pottekkat</p><p><span class=\"h-card\"><a href=\"https://floss.social/@pottekkat\" class=\"u-url\">@<span>pottekkat</span></a></span>: «Insights from my three year journey as an open source contributor.»</p><p><a href=\"https://navendu.me/posts/open-source-lessons/?ref=blr.indiewebclub.org\"><span>https://</span><span>navendu.me/posts/open-source-l</span><span>essons/?ref=blr.indiewebclub.org</span></a></p><p>Find more at <a href=\"https://blr.indiewebclub.org\"><span>https://</span><span>blr.indiewebclub.org</span><span></span></a></p><p><a href=\"https://indieweb.social/tags/blog\">#<span>blog</span></a> <a href=\"https://indieweb.social/tags/indieweb\">#<span>indieweb</span></a></p>\n  <a class=\"p-category\" href=\"https://floss.social/tags/blog\">blog</a>\n<a class=\"p-category\" href=\"https://floss.social/tags/indieWeb\">indieWeb</a>\n  <a class=\"u-mention\" href=\"https://blr.indiewebclub.org/\"></a>\n<a class=\"u-mention\" href=\"https://indieweb.social/tags/blog\"></a>\n<a class=\"u-mention\" href=\"https://indieweb.social/tags/indieweb\"></a>\n  <a href=\"https://navendu.me/posts/open-source-lessons/?ref=blr.indiewebclub.org\">Lessons Learned From Three Years of Open Source Contributions</a>",
+      "text": "Blogroll Replay from 2022-10-07\n\n“Lessons Learned From Three Years of Open Source Contributions” by Navendu Pottekkat\n\n@pottekkat: «Insights from my three year journey as an open source contributor.»\n\nhttps://navendu.me/posts/open-source-lessons/?ref=blr.indiewebclub.org\n\nFind more at https://blr.indiewebclub.org\n\n#blog #indieweb\n  blog\nindieWeb\n  \n\n\n  Lessons Learned From Three Years of Open Source Contributions"
+    },
+    "mention-of": "https://navendu.me/posts/open-source-lessons/",
+    "wm-property": "mention-of",
+    "wm-private": false
+  },
+  {
+    "type": "entry",
+    "author": {
+      "type": "card",
+      "name": "Indieweb Club Bangalore",
+      "photo": "https://avatars.webmention.io/cdn.masto.host/fd6b165e77b547a32839dbe65bbe7d048cf68f0e61cfabd6e7619f20e26309b8.jpg",
+      "url": "https://indieweb.social/@blr"
+    },
     "url": "https://indieweb.social/@blr/117821107638438835",
     "published": "2026-12-20T22:57:08+00:00",
     "published_ts": 1797807428,
