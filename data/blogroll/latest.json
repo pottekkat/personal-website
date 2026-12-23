@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-22T17:41:04.258452",
+  "lastUpdated": "2026-12-23T17:31:38.201585",
   "posts": [
     {
       "blogTitle": "XKCD",
       "blogUrl": "https://xkcd.com/",
-      "postTitle": "Landing Rockets",
-      "postUrl": "https://xkcd.com/3340/",
-      "publishDate": "Mon, 21 Dec 2026 05:00:00 -0000"
+      "postTitle": "Observatory",
+      "postUrl": "https://xkcd.com/3341/",
+      "publishDate": "Wed, 23 Dec 2026 05:00:00 -0000"
     },
     {
       "blogTitle": "David Heinemeier Hansson",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Quoting Artificial Analysis",
-      "postUrl": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
-      "publishDate": "2026-12-21T23:59:32+00:00"
+      "postTitle": "Quoting Boris Cherny",
+      "postUrl": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+      "publishDate": "2026-12-23T10:29:47+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -158,16 +158,16 @@
     {
       "blogTitle": "The Palladium Letter",
       "blogUrl": "https://letter.palladiummag.com/",
-      "postTitle": "You Can\u2019t Immigrate Your Way to Prosperity",
-      "postUrl": "https://letter.palladiummag.com/p/you-cant-immigrate-your-way-to-prosperity",
-      "publishDate": "Mon, 21 Dec 2026 16:24:17 GMT"
+      "postTitle": "The Meaning and End of Religious Studies",
+      "postUrl": "https://letter.palladiummag.com/p/the-meaning-and-end-of-religious",
+      "publishDate": "Wed, 23 Dec 2026 06:56:45 GMT"
     },
     {
       "blogTitle": "Pathless by Paul Millerd",
       "blogUrl": "https://newsletter.pathlesspath.com/",
-      "postTitle": "Insatiable Desire (My Black Friday Offer)",
-      "postUrl": "https://newsletter.pathlesspath.com/p/insatiable-desire-my-black-friday",
-      "publishDate": "Fri, 27 Nov 2026 15:05:40 GMT"
+      "postTitle": "5 Years Of The Pathless Path | #334",
+      "postUrl": "https://newsletter.pathlesspath.com/p/5-years-of-the-pathless-path-334",
+      "publishDate": "Tue, 22 Dec 2026 20:53:37 GMT"
     },
     {
       "blogTitle": "SatPost by Trung Phan",
@@ -179,9 +179,9 @@
     {
       "blogTitle": "Uncharted Territories",
       "blogUrl": "https://unchartedterritories.tomaspueyo.com/",
-      "postTitle": "The Singularity Is Near. Do You Live Accordingly?",
-      "postUrl": "https://unchartedterritories.tomaspueyo.com/p/live-by-the-singularity",
-      "publishDate": "Tue, 15 Dec 2026 13:02:08 GMT"
+      "postTitle": "15 New Maps to Better Understand the World",
+      "postUrl": "https://unchartedterritories.tomaspueyo.com/p/15-new-maps-to-better-understand",
+      "publishDate": "Wed, 23 Dec 2026 15:57:26 GMT"
     },
     {
       "blogTitle": "Anil Dash",
