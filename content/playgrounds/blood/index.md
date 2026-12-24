@@ -1,6 +1,6 @@
 ---
 title: "Blood Playground"
-description: "Write and run Blood programs in your browser."
+description: "An interactive introduction to Blood, a new systems programming language."
 summary: "A playground for the Blood programming language."
 date: 2026-12-23T12:00:00+05:30
 experimental: true
@@ -9,127 +9,372 @@ CodapiURL: codapi.navendu.me/v1
 ShowCodeCopyButtons: false
 ---
 
-This is a playground for [Blood](https://blood-lang.org/), a new systems language with effects, typed failures and ownership. Each example below runs on a server, so you can edit it and press **Run** to see what changes.
+[Blood](https://blood-lang.org/) is a new systems programming language. It compiles to native code and aims to be memory safe without a garbage collector.
 
-It runs Blood 0.0.20. Blood is young and changes often, so code from newer docs may not compile here. This page is not affiliated with the Blood project.
+If that sounds like Rust, the interesting part is what else the compiler checks. A Blood function has to say what it touches (files, the network, the clock) and how it can fail. If you ignore either, your program does not compile.
 
-## Hello
+This interactive playground is an introduction to Blood and what these ideas mean in practice, directly in your browser. I mostly write Go, so I will compare the two along the way.
 
-`dbg` prints a value with its line number. `needs { std.sys.Host }` lets `main` use the host system, like standard output.
+> [!NOTE]
+> Blood is in [early pre-alpha](https://github.com/anomalyco/blood/blob/v0.0.20/README.md) and will change a lot. This playground runs Blood 0.0.20, so code from newer docs might not work here. It is also not affiliated with the Blood project.
+
+## Say Hello
+
+Let's start with the obvious one:
 
 ```rust {title="main.blood"}
-// Blood programs start at main. The `needs` clause says what the
-// function may touch outside itself: here, the host system.
 pub fn main() -> u8 needs { std.sys.Host } {
     let name = "Blood"
-    let langs = ["C", "Rust", "Blood"]
-    for lang in langs {
-        dbg("hello from $lang")
-    }
-    std.sys.Stdio.write_out(std.bytes.of_str("Hello, $name!\n")) catch { std.sys.IoError { .. } => {} }
+    dbg("Hello from $name!")
     0
 }
 ```
 
 {{< codapi sandbox="blood" editor="basic" >}}
 
-## Effects
+`dbg` prints a value with the file and line it came from. The lone `0` at the end is the exit code of the program. The last expression in a function is its return value, so there is no `return` here.
 
-A function lists the services it uses in `needs`. The caller picks the implementation with `provide`, so the same code can run against a real service or a fake one.
+`needs { std.sys.Host }` says that this program can use the host machine. We will see why this matters next.
 
-```rust {title="main.blood"}
-// A service is a capability a function asks for with `needs`.
-// The caller decides which implementation (layer) to `provide`.
-pub service Greeter default Greeter.Plain { fn greet(name: str) -> str; }
-pub layer Greeter.Plain: Greeter { fn greet(name: str) -> str { "hi $name" } }
-pub layer Greeter.Loud: Greeter { fn greet(name: str) -> str { "HELLO, $name!" } }
+> [!TIP]
+> You can edit all the examples on this page. Try changing the name and running it again.
 
-fn welcome(name: str) -> str needs { Greeter } {
-    Greeter.greet(name)
-}
+## Declare What You Touch
 
-pub fn main() -> u8 needs { std.sys.Host, Greeter } {
-    dbg(welcome("Ada"))
-    provide { Greeter.Loud } {
-        dbg(welcome("Ada"))
-    }
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-## Typed failures
-
-A function that can fail says so with `fails`. Callers must handle the failure with `try`/`catch`, give a default with `??`, or pass it on with `?`.
+Let's build something small: pagination for a list of books. The page size comes from a config file, `page_size.txt`, and we use 25 if there is no such file:
 
 ```rust {title="main.blood"}
-// Failures are typed and part of the signature: `fails { TooBig }`.
-// The compiler makes every caller handle or pass them on.
-@derive(Copy) struct TooBig { n: u64 }
-
-fn checked(n: u64) -> u64 fails { TooBig } {
-    if n > 100 { fail TooBig { n } } else { n }
+fn page_size() -> u64 {
+    let text = std.sys.Fs.read_text("page_size.txt") ?? ""
+    std.num.parse_u64(text.trim()) ?? 25
 }
 
 pub fn main() -> u8 needs { std.sys.Host } {
-    for n in [7u64, 250] {
-        let v = try { checked(n)? } catch { TooBig { n } => { dbg("too big: $n"); 100 } }
-        dbg(v)
+    dbg(page_size())
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+This does not compile. `page_size` reads a file, but its signature does not say so. Change the first line to this and run it again:
+
+```rust
+fn page_size() -> u64 needs { std.sys.Fs } {
+```
+
+You should see `25`. The sandbox does not have a `page_size.txt` file, and `??` uses the value on its right when the call on its left fails.
+
+In Go, a `func pageSize() int` could be reading a file, calling an API, or deleting your home directory. You won't know until you read its code and the code of everything it calls. In Blood, [it is in the signature](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#signatures), and every function that calls `page_size` has to declare it too. `main` already does, because `std.sys.Host` includes the file system.
+
+## Swap the File System
+
+But what do we get for all this extra typing?
+
+Think about how you would test `pageSize` in Go. You would change it to accept an [`fs.FS`](https://pkg.go.dev/io/fs#FS) or your own interface and then pass that through every function in between.
+
+In Blood, the function already says that it needs a file system. So the caller can [provide a different one](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#services-and-provide):
+
+```rust {title="main.blood"}
+fn page_size() -> u64 needs { std.sys.Fs } {
+    let text = std.sys.Fs.read_text("page_size.txt") ?? ""
+    std.num.parse_u64(text.trim()) ?? 25
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    dbg(page_size())
+
+    provide { std.sys.MemFs } {
+        std.sys.write_text("page_size.txt", "50") ?? ()
+        dbg(page_size())
     }
-    // `??` supplies a default when the call fails.
-    dbg(checked(1000) ?? 0)
     0
 }
 ```
 
 {{< codapi sandbox="blood" editor="basic" >}}
 
-## Ownership
+The first call reads the real disk and returns `25`. The second one runs inside `provide`, where the file system is just memory, and returns `50`. We did not change a single line in `page_size`.
 
-Parameters are read-only borrows unless marked `mut` or `move`. The compiler checks this without lifetime annotations.
+The standard library has similar [stand-ins](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#test-layers) for the clock, environment variables, and random numbers, which are the usual suspects behind flaky tests.
+
+## Handle Every Failure
+
+What if someone writes `fifty` in the config file? Our function quietly falls back to 25, and nobody finds out about the typo.
+
+Let's make it fail instead. A function lists the ways it can fail with `fails`:
 
 ```rust {title="main.blood"}
-// Parameters are read borrows by default. `mut` borrows exclusively,
-// `move` hands over ownership. No lifetimes to write.
-fn total(xs: Vec<u64>) -> u64 {
-    let sum: u64 = 0
-    for x in xs { sum = sum + x }
-    sum
+struct BadPageSize { text: str }
+
+fn parse_page_size(text: str) -> u64 fails { BadPageSize } {
+    std.num.parse_u64(text.trim())
+        ?? fail BadPageSize { text: text.clone() }
 }
 
-fn add(mut xs: Vec<u64>, x: u64) { xs.push(x) }
-
-fn consume(move xs: Vec<u64>) -> u64 { xs.len() }
-
 pub fn main() -> u8 needs { std.sys.Host } {
-    let xs: Vec<u64> = [1, 2, 3]
-    add(mut xs, 4)
-    dbg(total(xs))
-    dbg(consume(move xs))
-    // Using xs here would be a compile error: it was moved.
+    let size = parse_page_size("fifty")
+    dbg(size)
     0
 }
 ```
 
 {{< codapi sandbox="blood" editor="basic" >}}
 
-## A compile error
+This does not compile either, because `main` ignores the failure. The quickest fix is to add a default, `parse_page_size("fifty") ?? 25`. Try it.
 
-This one is wrong on purpose. Run it to see the error, then fix it by passing `xs.clone()` instead of `move xs`.
+Or you can catch the failure and do something useful with it:
 
 ```rust {title="main.blood"}
-// This program does not compile. Read the error, then fix it.
-fn consume(move xs: Vec<u64>) -> u64 { xs.len() }
+struct BadPageSize { text: str }
+
+fn parse_page_size(text: str) -> u64 fails { BadPageSize } {
+    std.num.parse_u64(text.trim())
+        ?? fail BadPageSize { text: text.clone() }
+}
 
 pub fn main() -> u8 needs { std.sys.Host } {
-    let xs: Vec<u64> = [1, 2, 3]
-    dbg(consume(move xs))
-    dbg(xs.len())
+    let size = try { parse_page_size("fifty")? } catch {
+        BadPageSize { text } => {
+            dbg("$text is not a number, using 25")
+            25
+        }
+    }
+    dbg(size)
     0
 }
 ```
 
 {{< codapi sandbox="blood" editor="basic" >}}
 
-Programs run with no network access and are stopped after 8 seconds. To learn more, read the [Blood guide](https://github.com/anomalyco/blood/tree/v0.0.20/docs/guide).
+This should feel familiar if you write Go: errors are values, and you deal with them where they happen. But Go will happily compile `size, _ := parsePageSize("fifty")` and give you a page size of 0. And a Go signature only says `error`, while a Blood signature says [which ones](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#failures---trycatch).
+
+## Rule Out Bad Values
+
+Speaking of 0, what happens when we divide by it?
+
+```rust {title="main.blood"}
+fn pages(books: u64, size: u64) -> u64 {
+    (books + size - 1) / size
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    dbg(pages(120, 25))
+    dbg(pages(120, 0))
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+The first call works, and the second one crashes the program, as it would in Go.
+
+We could check for 0 inside `pages`, but then we also have to decide what to return. A better solution is to make a type that can't be 0:
+
+```rust {title="main.blood"}
+type PageSize = u64 where self >= 1 && self <= 100
+
+fn pages(books: u64, size: PageSize) -> u64 {
+    (books + size - 1) / size
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    let size = std.num.parse_u64("0") ?? 25
+    dbg(pages(120, size))
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+Now the program does not compile. `size` could be any number, and the compiler wants proof that it is between 1 and 100. A plain old `if` is enough:
+
+```rust
+if size >= 1 && size <= 100 { dbg(pages(120, size)) }
+```
+
+Replace the `dbg` line with this and run it again. It prints nothing because 0 is not a valid page size. Try changing `"0"` to `"25"`.
+
+So you check the value once, where it enters your program, and every function that takes a `PageSize` can trust it.
+
+## Borrow and Move
+
+Without a garbage collector, something else has to make sure that you don't use memory after it is gone. In Blood, like in Rust, the compiler does this by [tracking who owns each value](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md).
+
+Here, we hold on to the first book and then add another one to the list:
+
+```rust {title="main.blood"}
+pub fn main() -> u8 needs { std.sys.Host } {
+    let books: Vec<str> = ["Dune", "Emma"]
+    let first = books[0]
+    books.push("Ulysses")
+    dbg(first)
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+`first` is not a copy. It borrows from `books`, and pushing to `books` might move everything in it to a new place in memory. The compiler catches this and even suggests the fix: change `books[0]` to `books[0].clone()`.
+
+You can run into a cousin of this bug in Go. Take a pointer to `books[0]`, append to `books`, and your pointer might still be looking at the old array. It won't crash, but changes to one won't show up in the other.
+
+Functions follow the same idea. They can only read their parameters unless they ask for more:
+
+```rust {title="main.blood"}
+fn count(books: Vec<str>) -> u64 { books.len() }
+
+fn add(mut books: Vec<str>, title: str) { books.push(title.clone()) }
+
+fn archive(move books: Vec<str>) -> u64 { books.len() }
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    let books: Vec<str> = ["Dune", "Emma"]
+    add(mut books, "Ulysses")
+    dbg(count(books))
+    dbg(archive(move books))
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+`count` reads the list, `add` changes it (`mut`), and `archive` takes it away for good (`move`). You write `mut` and `move` in the call as well, so you can see what happens to `books` without looking up each function.
+
+What happens if you call `count(books)` after `archive`?
+
+If you have fought with lifetimes in Rust, you will be glad to know that Blood does not have any to write.
+
+## Generate the Boring Code
+
+Our API has to return the page as JSON. `@derive` writes that code for you when the program compiles:
+
+```rust {title="main.blood"}
+@derive(std.Json)
+struct Page {
+    books: Vec<str>,
+    @std.Json(rename: "pageSize")
+    page_size: u64,
+    @std.Json(omit_empty: true)
+    next: Option<str>,
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    let page = Page { books: ["Dune", "Emma"], page_size: 2, next: .None }
+    dbg(std.json.encode(page))
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+`next` is empty, so it is left out. Change `.None` to `.Some("/books?page=2")` to see it in the output.
+
+These look a lot like struct tags in Go. But struct tags are just strings, so if you write `omitemty`, Go compiles it, `go vet` is happy, and your API returns `"next":null`. Try making the same typo here.
+
+## Race Two Requests
+
+Finally, let's say we have two copies of our database and want the answer from whichever replies first. Here, `sleep` pretends to be the database:
+
+```rust {title="main.blood"}
+pub fn main() -> u8 needs { std.sys.Host } {
+    provide { std.tasks.PoolTasks } {
+        let source = race {
+            { std.tasks.sleep(std.time.millis(400)) ?? (); "primary" },
+            { std.tasks.sleep(std.time.millis(10)) ?? (); "replica" },
+        }
+        dbg(source)
+    }
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+`race` returns the first result, cancels the other task, and [waits for it to stop](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md#scoped-tasks). In Go, you would use two goroutines, a channel, and a context, and you have to remember to cancel the slower one or it keeps running.
+
+Try swapping the two numbers. Who wins now?
+
+## Test With Random Inputs
+
+This playground can only run programs, but Blood also comes with a test runner that I don't want to leave out.
+
+Remember the `+ size - 1` in our `pages` function? It rounds up so that the last few books get a page. Let's say we forgot it:
+
+```rust {title="main_tests.blood"}
+fn pages(books: u64, size: u64) -> u64 { books / size }
+
+test "every book fits on a page" (seed: u64, mut random: std.Tape) {
+    let books = random.pick(1000)
+    assert pages(books, 25) * 25 >= books
+}
+```
+
+We did not write any test cases here, only a rule that should always be true. `blood test` picks random numbers of books and finds that the rule breaks for 535 books. It then keeps looking for a smaller number that also breaks it and ends up at 1. One book, zero pages. That's a much easier bug to understand.
+
+## Learn More
+
+To run Blood on your machine, follow the [installation steps](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#get-started). `blood guide` then prints the docs right in your terminal.
+
+These are good places to go next:
+
+- [Blood guides](https://github.com/anomalyco/blood/tree/v0.0.20/docs/guide): short reference pages on each topic, including [the language](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/language.md), [effects and errors](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md), [ownership](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md), [concurrency](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md), and [testing](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md)
+- [Traps and gaps](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/traps.md): common mistakes and what Blood does not have yet
+- [Examples](https://github.com/anomalyco/blood/blob/v0.0.20/examples/README.md): small programs, ordered by size
+- [Security policy](https://github.com/anomalyco/blood/blob/v0.0.20/.github/SECURITY.md#what-blood-does-and-doesnt-protect): known gaps in the ownership checker, worth knowing before you build anything serious
+
+## Have Fun!
+
+That's it for the introduction! Here is everything put together for you to play around with. Try changing the page size to `0`, `fifty`, or `3`:
+
+```rust {title="main.blood"}
+type PageSize = u64 where self >= 1 && self <= 100
+
+struct BadPageSize { text: str }
+
+@derive(std.Json)
+struct Page {
+    books: Vec<str>,
+    @std.Json(rename: "totalPages")
+    total_pages: u64,
+}
+
+fn page_size() -> PageSize needs { std.sys.Fs } fails { BadPageSize } {
+    let text = std.sys.Fs.read_text("page_size.txt") ?? "25"
+    let size = std.num.parse_u64(text.trim()) ?? 0
+    if size >= 1 && size <= 100 { size } else {
+        fail BadPageSize { text: text.clone() }
+    }
+}
+
+fn first_page(books: Vec<str>, size: PageSize) -> Page {
+    let shown: Vec<str> = []
+    for book in books {
+        if shown.len() < size { shown.push(book.clone()) }
+    }
+    Page { books: shown, total_pages: (books.len() + size - 1) / size }
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    let books: Vec<str> = ["Dune", "Emma", "Ulysses", "Dracula", "Ivanhoe"]
+
+    provide { std.sys.MemFs } {
+        std.sys.write_text("page_size.txt", "2") ?? ()
+
+        let size = try { page_size()? } catch {
+            BadPageSize { text } => {
+                dbg("$text is not a valid page size, using 25")
+                25
+            }
+        }
+        dbg(std.json.encode(first_page(books, size)))
+    }
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+Programs here run without network access and are stopped after 8 seconds.
+
+This playground is powered by [Codapi](https://github.com/nalgeon/codapi/). A huge thank you to its creator, [Anton Zhiyanov](https://github.com/nalgeon).
