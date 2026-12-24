@@ -11,7 +11,7 @@ ShowCodeCopyButtons: false
 
 [Blood](https://blood-lang.org/) is a new systems programming language. It compiles to native code and aims to be memory safe without a garbage collector.
 
-If that sounds like Rust, the interesting part is what else the compiler checks. A Blood function has to say what it touches (files, the network, the clock) and how it can fail. If you ignore either, your program does not compile.
+If that sounds like Rust, the interesting part is what else the compiler checks. A Blood function has to say what it touches (files, the network, the clock) and which errors it can return. If you ignore either, your program does not compile.
 
 This interactive playground is an introduction to Blood and what these ideas mean in practice, directly in your browser. I mostly write Go, so I will compare the two along the way.
 
@@ -65,7 +65,7 @@ fn page_size() -> u64 needs { std.sys.Fs } {
 
 You should see `25`. The sandbox does not have a `page_size.txt` file, and `??` uses the value on its right when the call on its left fails.
 
-In Go, a `func pageSize() int` could be reading a file, calling an API, or deleting your home directory. You won't know until you read its code and the code of everything it calls. In Blood, [it is in the signature](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#signatures), and every function that calls `page_size` has to declare it too. `main` already does, because `std.sys.Host` includes the file system.
+In Go, a `func pageSize() int` could be reading a file, calling an API, or deleting your home directory. You won't know until you read its code and the code of everything it calls. In Blood, [it is in the signature](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#signatures), and a function that calls `page_size` has to declare it too, unless it provides the file system itself. `main` is fine here because `std.sys.Host` includes the file system.
 
 ## Swap the File System
 
@@ -147,7 +147,9 @@ pub fn main() -> u8 needs { std.sys.Host } {
 
 {{< codapi sandbox="blood" editor="basic" >}}
 
-This should feel familiar if you write Go: errors are values, and you deal with them where they happen. But Go will happily compile `size, _ := parsePageSize("fifty")` and give you a page size of 0. And a Go signature only says `error`, while a Blood signature says [which ones](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#failures---trycatch).
+The `?` passes the failure on to `catch`.
+
+This should feel familiar if you write Go: errors are values, and you deal with them where they happen. But Go will happily compile `size, _ := parsePageSize("fifty")` and most likely leave you with a page size of 0. And a Go signature usually only says `error`, while a Blood signature says [which ones](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#failures---trycatch).
 
 ## Rule Out Bad Values
 
@@ -310,13 +312,13 @@ test "every book fits on a page" (seed: u64, mut random: std.Tape) {
 }
 ```
 
-We did not write any test cases here, only a rule that should always be true. `blood test` picks random numbers of books and finds that the rule breaks for 535 books. It then keeps looking for a smaller number that also breaks it and ends up at 1. One book, zero pages. That's a much easier bug to understand.
+To try it, [install Blood](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#get-started), create a project with `blood new pagination`, save this as `main_tests.blood` inside it, and run `blood test`.
+
+We did not write any test cases here, only a rule that should always be true. Blood picks random numbers of books and finds that the rule breaks for 535 books. It then keeps looking for a smaller number that also breaks it and ends up at 1. One book, zero pages. That's a much easier bug to understand.
 
 ## Learn More
 
-To run Blood on your machine, follow the [installation steps](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#get-started). `blood guide` then prints the docs right in your terminal.
-
-These are good places to go next:
+These are good places to go next. If you have Blood installed, `blood guide` also prints the docs right in your terminal:
 
 - [Blood guides](https://github.com/anomalyco/blood/tree/v0.0.20/docs/guide): short reference pages on each topic, including [the language](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/language.md), [effects and errors](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md), [ownership](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md), [concurrency](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md), and [testing](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md)
 - [Traps and gaps](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/traps.md): common mistakes and what Blood does not have yet
