@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T17:31:38.201585",
+  "lastUpdated": "2026-12-24T17:26:12.397533",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Quoting Boris Cherny",
-      "postUrl": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
-      "publishDate": "2026-12-23T10:29:47+00:00"
+      "postTitle": "Datasette Edit (Datasette Advent Day 23)",
+      "postUrl": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "publishDate": "2026-12-23T23:55:15+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -95,9 +95,8 @@
     {
       "blogTitle": "Kaazhchakal",
       "blogUrl": "https://yezhuvath.com/",
-      "postTitle": "Van Gogh Museum, Amsterdam",
-      "postUrl": "https://yezhuvath.com/2026/12/06/van-gogh-museum-amsterdam/",
-      "publishDate": "Sat, 05 Dec 2026 18:42:59 +0000"
+      "error": true,
+      "errorMessage": "403 Forbidden (feedparser)"
     },
     {
       "blogTitle": "Tangled Bytes",
@@ -158,9 +157,9 @@
     {
       "blogTitle": "The Palladium Letter",
       "blogUrl": "https://letter.palladiummag.com/",
-      "postTitle": "The Meaning and End of Religious Studies",
-      "postUrl": "https://letter.palladiummag.com/p/the-meaning-and-end-of-religious",
-      "publishDate": "Wed, 23 Dec 2026 06:56:45 GMT"
+      "postTitle": "The Eternal City Leaves Behind Memes but Not Genes",
+      "postUrl": "https://letter.palladiummag.com/p/the-eternal-city-leaves-behind-memes",
+      "publishDate": "Thu, 24 Dec 2026 00:32:27 GMT"
     },
     {
       "blogTitle": "Pathless by Paul Millerd",
@@ -172,9 +171,9 @@
     {
       "blogTitle": "SatPost by Trung Phan",
       "blogUrl": "https://www.readtrung.com/",
-      "postTitle": "The (Smart) Business of Benihana",
-      "postUrl": "https://www.readtrung.com/p/the-smart-business-of-benihana",
-      "publishDate": "Sat, 05 Dec 2026 02:38:50 GMT"
+      "postTitle": "11 Best Things of 2026",
+      "postUrl": "https://www.readtrung.com/p/11-best-things-of-2026",
+      "publishDate": "Thu, 24 Dec 2026 01:15:01 GMT"
     },
     {
       "blogTitle": "Uncharted Territories",
