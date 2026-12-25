@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-24T17:26:12.397533",
+  "lastUpdated": "2026-12-25T17:22:33.860234",
   "posts": [
     {
       "blogTitle": "XKCD",
       "blogUrl": "https://xkcd.com/",
-      "postTitle": "Observatory",
-      "postUrl": "https://xkcd.com/3341/",
-      "publishDate": "Wed, 23 Dec 2026 05:00:00 -0000"
+      "postTitle": "Triple Slit Experiment",
+      "postUrl": "https://xkcd.com/3342/",
+      "publishDate": "Fri, 25 Dec 2026 05:00:00 -0000"
     },
     {
       "blogTitle": "David Heinemeier Hansson",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Datasette Edit (Datasette Advent Day 23)",
-      "postUrl": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
-      "publishDate": "2026-12-23T23:55:15+00:00"
+      "postTitle": "Pelican brass band Christmas carols",
+      "postUrl": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+      "publishDate": "2026-12-25T15:45:33+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -95,8 +95,9 @@
     {
       "blogTitle": "Kaazhchakal",
       "blogUrl": "https://yezhuvath.com/",
-      "error": true,
-      "errorMessage": "403 Forbidden (feedparser)"
+      "postTitle": "Van Gogh Museum, Amsterdam",
+      "postUrl": "https://yezhuvath.com/2026/12/06/van-gogh-museum-amsterdam/",
+      "publishDate": "Sat, 05 Dec 2026 18:42:59 +0000"
     },
     {
       "blogTitle": "Tangled Bytes",
