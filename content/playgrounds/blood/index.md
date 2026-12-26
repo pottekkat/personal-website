@@ -9,382 +9,237 @@ CodapiURL: codapi.navendu.me/v1
 ShowCodeCopyButtons: false
 ---
 
-[Blood](https://blood-lang.org/) is a new systems programming language. It compiles to native code and aims to be memory safe without a garbage collector.
+If you have ever piped the output of a command to `head`, you might also have tested how well the program handles a broken pipe. By the time `head` reads the few lines you asked for and exits, the program could still have a few thousand lines to write.
 
-If that sounds like Rust, the interesting part is what else the compiler checks. A Blood function has to say what it touches (files, the network, the clock) and which errors it can return. If you ignore either, your program does not compile.
+I mostly write Go. If I wanted to test how my program handles this, I could pass it an `io.Writer` whose `Write` method returns a broken pipe error.
 
-This interactive playground is an introduction to Blood and what these ideas mean in practice, directly in your browser. I mostly write Go, so I will compare the two along the way.
+[Blood](https://blood-lang.org/) is a new systems programming language that compiles to native code and WebAssembly.
+
+In Blood, I can replace standard I/O for a single function call without having to pass a writer through half a dozen functions. Standard I/O is a service and a function that needs it has to say so in its signature.
+
+I don't think we are going to write much Blood by hand. Our coding agents will do most of the writing. So I'll skip the syntax lessons and show you what Blood can check for us when we are going through all that code.
 
 > [!NOTE]
 > Blood is in [early pre-alpha](https://github.com/anomalyco/blood/blob/v0.0.20/README.md) and will change a lot. This playground runs Blood 0.0.20, so code from newer docs might not work here. It is also not affiliated with the Blood project.
 
-## Say Hello
+## Replacing a Service to Test a Failure
 
-Let's start with the obvious one:
+Say you are building a CLI to show the release notes of an app. I've hardcoded the release notes (a perfectly reasonable thing to do if you go through the release notes of most apps on your phone).
+
+I don't have to go looking for calls to `write_out` to know if `print_notes` uses standard I/O. It's right there in [`needs`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#signatures). The `?` is to pass the I/O error listed in `fails` on to the caller.
+
+Blood's standard library even comes with a [broken pipe](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#test-layers). Click "Run" to see what happens when we [`provide`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#services-and-provide) it in place of the default `Stdio` for just the second call.
 
 ```rust {title="main.blood"}
+fn print_notes() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("Bug fixes and performance improvements.\n")?
+}
+
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    let name = "Blood"
-    std.sys.Stdio.write_out("Hello from $name!\n")?
-}
-```
+    print_notes()?
 
-{{< codapi sandbox="blood" editor="basic" >}}
-
-That is a long first line for a hello world, but it tells you everything the program does. It `needs` standard I/O to print, and it `fails` with an I/O error if it can't. The `?` marks the exact place where it can fail.
-
-The rest of this page is mostly about these two words.
-
-> [!TIP]
-> You can edit all the examples on this page. Try changing the name and running it again.
-
-## Declare What You Touch
-
-Let's build something small: pagination for a list of books. The page size comes from a config file, `page_size.txt`, and we use 25 if there is no such file:
-
-```rust {title="main.blood"}
-fn page_size() -> u64 {
-    let text = std.sys.Fs.read_text("page_size.txt") ?? ""
-    std.num.parse_u64(text.trim()) ?? 25
-}
-
-pub fn main() -> u8 needs { std.sys.Fs } {
-    dbg(page_size())
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-`dbg` prints a value with the file and line it came from. It is meant for debugging, so you can use it anywhere without declaring standard I/O. The `0` at the end is the exit code of the program. The last expression in a function is its return value, so there is no `return` here.
-
-This does not compile. `page_size` reads a file, but its signature does not say so. Change the first line to this and run it again:
-
-```rust
-fn page_size() -> u64 needs { std.sys.Fs } {
-```
-
-You should see `25`. The sandbox does not have a `page_size.txt` file, and `??` uses the value on its right when the call on its left fails.
-
-In Go, a `func pageSize() int` could be reading a file, calling an API, or deleting your home directory. You won't know until you read its code and the code of everything it calls. In Blood, [it is in the signature](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#signatures), and a function that calls `page_size` has to declare it too. It goes all the way up to `main`, where Blood connects it to the real file system.
-
-## Swap the File System
-
-But what do we get for all this extra typing?
-
-Think about how you would test `pageSize` in Go. You would change it to accept an [`fs.FS`](https://pkg.go.dev/io/fs#FS) or your own interface and then pass that through every function in between.
-
-In Blood, the function already says that it needs a file system. So the caller can [provide a different one](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#services-and-provide):
-
-```rust {title="main.blood"}
-fn page_size() -> u64 needs { std.sys.Fs } {
-    let text = std.sys.Fs.read_text("page_size.txt") ?? ""
-    std.num.parse_u64(text.trim()) ?? 25
-}
-
-pub fn main() -> u8 needs { std.sys.Fs } fails { std.sys.IoError } {
-    dbg(page_size())
-
-    provide { std.sys.MemFs } {
-        std.sys.write_text("page_size.txt", "50")?
-        dbg(page_size())
+    provide { std.sys.Stdio.BrokenPipe } {
+        print_notes()?
     }
-    0
 }
 ```
 
 {{< codapi sandbox="blood" editor="basic" >}}
 
-The first call reads the real disk and returns `25`. The second one runs inside `provide`, where the file system is just memory, and returns `50`. We did not change a single line in `page_size`.
+The program compiled fine. The `blood failure` is the I/O error we passed all the way up through `main`.
 
-You would normally do this in a test, but it works in `main` too, so we can try it here.
+Make the following changes in order and click "Run" after each change.
 
-The standard library has similar [stand-ins](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#test-layers) for the clock, environment variables, and random numbers, which are the usual suspects behind flaky tests.
+1. Remove `needs { std.sys.Stdio }` from `main` alone. You get a compilation error on the _first_ call to `print_notes`. Although `main` doesn't write anything directly, it has to supply `Stdio` to `print_notes`.
+2. Delete that call as well. We have already supplied `Stdio` for the second call, so we are back to the broken pipe.
+3. Remove the `?` from the remaining call. Even with `IoError` listed in `fails`, we have to [handle the error or pass it on](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#failures---trycatch) here for the program to compile.
 
-## Handle Every Failure
+## Catching a File Descriptor Leak with Linear Types
 
-What if someone writes `fifty` in the config file? Our function quietly falls back to 25, and nobody finds out about the typo.
+I've used an in-memory file system (`MemFs`) to test if our CLI saves a copy of the release notes.
 
-Let's make it fail instead. A function lists the ways it can fail with `fails`:
-
-```rust {title="main.blood"}
-struct BadPageSize { text: str }
-
-fn parse_page_size(text: str) -> u64 fails { BadPageSize } {
-    std.num.parse_u64(text.trim())
-        ?? fail BadPageSize { text: text.clone() }
-}
-
-pub fn main() -> u8 {
-    let size = parse_page_size("fifty")
-    dbg(size)
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-This does not compile either, because `main` ignores the failure. The quickest fix is to add a default, `parse_page_size("fifty") ?? 25`. Try it.
-
-Or you can catch the failure and do something useful with it:
-
-```rust {title="main.blood"}
-struct BadPageSize { text: str }
-
-fn parse_page_size(text: str) -> u64 fails { BadPageSize } {
-    std.num.parse_u64(text.trim())
-        ?? fail BadPageSize { text: text.clone() }
-}
-
-pub fn main() -> u8 {
-    let size = parse_page_size("fifty") catch {
-        BadPageSize { text } => {
-            dbg("$text is not a number, using 25")
-            25
-        }
-    }
-    dbg(size)
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-If this function is not the right place to handle it, `?` passes the failure on to the caller, like `return err` in Go. The function then has to list it in its own `fails`, as `main` did in our first example.
-
-This should feel familiar if you write Go: errors are values, and you deal with them where they happen. But Go will happily compile `size, _ := parsePageSize("fifty")` and most likely leave you with a page size of 0. And a Go signature usually only says `error`, while a Blood signature says [which ones](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#failures---trycatch).
-
-## Rule Out Bad Values
-
-Speaking of 0, what happens when we divide by it?
-
-```rust {title="main.blood"}
-fn pages(books: u64, size: u64) -> u64 {
-    (books + size - 1) / size
-}
-
-pub fn main() -> u8 {
-    dbg(pages(120, 25))
-    dbg(pages(120, 0))
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-The first call works, and the second one crashes the program, as it would in Go.
-
-We could check for 0 inside `pages`, but then we also have to decide what to return. A better solution is to make a type that can't be 0:
-
-```rust {title="main.blood"}
-type PageSize = u64 where self >= 1 && self <= 100
-
-fn pages(books: u64, size: PageSize) -> u64 {
-    (books + size - 1) / size
-}
-
-pub fn main() -> u8 {
-    let size = std.num.parse_u64("0") ?? 25
-    dbg(pages(120, size))
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-Now the program does not compile. `size` could be any number, and the compiler wants proof that it is between 1 and 100. A plain old `if` is enough:
-
-```rust
-if size >= 1 && size <= 100 { dbg(pages(120, size)) }
-```
-
-Replace the `dbg` line with this and run it again. It prints nothing because 0 is not a valid page size. Try changing `"0"` to `"25"`.
-
-Blood can also do this check for you. `PageSize.check(size)` returns an `Option`, which is either the valid page size or `.None`. We will use it in the last example.
-
-So you check the value once, where it enters your program, and every function that takes a `PageSize` can trust it.
-
-## Borrow and Move
-
-Without a garbage collector, something else has to make sure that you don't use memory after it is gone. In Blood, like in Rust, the compiler does this by [tracking who owns each value](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md).
-
-Here, we hold on to the first book and then add another one to the list:
-
-```rust {title="main.blood"}
-pub fn main() -> u8 {
-    let books: Vec<str> = ["Dune", "Emma"]
-    let first = books[0]
-    books.push("Ulysses")
-    dbg(first)
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-`first` is not a copy. It borrows from `books`, and pushing to `books` might move everything in it to a new place in memory. The compiler catches this and even suggests the fix: change `books[0]` to `books[0].clone()`.
-
-You can run into a cousin of this bug in Go. Take a pointer to `books[0]`, append to `books`, and your pointer might still be looking at the old array. It won't crash, but changes to one won't show up in the other.
-
-Functions follow the same idea. They can only read their parameters unless they ask for more:
-
-```rust {title="main.blood"}
-fn count(books: Vec<str>) -> u64 { books.len() }
-
-fn add(mut books: Vec<str>, title: str) { books.push(title.clone()) }
-
-fn archive(move books: Vec<str>) -> u64 { books.len() }
-
-pub fn main() -> u8 {
-    let books: Vec<str> = ["Dune", "Emma"]
-    add(mut books, "Ulysses")
-    dbg(count(books))
-    dbg(archive(move books))
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-`count` reads the list, `add` changes it (`mut`), and `archive` takes it away for good (`move`). You write `mut` and `move` in the call as well, so you can see what happens to `books` without looking up each function.
-
-What happens if you call `count(books)` after `archive`?
-
-If you have fought with lifetimes in Rust, you will be glad to know that Blood does not have any to write.
-
-## Generate the Boring Code
-
-Our API has to return the page as JSON. `@derive` writes that code for you when the program compiles:
-
-```rust {title="main.blood"}
-@derive(std.Json)
-struct Page {
-    books: Vec<str>,
-    @std.Json(rename: "pageSize")
-    page_size: u64,
-    @std.Json(omit_empty: true)
-    next: Option<str>,
-}
-
-pub fn main() -> u8 {
-    let page = Page { books: ["Dune", "Emma"], page_size: 2, next: .None }
-    dbg(std.json.encode(page))
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-`next` is empty, so it is left out. Change `.None` to `.Some("/books?page=2")` to see it in the output.
-
-These look a lot like struct tags in Go. But struct tags are just strings, so if you write `omitemty`, Go compiles it, `go vet` is happy, and your API returns `"next":null`. Try making the same typo here.
-
-## Race Two Requests
-
-Finally, let's say we have two copies of our database and want the answer from whichever replies first. Here, `sleep` pretends to be the database:
-
-```rust {title="main.blood"}
-pub fn main() -> u8 fails { std.tasks.Cancelled } {
-    provide { std.tasks.PoolTasks } {
-        let source = race {
-            { std.tasks.sleep(std.time.millis(400))?; "primary" },
-            { std.tasks.sleep(std.time.millis(10))?; "replica" },
-        }
-        dbg(source)
-    }
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-`provide` shows up again, this time to run the tasks on a pool of threads. A sleeping task can be cancelled, and `main` has to list that as a failure too.
-
-`race` returns the first result, cancels the other task, and [waits for it to stop](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md#scoped-tasks). In Go, you would use two goroutines, a channel, and a context, and you have to remember to cancel the slower one or it keeps running.
-
-Try swapping the two numbers. Who wins now?
-
-## Test With Random Inputs
-
-So far, we have only run programs, but Blood also comes with a test runner that I don't want to leave out.
-
-Remember the `+ size - 1` in our `pages` function? It rounds up so that the last few books get a page. Let's say we forgot it:
+Before you click "Run", can you figure out how we could leak a file descriptor here?
 
 ```rust {title="main_tests.blood"}
-fn pages(books: u64, size: u64) -> u64 { books / size }
+fn save(notes: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let file = std.sys.Fs.open("notes.txt", std.sys.OpenHow.Truncate)?
+    std.sys.Fs.write_all(file, notes)?
+    std.sys.Fs.close_quiet(move file)
+}
 
-test "every book fits on a page" (seed: u64, mut random: std.Tape) {
-    let books = random.pick(1000)
-    assert pages(books, 25) * 25 >= books
+test "cache the release notes" {
+    provide { std.sys.MemFs } {
+        save("Fixed a bug.")?
+        assert std.sys.Fs.read_text("notes.txt")? == "Fixed a bug."
+    }
 }
 ```
 
 {{< codapi sandbox="blood" command="test" editor="basic" >}}
 
-We did not write any test cases here, only a rule that should always be true. Blood picks random numbers of books and finds that the rule breaks for 535 books, the number at the end of the `original` line. It then keeps looking for a smaller number that also breaks it and ends up at 1, at the end of the `reduced` line. One book, zero pages. That's a much easier bug to understand.
+The `main_tests.blood` examples run `blood test`.
 
-Now, change `books / size` to `(books + size - 1) / size` and run it again. The test passes.
+The compiler caught the bug before we even ran the test. I didn't have to figure out how to get `MemFs` to fail a write.
 
-## Learn More
+If `write_all` fails, we return from `save` (the `?` again) before we close the file. You can let a string go out of scope and forget about it. A file descriptor is [linear](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md#linear-types) and we have to give up ownership of it exactly once, even when we return early. `move file` hands it over to `close_quiet`.
 
-These are good places to go next. If you [install Blood](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#get-started), `blood guide` also prints the docs right in your terminal:
+Move the call to `close_quiet` just above `write_all` and prefix it with `defer`, i.e., `defer std.sys.Fs.close_quiet(move file)`. Run the test again.
 
-- [Blood guides](https://github.com/anomalyco/blood/tree/v0.0.20/docs/guide): short reference pages on each topic, including [the language](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/language.md), [effects and errors](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md), [ownership](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md), [concurrency](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md), and [testing](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md)
-- [Traps and gaps](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/traps.md): common mistakes and what Blood does not have yet
-- [How the Blood compiler writes Blood](https://github.com/anomalyco/blood/blob/v0.0.20/docs/blood-style.md): the style guide the authors follow, with the reasons behind it
-- [Examples](https://github.com/anomalyco/blood/blob/v0.0.20/examples/README.md): small programs, ordered by size
-- [Security policy](https://github.com/anomalyco/blood/blob/v0.0.20/.github/SECURITY.md#what-blood-does-and-doesnt-protect): known gaps in the ownership checker, worth knowing before you build anything serious
+The test passes. We can still use `file` in `write_all` because `move file` is also deferred until we leave `save`.
 
-## Have Fun!
+Blood [checks ownership at compile time](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md) and doesn't have a garbage collector. There are still some [known issues with the ownership checker](https://github.com/anomalyco/blood/blob/v0.0.20/.github/SECURITY.md#what-blood-does-and-doesnt-protect).
 
-That's it for the introduction! Here is everything put together for you to play around with. Try changing the page size to `0`, `fifty`, or `3`:
+## Racing Requests with Structured Concurrency
+
+To avoid recompiling our CLI for every release, let's fetch the release notes from a server and, while we are at it, a mirror. We can send both requests simultaneously and cancel the slower one.
+
+I've simulated both requests using `sleep` (the playground doesn't have network access) and used [`Tasks.Deterministic`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md) as the scheduler to run the tasks in a predictable order.
 
 ```rust {title="main.blood"}
-type PageSize = u64 where self >= 1 && self <= 100
+struct Offline { server: str }
 
-struct BadPageSize { text: str }
-
-@derive(std.Json)
-struct Page {
-    books: Vec<str>,
-    @std.Json(rename: "totalPages")
-    total_pages: u64,
+fn primary() -> str needs { std.tasks.Tasks } fails { std.tasks.Cancelled, Offline } {
+    std.tasks.sleep(std.time.millis(10))?
+    fail Offline { server: "primary" }
 }
 
-fn page_size() -> PageSize needs { std.sys.Fs } fails { BadPageSize } {
-    let text = std.sys.Fs.read_text("page_size.txt") ?? "25"
-    let size = std.num.parse_u64(text.trim())
-        ?? fail BadPageSize { text: text.clone() }
-    PageSize.check(size) ?? fail BadPageSize { text: text.clone() }
+fn mirror() -> str needs { std.tasks.Tasks } fails { std.tasks.Cancelled } {
+    errdefer { dbg("Cancelled the request to the mirror") }
+    std.tasks.sleep(std.time.millis(200))?
+    "Fixed another bug."
 }
 
-fn first_page(books: Vec<str>, size: PageSize) -> Page {
-    let shown: Vec<str> = []
-    for book in books {
-        if shown.len() < size { shown.push(book.clone()) }
-    }
-    Page { books: shown, total_pages: (books.len() + size - 1) / size }
-}
-
-pub fn main() -> u8 needs { std.sys.Fs } fails { std.sys.IoError } {
-    let books: Vec<str> = ["Dune", "Emma", "Ulysses", "Dracula", "Ivanhoe"]
-
-    provide { std.sys.MemFs } {
-        std.sys.write_text("page_size.txt", "2")?
-
-        let size = page_size() catch {
-            BadPageSize { text } => {
-                dbg("$text is not a valid page size, using 25")
-                25
-            }
-        }
-        dbg(std.json.encode(first_page(books, size)))
+pub fn main() -> u8 fails { Offline, std.tasks.Cancelled } {
+    provide { std.tasks.Tasks.Deterministic } {
+        let notes = race { primary()?, mirror()? }
+        dbg(notes)
     }
     0
 }
 ```
 
 {{< codapi sandbox="blood" editor="basic" >}}
+
+The primary server was much faster at failing than the mirror was at responding.
+
+But notice how the cancellation message shows up _before_ the error. [`race`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md#scoped-tasks) takes the first response (an error also counts), cancels the other request and waits for it to finish cleaning up.
+
+The [`errdefer`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#defer-and-errdefer) block runs only if `mirror` fails (here the cancellation interrupts `sleep` with a `Cancelled` error).
+
+Try changing `race` to `race_ok` to wait for the first _successful_ response.
+
+We get the release notes from the mirror. Now remove `Offline,` from `main`'s `fails` list.
+
+It won't compile. The signature of `mirror` says it can also fail (with `Cancelled`), so the compiler can't rule out both requests failing. In that case, `race_ok` returns the first error, which could be `Offline`.
+
+> [!TIP]
+> [`dbg`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#tests-and-assertions) lets you print values for debugging without adding `std.sys.Stdio` to `needs`.
+
+## Setting a Budget for Heap Allocations
+
+Let's see if we can find the length of the first line of our release notes without allocating any memory on the heap. I've given the private helper `check` a [budget](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/perf.md#budgets-and-overflow) of zero heap allocations.
+
+Run this once. Then change the issue number from `#9` to `#10` and run it again.
+
+```rust {title="main.blood"}
+fn first_line(text: str) -> str {
+    let at: u64 = 0
+    let end = std.bytes.next_line(text, mut at)
+    text[..end]
+}
+
+@budget(max_heap_allocs: 0)
+priv fn check(text: str) -> u64 {
+    first_line(text).len()
+}
+
+pub fn main() -> u8 {
+    dbg(check("Fix the bug in issue #9\nDetails here."))
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+Returning `text[..end]` as a `str` makes a copy of the first line. `Fix the bug in issue #9` is exactly [23 bytes](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/bytes.md#ownership-and-copies), the most a `str` can store within itself.
+
+The extra digit in `#10` puts us over this limit, so we get a [runtime trap](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/traps.md#runtime-traps) when `first_line` tries to allocate memory on the heap.
+
+But we are going to throw away this copy as soon as we get its length.
+
+Leave `#10` as it is and change `-> str` to `-> view str` in `first_line` to borrow the first line. We are within our budget now.
+
+## How Property Tests Shrink a Failing Input
+
+Let's use the first line as a preview. We have all of 10 columns, so we'll truncate longer lines and append `...`.
+
+I could write a test for `Fixed`, another one for `Fixed a` and so on. Or I could get Blood to try a bunch of different inputs and just check if the preview fits in 10 columns each time.
+
+For this [property test](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#find-a-pagination-error), `random.pick` decides where to cut the sentence (Blood uses `seed` to set up `random` for us). I'll stick to printable ASCII so each byte takes up a column.
+
+```rust {title="main_tests.blood"}
+fn preview(line: view str) -> str {
+    if line.len() <= 10 { line.to_owned() }
+    else { "${line[..10]}..." }
+}
+
+test "the preview fits in 10 columns" (seed: u64, mut random: std.Tape) {
+    let notes = "Fixed a bug in the previous bug fix."
+    let n = random.pick(notes.len())
+    assert preview(notes[..n]).len() <= 10
+}
+```
+
+{{< codapi sandbox="blood" command="test" editor="basic" >}}
+
+Once the test fails, Blood tries to find a smaller input that fails the same test. Compare the last number on the `original:` and `reduced:` lines. The first 11 characters are enough to reproduce the bug.
+
+We have managed to shorten `Fixed a bug` to `Fixed a bu...`.
+
+Change `line[..10]` to `line[..7]` to make room for the dots and run the test again. It passes for all the [default seeds](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#tests-and-assertions).
+
+## Checking the Width with a Refined Type
+
+We could make the width configurable as long as we have at least three columns for the dots. Subtracting 3 from, say, 2 would [trap at runtime](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/traps.md#runtime-traps) as we are using unsigned integers.
+
+I can specify this minimum width in the signature of `preview` itself using a [refined type](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/language.md#types--ownership).
+
+In `main`, `?? 80` defaults to 80 if parsing fails.
+
+```rust {title="main.blood"}
+type Width = u64 where self >= 3
+
+fn preview(line: view str, width: Width) -> str {
+    if line.len() <= width { line.to_owned() }
+    else { "${line[..width - 3]}..." }
+}
+
+pub fn main() -> u8 {
+    let width = std.num.parse_u64("20") ?? 80
+    if width > 2 {
+        dbg(preview("Bug fixes and performance improvements.", width))
+    } else {
+        dbg("Too narrow")
+    }
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+After running the example, change `width > 2` to `width >= 2`. Leave the input at `"20"`.
+
+With `width > 2`, the compiler could prove that the width passed to `preview` was at least 3, but with `width >= 2` it can't.
+
+## Learn More
+
+There are a couple of things you can't try in this playground.
+
+With [model checking](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#pkgverify), for example, we could model how our CLI handles responses from the primary server and its mirror. Blood could then check if there's any sequence of events in this model where we end up printing the release notes twice.
+
+Blood also supports [incremental checks and tests](https://github.com/anomalyco/blood/blob/v0.0.20/README.md). If all we changed was how we truncate the preview, `blood check` could reuse earlier work and `blood test` could skip the test for saving the file.
+
+You can find more [examples](https://github.com/anomalyco/blood/blob/v0.0.20/examples/README.md) in the Blood repository. Once you [install Blood](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#get-started), you can also read the [guides](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/README.md) offline using `blood guide`.
 
 Programs here run without network access and are stopped after 12 seconds.
 
