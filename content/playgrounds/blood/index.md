@@ -306,7 +306,7 @@ Try swapping the two numbers. Who wins now?
 
 ## Test With Random Inputs
 
-This playground can only run programs, but Blood also comes with a test runner that I don't want to leave out.
+So far, we have only run programs, but Blood also comes with a test runner that I don't want to leave out.
 
 Remember the `+ size - 1` in our `pages` function? It rounds up so that the last few books get a page. Let's say we forgot it:
 
@@ -319,13 +319,15 @@ test "every book fits on a page" (seed: u64, mut random: std.Tape) {
 }
 ```
 
-To try it, [install Blood](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#get-started), create a project with `blood new pagination`, save this as `main_tests.blood` inside it, and run `blood test`.
+{{< codapi sandbox="blood" command="test" editor="basic" >}}
 
-We did not write any test cases here, only a rule that should always be true. Blood picks random numbers of books and finds that the rule breaks for 535 books. It then keeps looking for a smaller number that also breaks it and ends up at 1. One book, zero pages. That's a much easier bug to understand.
+We did not write any test cases here, only a rule that should always be true. Blood picks random numbers of books and finds that the rule breaks for 535 books, the number at the end of the `original` line. It then keeps looking for a smaller number that also breaks it and ends up at 1, at the end of the `reduced` line. One book, zero pages. That's a much easier bug to understand.
+
+Now, change `books / size` to `(books + size - 1) / size` and run it again. The test passes.
 
 ## Learn More
 
-These are good places to go next. If you have Blood installed, `blood guide` also prints the docs right in your terminal:
+These are good places to go next. If you [install Blood](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#get-started), `blood guide` also prints the docs right in your terminal:
 
 - [Blood guides](https://github.com/anomalyco/blood/tree/v0.0.20/docs/guide): short reference pages on each topic, including [the language](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/language.md), [effects and errors](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md), [ownership](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md), [concurrency](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md), and [testing](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md)
 - [Traps and gaps](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/traps.md): common mistakes and what Blood does not have yet

@@ -1,6 +1,7 @@
 {{ if .Page.Params.EnableCodapi }}
   <codapi-snippet
     {{ with .Get "sandbox" }}sandbox="{{ . }}"{{ end }}
+    {{ with .Get "command" }}command="{{ . }}"{{ end }}
     {{ with .Get "editor" }}editor="{{ . }}"{{ end }}
     {{ with .Get "selector" }}selector="{{ . }}"{{ end }}
     {{ with .Get "template" }}template="{{ . }}"{{ end }}
