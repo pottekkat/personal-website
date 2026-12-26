@@ -1,6 +1,28 @@
 {
-  "last_updated": "2026-12-25T22:52:02.043476+05:30",
+  "last_updated": "2026-12-26T22:08:20.706506+05:30",
   "links": [
+    {
+      "id": "01martjjg82jxyzez0qrkp3f78",
+      "title": "I don't understand why people hate Anthropic",
+      "author": "BasicProtein",
+      "source_url": "https://x.com/BasicProtein26/status/2136454177081680352/?rw_tt_thread=True",
+      "published_date": "2026-12-25",
+      "saved_at": "2026-12-26T14:53:11.496000+05:30",
+      "reading_time": "3 mins",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01marryakh5gxhcxvn26qg4j4e",
+      "title": "Life after work",
+      "author": "Mechanize Inc.",
+      "source_url": "https://www.mechanize.work/blog/life-after-work/",
+      "published_date": "2025-10-21",
+      "saved_at": "2026-12-26T14:24:39.473000+05:30",
+      "reading_time": "6 mins",
+      "category": "article",
+      "notes": ""
+    },
     {
       "id": "01mamrk6sgwegbwfa23cxp1zbh",
       "title": "What do the best programmers do in this new AI era? | Anthropic Engineering Team and Lex Fridman",
