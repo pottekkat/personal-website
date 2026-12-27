@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T16:38:50.081986",
+  "lastUpdated": "2026-12-27T17:05:17.398598",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Quoting Sholto Douglas, Anthropic",
-      "postUrl": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
-      "publishDate": "2026-12-26T05:10:47+00:00"
+      "postTitle": "Publishing Git repos with a static site generator",
+      "postUrl": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "publishDate": "2026-12-27T12:25:25+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -179,9 +179,9 @@
     {
       "blogTitle": "Uncharted Territories",
       "blogUrl": "https://unchartedterritories.tomaspueyo.com/",
-      "postTitle": "15 New Maps to Better Understand the World",
-      "postUrl": "https://unchartedterritories.tomaspueyo.com/p/15-new-maps-to-better-understand",
-      "publishDate": "Wed, 23 Dec 2026 15:57:26 GMT"
+      "postTitle": "8 More Maps to Understand the World",
+      "postUrl": "https://unchartedterritories.tomaspueyo.com/p/8-more-maps-to-understand-the-world",
+      "publishDate": "Sat, 26 Dec 2026 20:02:27 GMT"
     },
     {
       "blogTitle": "Anil Dash",
