@@ -1,6 +1,116 @@
 {
-  "last_updated": "2026-12-27T22:34:51.950478+05:30",
+  "last_updated": "2026-12-29T02:35:13.882946+05:30",
   "links": [
+    {
+      "id": "01mayfx18tb4stvf30mbn1hsdv",
+      "title": "youre telling me a QR coded this?",
+      "author": "Lyra Rebane",
+      "source_url": "https://media.ccc.de/v/40c3-2813-youre-telling-me-a-qr-coded-this#t=79",
+      "published_date": "2026-12-27",
+      "saved_at": "2026-12-28T19:42:06.554000+05:30",
+      "reading_time": "1 min",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01may3zdn9xp3zfkvyce1z7nx1",
+      "title": "I'm Exhausted",
+      "author": "eayurt",
+      "source_url": "https://news.ycombinator.com/item?id=51083345",
+      "published_date": "2026-12-28",
+      "saved_at": "2026-12-28T16:13:41.865000+05:30",
+      "reading_time": "10 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01may0mjmybknvmfd0f08whck9",
+      "title": "Endings and Beginnings",
+      "author": "Armin Ronacher",
+      "source_url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "published_date": "2026-12-27",
+      "saved_at": "2026-12-28T15:15:20.798000+05:30",
+      "reading_time": "10 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01maxzxv1g1pvtr6kjv44p554m",
+      "title": "Publishing Git repos with a static site generator",
+      "author": "alexwlchan.net",
+      "source_url": "https://alexwlchan.net/2026/static-git/",
+      "published_date": "2026-12-26",
+      "saved_at": "2026-12-28T15:02:55.728000+05:30",
+      "reading_time": "9 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01maxsy62te4tgknrtsc80vckc",
+      "title": "Stop Making Yourself the Project",
+      "author": "Sam Mas",
+      "source_url": "https://readsurrounded.substack.com/p/stop-making-yourself-the-project",
+      "published_date": "2026-09-27",
+      "saved_at": "2026-12-28T13:18:15.578000+05:30",
+      "reading_time": "7 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01maxm9w0a3a1sapndtvm6b206",
+      "title": "full-stack doesn't mean backend and frontend anymore",
+      "author": "beginbot 🃏",
+      "source_url": "https://x.com/beginbot/status/2131257059962486889/?rw_tt_thread=True",
+      "published_date": "2026-12-11",
+      "saved_at": "2026-12-28T11:39:47.018000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01maxkqstd2qkz6wsa14gkxvf8",
+      "title": "In defence of lifting weights (just) twice a week",
+      "author": "joodaloop.com",
+      "source_url": "https://joodaloop.com/riffs/twice-a-week/",
+      "published_date": "2026-12-27",
+      "saved_at": "2026-12-28T11:29:54.957000+05:30",
+      "reading_time": "2 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01maxjgdxen5ap6p2hpdjy6mxh",
+      "title": "Exclusive: White House warns chip bill makes Chinese attack on Taiwan \"inevitable\"",
+      "author": "Alex Isenstadt",
+      "source_url": "https://x.com/AndrewCurran_/status/2137268334597132351/?rw_tt_thread=True",
+      "published_date": "2026-12-27",
+      "saved_at": "2026-12-28T11:08:24.814000+05:30",
+      "reading_time": "2 mins",
+      "category": "article",
+      "notes": ""
+    },
+    {
+      "id": "01mawdmk88rkxcnts06w1t58kd",
+      "title": "249 was chased down recently",
+      "author": "Harsha Bhogle",
+      "source_url": "https://x.com/bhogleharsha/status/2137252419490988282/?rw_tt_thread=True",
+      "published_date": "2026-12-27",
+      "saved_at": "2026-12-28T00:24:04.040000+05:30",
+      "reading_time": "1 min",
+      "category": "tweet",
+      "notes": ""
+    },
+    {
+      "id": "01maw848x5ybbzrtx30htkgdjq",
+      "title": "dec2026 status update",
+      "author": "visa",
+      "source_url": "https://www.youtube.com/watch?v=xRJ_c7UCrYw",
+      "published_date": "2026-12-27",
+      "saved_at": "2026-12-27T22:47:46.276000+05:30",
+      "reading_time": null,
+      "category": "video",
+      "notes": ""
+    },
     {
       "id": "01mavce181gxn043ejben0zn3q",
       "title": "Stealth is so much weirder than I thought...",
