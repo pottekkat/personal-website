@@ -1,6 +1,6 @@
 // Adds a syndication URL to a content file's front matter:
 //
-//   node scripts/add-syndication.mjs content/notes/x.md https://floss.social/@pottekkat/123
+//   node scripts/add-syndication.mjs content/notes/x.md https://hachyderm.io/@pottekkat/123
 //
 // The Bridgy POSSE job in update-and-deploy.yml runs this with the URL Bridgy
 // returns for each published note, so the note page gets its u-syndication
