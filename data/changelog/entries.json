@@ -1,6 +1,11 @@
 {
-  "lastUpdated": "2026-12-28T22:23:18+05:30",
+  "lastUpdated": "2026-12-28T23:52:07+05:30",
   "entries": [
+    {
+      "hash": "4d69ded",
+      "date": "2026-12-28T23:44:32+05:30",
+      "message": "Updated Mastodon links to redirect to the new account."
+    },
     {
       "hash": "2167122",
       "date": "2026-12-28T22:05:40+05:30",
