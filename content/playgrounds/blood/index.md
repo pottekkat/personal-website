@@ -1,6 +1,6 @@
 ---
 title: "Blood Playground"
-description: "An interactive introduction to Blood, a new systems programming language."
+description: "Explore Blood's checks and tests through editable examples, and see how they help you review code written by agents."
 summary: "A playground for the Blood programming language."
 date: 2026-12-23T12:00:00+05:30
 experimental: true
@@ -9,218 +9,247 @@ CodapiURL: codapi.navendu.me/v1
 ShowCodeCopyButtons: false
 ---
 
-When you review an orders API, `now > expires_at` hardly looks worth stopping at. But that one character determines whether a token still works at its expiry time, and a test that checks a minute later won't catch it.
+[Blood](https://github.com/anomalyco/blood/blob/v0.0.26/README.md) is a general-purpose programming language that compiles to native code and WebAssembly. If, like me, you mostly write Go, this playground will help you read the Blood code your agents produce.
 
-I mostly write Go. Here I'll use [Blood](https://blood-lang.org/), a new systems programming language that compiles to native code and WebAssembly, to work through a few of these bugs. Blood makes functions declare services like the clock in their signatures, so we can see the dependency when reviewing the code and replace it in a test.
+The workflow is familiar: an agent writes code, runs the checks, reads what comes back, and fixes it. Then you review the result. Blood lets you put rules about what the program can do directly into its types and tests. We'll try a few of those rules and deliberately break them.
 
-I don't think we are going to write much Blood by hand. Our coding agents will do most of the writing. So I'll skip the syntax lessons and show you what Blood can check for us when we are going through all that code.
+The examples come from [Blood's homepage](https://blood-lang.org/), adjusted to run as single files. Click "Run" below any example. You can edit them all.
 
 > [!NOTE]
-> Blood is in [early pre-alpha](https://github.com/anomalyco/blood/blob/v0.0.20/README.md) and will change a lot. This playground runs Blood 0.0.20, so code from newer docs might not work here. It is also not affiliated with the Blood project.
->
-> Blood still [misses some ownership bugs](https://github.com/anomalyco/blood/blob/v0.0.20/.github/SECURITY.md#what-blood-does-and-doesnt-protect), and native code you link can use all of your program's privileges.
+> Blood is early pre-alpha and will change a lot. This playground runs Blood 0.0.26 and isn't affiliated with the project. Blood uses an ownership checker to keep memory use safe without a garbage collector. That checker still has [known gaps](https://github.com/anomalyco/blood/blob/v0.0.26/.github/SECURITY.md).
 
-## Testing Expiry with a Replaceable Clock
+## See What a Function Can Access
 
-Our orders API accepts tokens that expire after 30 minutes. We can test the expiry without waiting half an hour or hoping the test runs at just the right moment.
+A function that saves a note needs access to files. If it also reads the clock, you want to know that when you review it. You also want to test it without writing files to your actual disk.
 
-`is_expired` declares that it reads the clock with [`needs`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#signatures). In the test, `provide` supplies a [clock we control](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#test-layers). `advance` moves it forward by 30 minutes.
-
-Click "Run". The `main_tests.blood` examples run `blood test`, and you can edit every example on this page.
+Blood calls these outside dependencies services. [`needs`](https://github.com/anomalyco/blood/blob/v0.0.26/docs/guide/effects.md) lists the services a function uses. `provide` chooses their implementations, so a test can supply a file system kept in memory and a clock that always returns zero.
 
 ```rust {title="main_tests.blood"}
-fn is_expired(expires_at: i64) -> bool needs { std.sys.Clock } {
-    std.time.wall_ns() > expires_at
+fn save_note(path: str, body: [u8]) -> u64
+    needs { std.sys.Fs, std.sys.Clock }
+    fails { std.sys.IoError } {
+    let ts = std.sys.Clock.now()
+    // Pass a write error to the caller.
+    std.sys.Fs.write_atomic(path, body)?
+    // The last expression is the return value: the timestamp.
+    ts
 }
 
-test "a token expires after 30 minutes" {
-    provide { std.sys.Clock.Test } {
-        let ttl = std.time.seconds(30 * 60)
-        let expires_at = std.time.wall_ns() + ttl.ns
-        assert !is_expired(expires_at)
-
-        std.sys.Clock.Test.advance(ttl)
-        assert is_expired(expires_at)
+test "save a note" {
+    provide { std.sys.MemFs, std.sys.Clock.Fixed } {
+        assert save_note("/a.txt", b"hi")? == 0
     }
 }
 ```
 
 {{< codapi sandbox="blood" command="test" editor="basic" >}}
 
-The test fails at the second assertion. At exactly the expiry time, we still accept the token. JWTs must be [rejected at the expiry time or later](https://www.rfc-editor.org/rfc/rfc7519#section-4.1.4), though the standard allows leeway for clock skew. This test allows no clock skew.
+The test passes. The note stays in memory, and the timestamp is zero because we supplied the fixed clock.
 
-Change `>` to `>=` and run the test again. It passes.
+Try removing `, std.sys.Clock` from `needs`.
 
-Now remove `needs { std.sys.Clock }` from `is_expired`. The compiler refuses the call to `wall_ns`, which uses the clock service. Without `needs`, this helper can't read that service. You can check that from its signature.
+The compiler refuses the clock call: “this call needs `std.sys.Clock`, which the enclosing definition does not hold”. It points to the line and suggests adding the missing requirement. Before accepting that fix from an agent, check whether the function should have access to the clock.
 
-## Catching Export Leaks with Linear Types
-
-Our API also exports orders to CSV. If the disk fills up during a write, we still have to close the file. Otherwise every failed export leaks a descriptor until the server runs out.
-
-Before you click "Run", can you spot where we could skip closing the file?
+Saving can also fail partway through. We can give the same function a simulated disk and check whether a failed save leaves the old note intact. This example includes `save_note` again so you can run it independently.
 
 ```rust {title="main_tests.blood"}
-fn export(csv: str) needs { std.sys.Fs } fails { std.sys.IoError } {
-    let file = std.sys.Fs.open("orders.csv", std.sys.OpenHow.Truncate)?
-    std.sys.Fs.write_all(file, csv)?
-    std.sys.Fs.close_quiet(move file)
+fn save_note(path: str, body: [u8]) -> u64
+    needs { std.sys.Fs, std.sys.Clock }
+    fails { std.sys.IoError } {
+    let ts = std.sys.Clock.now()
+    std.sys.Fs.write_atomic(path, body)?
+    ts
 }
 
-test "export orders to a CSV file" {
-    provide { std.sys.MemFs } {
-        export("id,total\n1,45\n")?
-        assert std.sys.Fs.read_text("orders.csv")? == "id,total\n1,45\n"
+test "a failed save keeps the original note" {
+    provide {
+        std.sim.SimDisk, std.sys.SimFs,
+        std.sys.Clock.Fixed
+    } {
+        std.sys.Fs.write("/note", b"first")?
+        // Make the second disk operation fail.
+        std.sim.Disk.faults(.{ eio_at: 2, space: 0 })
+        // Capture the result; .Err below means the save failed.
+        let saved = try save_note("/note", b"second")
+        assert saved is .Err
+        assert std.sys.Fs.read_text("/note")? == "first"
     }
 }
 ```
 
 {{< codapi sandbox="blood" command="test" editor="basic" >}}
 
-`fails` lists the I/O error `export` can return, and `?` passes it to the caller. If `write_all` fails, that return happens before `close_quiet`.
+The test passes: the save failed, and the file still contains `"first"`.
 
-The compiler catches this before the test runs. We didn't have to fill a disk, or even get the in-memory file system (`MemFs`) to fail a write.
+Change `eio_at: 2` to `eio_at: 0` to disable that failure.
 
-A file descriptor is [linear](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/ownership.md#linear-types). We have to give up ownership exactly once, including on early returns. `move file` hands ownership to `close_quiet`. An ordinary value like a string can simply go out of scope.
+Now the test fails at `assert saved is .Err`, because saving succeeded. The test checks that we actually exercised the failure we intended.
 
-Move the last line of `export` above `write_all` and add `defer`, so it reads `defer std.sys.Fs.close_quiet(move file)`. The test passes now. The move is deferred too, so we can still use `file` for the write before closing it on the way out.
+## Find a Sequence That Breaks Your Rule
 
-Blood checks ownership at compile time without a garbage collector.
+A vault should keep its money once it is locked. A test with one deposit and one withdrawal can easily miss a bug that depends on the order of operations.
 
-## Racing Replica Reads with Structured Concurrency
+A property test states a rule and checks it with generated inputs. Here, Blood generates sequences of deposits, withdrawals and locks. `match` handles each action, like a switch.
 
-To get an order total, suppose we send the same read query to two database replicas and use the first response. This costs an extra query, but lets us avoid waiting for a slow replica.
+```rust {title="main_tests.blood"}
+@derive(Copy) // Copied on assignment, like a Go struct.
+struct Vault { balance: u64, locked: bool }
 
-There is no database or network access here. The sleeps simulate the queries under [`Tasks.Deterministic`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md), a scheduler that runs tasks in a predictable order.
+// Make actions copyable and let the test generate them.
+@derive(Copy, std.Draw)
+enum Action { Deposit(u8), Withdraw(u8), Lock }
+
+// mut lets this function update the caller's vault.
+fn apply(mut v: Vault, action: Action) {
+    match action {
+        .Deposit(n) => {
+            if !v.locked { v.balance += n.to_u64() }
+        }
+        .Withdraw(n) => {
+            let n = n.to_u64()
+            if v.balance >= n { v.balance -= n }
+        }
+        .Lock => { v.locked = true }
+    }
+}
+
+test "a locked balance never decreases" (
+    seed: u64,
+    mut random: std.Tape // Repeatable random choices supplied by the test runner.
+) {
+    let v = Vault { balance: 0, locked: false }
+    for _ in 0..random.pick(10) { // Choose how many actions to try.
+        let before = v
+        apply(mut v, random.draw<Action>())
+        if !before.locked { continue }
+        assert v.balance >= before.balance
+    }
+}
+```
+
+{{< codapi sandbox="blood" command="test" editor="basic" >}}
+
+The sixth case fails: `assertion_failed: 81 < 104`. Money left a locked vault. The withdrawal checks the balance but doesn't check the lock.
+
+After Blood finds a failing input, it looks for a smaller one that still fails. The `original:` and `reduced:` lines contain encoded test inputs you don't need to read. The `rerun: blood test --replay ...` command lets an agent replay that failure while it works on the fix.
+
+Change `if v.balance >= n` to `if !v.locked && v.balance >= n`.
+
+The test passes. The rule still needs your review: it says a locked balance must never decrease. It doesn't say whether a deposit should be allowed after locking.
+
+## Require Valid Inputs
+
+If a function needs a month between 1 and 12, every caller has to respect that range. Blood can make the range part of the argument's type, including when the number comes from user input.
+
+`where` limits `Month` to that range. `Month.check` validates an input number while the program runs. Here, strings stand in for user input.
 
 ```rust {title="main.blood"}
-struct Unavailable { replica: str }
+type Month = u8 where self >= 1 && self <= 12
 
-fn replica_a() -> u64 needs { std.tasks.Tasks } fails { std.tasks.Cancelled, Unavailable } {
-    std.tasks.sleep(std.time.millis(10))?
-    fail Unavailable { replica: "a" }
+fn quarter(m: Month) -> str {
+    match m {
+        1 | 2 | 3 => "Q1"
+        4 | 5 | 6 => "Q2"
+        7 | 8 | 9 => "Q3"
+        10 | 11 | 12 => "Q4"
+    }
 }
 
-fn replica_b() -> u64 needs { std.tasks.Tasks } fails { std.tasks.Cancelled } {
-    errdefer { dbg("Cancelled the query to replica b") }
-    std.tasks.sleep(std.time.millis(200))?
-    45
+pub fn main() -> u8 {
+    for text in ["12", "13"] {
+        // Parse the number, using 0 if parsing fails.
+        let n = (std.num.parse_u64(text) ?? 0).to_u8()
+        // .Some(m) holds a valid month; otherwise take the else branch.
+        if Month.check(n) is .Some(m) {
+            dbg(quarter(m)) // Print the quarter.
+        } else {
+            dbg("not a month")
+        }
+    }
+    0
+}
+```
+
+{{< codapi sandbox="blood" editor="basic" >}}
+
+It prints `Q4`, then `not a month`. Only the validated value reaches `quarter`.
+
+Replace the entire `if Month.check(n) ... else ...` block with `dbg(quarter(n))`.
+
+Blood refuses to run it: “the checker cannot prove this value is in 1..=12 on this path”. The error lists ways to validate the number, including the `Month.check` we removed.
+
+## Wait for a Successful Response
+
+When you request the same file from several regions, the fastest response might be an error. You probably want to wait for a region that has the file.
+
+`race_ok` takes the first successful result. The `Tasks.Deterministic` implementation simulates time in this test, so we don't have to wait for the sleeps. `Down` is our error for a failed region.
+
+```rust {title="main_tests.blood"}
+enum Region { East, Eu, West, Asia }
+
+struct Down { at: Region }
+
+fn fetch(at: Region) -> str
+    needs { std.tasks.Tasks }
+    fails { Down, std.tasks.Cancelled } {
+    match at {
+        .East => {
+            std.tasks.sleep(std.time.millis(10))?
+            fail Down { at: .East }
+        }
+        .Eu => {
+            std.tasks.sleep(std.time.millis(28))?
+            "eu" // This branch's value becomes fetch's return value.
+        }
+        .West => {
+            std.tasks.sleep(std.time.millis(40))?
+            "west"
+        }
+        .Asia => {
+            std.tasks.sleep(std.time.millis(60))?
+            "asia"
+        }
+    }
 }
 
-pub fn main() -> u8 fails { Unavailable, std.tasks.Cancelled } {
+test "first healthy region wins" {
     provide { std.tasks.Tasks.Deterministic } {
-        let total = race { replica_a()?, replica_b()? }
-        dbg(total)
+        let hit = race_ok {
+            fetch(.East)?, // ? makes a fetch error a failed race entry.
+            fetch(.Eu)?,
+            fetch(.West)?,
+            fetch(.Asia)?,
+        }
+        assert hit == "eu"
     }
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-Replica a was faster at failing than b was at answering. An error counts as a response in [`race`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/concurrency.md#scoped-tasks), so we cancelled a query that could have succeeded.
-
-Notice that the cancellation message comes before `blood failure`. `race` waits for the cancelled task to clean up before returning. Here cancellation interrupts the sleep with `Cancelled`, and [`errdefer`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/effects.md#defer-and-errdefer) prints the message on failure.
-
-Change `race` to `race_ok` to wait for the first successful response. We get the total from b.
-
-With `race_ok` still in place, remove `Unavailable,` from `main`'s `fails`. It won't compile. Both functions list `Cancelled` because their sleeps can be cancelled. Going by those signatures, the compiler can't rule out both queries failing. In that case, `race_ok` returns the first error, which could be `Unavailable`.
-
-> [!TIP]
-> [`dbg`](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#tests-and-assertions) prints values for debugging.
-
-## Finding Copies in a Loop with an Allocation Budget
-
-Let's count a customer's orders in a CSV export. Copying an ID for every row means a million allocations for a million orders, just to compare strings.
-
-The rows start with 36-character customer UUIDs. I've set a [budget](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/perf.md#budgets-and-overflow) of zero heap allocations on the private counting function.
-
-```rust {title="main.blood"}
-fn customer_id(row: str) -> str {
-    row[..36]
-}
-
-@budget(max_heap_allocs: 0)
-priv fn count_orders(rows: [str], customer: str) -> u64 {
-    let count = 0
-    for row in rows {
-        if customer_id(row) == customer { count += 1 }
-    }
-    count
-}
-
-pub fn main() -> u8 {
-    let csv = "7c9e6679-7425-40de-944b-e07fc1f90ae7,45\n550e8400-e29b-41d4-a716-446655440000,20\n7c9e6679-7425-40de-944b-e07fc1f90ae7,12"
-    dbg(count_orders(csv.lines(), "7c9e6679-7425-40de-944b-e07fc1f90ae7"))
-    0
-}
-```
-
-{{< codapi sandbox="blood" editor="basic" >}}
-
-The [runtime trap](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/traps.md#runtime-traps) points to the slice in `customer_id`. Returning `str` copies the ID. A string only holds [23 bytes inline](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/bytes.md#ownership-and-copies), so every row needs a heap allocation.
-
-Change `-> str` to `-> view str` in `customer_id`. It prints 2 within budget. `csv.lines()` allocates before we enter `count_orders`. During counting we can borrow each ID long enough to compare it.
-
-## Shrinking Pagination Bugs with Property Tests
-
-The orders list needs a page count. Rounding down would leave the last few orders off the pages the client knows to request.
-
-I could write tests for a few specific counts. Or I could have Blood generate counts and check that the pages have enough space for every order. That's the [property](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#find-a-pagination-error) below. The test runner uses `seed` to set up `random`, which picks the order count.
-
-```rust {title="main_tests.blood"}
-fn page_count(orders: u64, page_size: u64) -> u64 {
-    orders / page_size
-}
-
-test "every order is on a page" (seed: u64, mut random: std.Tape) {
-    let orders = random.pick(1000)
-    assert page_count(orders, 25) * 25 >= orders
 }
 ```
 
 {{< codapi sandbox="blood" command="test" editor="basic" >}}
 
-Compare the last number on the `original:` and `reduced:` lines. Blood found the bug with 535 orders, then reduced the input to 1. A customer with one order gets zero pages.
+The test passes. East fails at 10 simulated milliseconds, then Eu succeeds at 28. These functions stand in for requests without contacting any servers. What would happen if we accepted the first result, even an error?
 
-Replace `orders / page_size` with `(orders + page_size - 1) / page_size` to round up. Run the test again. It passes the eight runs for the default seeds, 0 to 7. These generated counts are small enough that the addition can't overflow.
+Replace `race_ok` with `race`.
 
-## Checking Page Sizes with a Refined Type
+The test fails with `Down`. `race` accepts East's error before Eu has a chance to answer.
 
-A client can send `?page_size=0`, which would make our page-count calculation divide by zero and [trap](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/traps.md#runtime-traps). Let's require a page size between 1 and 100.
+Both forms cancel the remaining tasks and wait for them to finish before returning. This is [structured concurrency](https://github.com/anomalyco/blood/blob/v0.0.26/docs/guide/concurrency.md): tasks stay within the block that owns them.
 
-With a [refined type](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/language.md#types--ownership), that restriction is part of the argument's type. The string `"0"` stands in for the query parameter. `?? 25` uses 25 if parsing fails.
+## Check Changes Without Starting Over
 
-```rust {title="main.blood"}
-type PageSize = u64 where self >= 1 && self <= 100
+An agent may run checks after every small edit. As the project grows, the wait between edits matters.
 
-fn page_count(orders: u64, page_size: PageSize) -> u64 {
-    (orders + page_size - 1) / page_size
-}
+When only a function's body changes, Blood reuses the type checks for functions that call it. Change its signature and direct callers are checked again. In both cases, tests whose results might have changed rerun.
 
-pub fn main() -> u8 {
-    let page_size = std.num.parse_u64("0") ?? 25
-    if page_size >= 1 && page_size <= 100 {
-        dbg(page_count(535, page_size))
-    } else {
-        dbg("400 Bad Request")
-    }
-    0
-}
-```
+The [project reports](https://github.com/anomalyco/blood/blob/v0.0.26/README.md) about 0.2 seconds to check a one-line change to a compiler function in its own 3.6 million lines. This sandbox starts clean each time, so it can't demonstrate that reuse.
 
-{{< codapi sandbox="blood" editor="basic" >}}
+Blood has an [agent skill](https://github.com/anomalyco/blood/blob/v0.0.26/skills/blood/SKILL.md), a file of instructions for coding agents. It tells the agent to run `blood test` after edits, then `blood check` and `blood lint` before finishing.
 
-We print `400 Bad Request` for zero. To see what the compiler learned from the `if`, remove `page_size >= 1 && ` from the condition and run it again.
+To try Blood locally, paste the README's prompt into your agent:
 
-The compiler can no longer prove that `page_size` is at least 1, so it rejects the call to `page_count`. This happens before the program runs, whatever value the client sent.
+> Set up Blood from https://github.com/anomalyco/blood and read its skill.
 
-## Learn More
-
-A couple of Blood's features need more than this sandbox. With [model checking](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/testing.md#pkgverify), you could build a small model of the replica requests and check whether any sequence of responses makes the handler answer twice.
-
-Blood also supports [incremental checks and tests](https://github.com/anomalyco/blood/blob/v0.0.20/README.md). Edit the page-count calculation and Blood keeps the check results that still apply. The expiry test doesn't need another run.
-
-You can find more [examples](https://github.com/anomalyco/blood/blob/v0.0.20/examples/README.md) in the repository. Once you [install Blood](https://github.com/anomalyco/blood/blob/v0.0.20/README.md#get-started), the [guides](https://github.com/anomalyco/blood/blob/v0.0.20/docs/guide/README.md) are also available offline using `blood guide`.
+Once it's installed, `blood guide language` explains the syntax. You can also explore the [native UI library](https://github.com/anomalyco/blood/blob/v0.0.26/docs/guide/ui.md), which can't run here.
 
 Programs here run without network access and are stopped after 12 seconds.
 
