@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T10:40:36.357090",
+  "lastUpdated": "2026-12-30T10:38:12.308238",
   "posts": [
     {
       "blogTitle": "XKCD",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Publishing Git repos with a static site generator",
-      "postUrl": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
-      "publishDate": "2026-12-27T12:25:25+00:00"
+      "postTitle": "Jarvis",
+      "postUrl": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "publishDate": "2026-12-30T01:28:11+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
@@ -158,9 +158,9 @@
     {
       "blogTitle": "The Palladium Letter",
       "blogUrl": "https://letter.palladiummag.com/",
-      "postTitle": "What is Governance Futurism?",
-      "postUrl": "https://letter.palladiummag.com/p/what-is-governance-futurism",
-      "publishDate": "Sat, 26 Dec 2026 16:01:28 GMT"
+      "postTitle": "Disney's Greatest Dream Died With Him",
+      "postUrl": "https://letter.palladiummag.com/p/disneys-greatest-dream-died-with",
+      "publishDate": "Tue, 29 Dec 2026 15:54:25 GMT"
     },
     {
       "blogTitle": "Pathless by Paul Millerd",
