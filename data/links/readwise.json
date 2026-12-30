@@ -1,6 +1,17 @@
 {
-  "last_updated": "2026-12-29T16:10:07.870263+05:30",
+  "last_updated": "2026-12-30T16:07:23.223001+05:30",
   "links": [
+    {
+      "id": "01mb32qrr20rmvnm80qc46b88e",
+      "title": "The AI Forecasting Agenda",
+      "author": "Scott Alexander",
+      "source_url": "https://www.astralcodexten.com/p/the-ai-forecasting-agenda",
+      "published_date": "2026-11-20",
+      "saved_at": "2026-12-30T14:28:14.658000+05:30",
+      "reading_time": "14 mins",
+      "category": "article",
+      "notes": ""
+    },
     {
       "id": "01mb03nqnaa9q40a5gp99q44yz",
       "title": "Remember to thank the maintainers",
