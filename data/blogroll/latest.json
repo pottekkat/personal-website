@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-30T10:38:12.308238",
+  "lastUpdated": "2026-12-31T10:38:13.780840",
   "posts": [
     {
       "blogTitle": "XKCD",
       "blogUrl": "https://xkcd.com/",
-      "postTitle": "Leap Seconds",
-      "postUrl": "https://xkcd.com/3343/",
-      "publishDate": "Mon, 28 Dec 2026 05:00:00 -0000"
+      "postTitle": "Full Control",
+      "postUrl": "https://xkcd.com/3344/",
+      "publishDate": "Wed, 30 Dec 2026 05:00:00 -0000"
     },
     {
       "blogTitle": "David Heinemeier Hansson",
@@ -18,9 +18,9 @@
     {
       "blogTitle": "Simon Willison's Weblog",
       "blogUrl": "https://simonwillison.net/",
-      "postTitle": "Jarvis",
-      "postUrl": "https://simonwillison.net/2026/Dec/30/jarvis/",
-      "publishDate": "2026-12-30T01:28:11+00:00"
+      "postTitle": "Quoting Helen Toner",
+      "postUrl": "https://simonwillison.net/2026/Dec/30/helen-toner/",
+      "publishDate": "2026-12-30T12:44:22+00:00"
     },
     {
       "blogTitle": "Paul Graham: Essays",
